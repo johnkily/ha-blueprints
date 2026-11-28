@@ -1,6 +1,6 @@
 # Änderungen
 
-## Nächstes Release (noch nicht veröffentlicht)
+## v1.5 – 28.11.2026
 
 **Verbessert: Willkommenslicht** – bis zu fünf Personen statt drei (Farbe 4 und 5 mit Vorgabe Lila und Grün). Wunsch aus der Diskussion #2. Bestehende Automationen laufen unverändert weiter.
 
