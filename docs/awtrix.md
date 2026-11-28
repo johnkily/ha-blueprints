@@ -11,7 +11,7 @@ Vier Blueprints für die Pixeluhr AWTRIX:
 - **Müll-Ampel** – eine Ecke leuchtet ab dem Vorabend in der Farbe der Tonne, die abgeholt wird; am Abholtag morgens blinkt sie.
 - **Tür/Tor offen** – eine Ecke blinkt, solange Garagentor, Hoftor oder Fenster offen sind; auf Wunsch mit Meldung, die stehen bleibt, bis alles zu ist.
 
-Alle lassen sich einzeln nutzen und funktionieren mit mehreren Uhren gleichzeitig.
+Alle lassen sich einzeln nutzen und funktionieren mit mehreren Uhren gleichzeitig. Sie laufen mit **AWTRIX 3** und mit dem Nachfolger **AWTRIX NG** – siehe [Mit AWTRIX NG](#mit-awtrix-ng).
 
 ![AWTRIX-Uhr bei uns: Uhrzeit, Temperatur, Luftfeuchte, dann der Strompreis in Rot. Rechts oben PV-Überschuss (rot = gerade keiner), Mitte Akku-Ampel (gelb), unten Müll-Ampel (grün = morgen Bio)](bilder/awtrix_uhr.gif)
 
@@ -21,7 +21,7 @@ Alle lassen sich einzeln nutzen und funktionieren mit mehreren Uhren gleichzeiti
 
 | | |
 |---|---|
-| **Uhr** | Ulanzi TC001 Smart Pixel Clock* ([Amazon](https://link.amazon/B06xvJcpa)) mit der kostenlosen Firmware **AWTRIX 3** |
+| **Uhr** | Ulanzi TC001 Smart Pixel Clock* ([Amazon](https://link.amazon/B06xvJcpa)) mit der kostenlosen Firmware **AWTRIX 3** oder dem Nachfolger **AWTRIX NG** |
 | **MQTT** | Das Add-on **Mosquitto broker** und die Integration **MQTT** in Home Assistant |
 | **Strompreis** | Ein Sensor mit dem aktuellen Preis – z. B. aus der Tibber-Integration*, Nordpool oder EPEX Spot. €/kWh und ct/kWh werden beide erkannt. |
 | **Akku-Ampel** | Ein Sensor in Prozent, z. B. der Ladestand deines Hausakkus oder E-Autos |
@@ -42,6 +42,16 @@ Alle lassen sich einzeln nutzen und funktionieren mit mehreren Uhren gleichzeiti
    - **Prefix** merken (z. B. `awtrix_a1b2c3`) – das ist der *MQTT-Name der Uhr*, den die Blueprints brauchen.
 
    Speichern, die Uhr startet neu. In Home Assistant erscheint sie jetzt als Gerät unter *MQTT*.
+
+### Mit AWTRIX NG
+
+AWTRIX 3 wird nicht mehr weiterentwickelt, der Nachfolger heißt [AWTRIX NG](https://github.com/Blueforcer/awtrix-ng). Er hat neue MQTT-Adressen und Feldnamen – die Blueprints können beides:
+
+- In der Weboberfläche der Uhr **MQTT einschalten** (bei NG ab Werk aus) und Broker, Benutzer und **Prefix** wie oben eintragen.
+- Im Blueprint **Firmware der Uhr: AWTRIX NG** wählen. Voreingestellt ist AWTRIX 3, bestehende Automationen laufen also unverändert weiter.
+- App-Namen (z. B. beim Strompreis) nur aus Buchstaben, Ziffern, `_` und `-`, höchstens 32 Zeichen.
+
+Bei uns laufen beide Uhren seit dem 28.11.2026 mit NG, getestet mit AWTRIX NG 1.3.0. Die Meldung von *Tür/Tor offen* bekommt unter NG den Namen der Automation und wird gezielt wieder weggeräumt.
 
 ## 2. Blueprint importieren
 
@@ -132,6 +142,7 @@ AWTRIX zeigt nur Icons, die auf der Uhr gespeichert sind:
 | Problem | Lösung |
 |---|---|
 | Uhr zeigt nichts | Stimmt der **Prefix** exakt (Groß-/Kleinschreibung)? Ist die Uhr unter *Einstellungen → Geräte → MQTT* zu sehen? |
+| Uhr mit AWTRIX NG zeigt nichts | Steht im Blueprint *Firmware der Uhr* auf **AWTRIX NG**? Ist MQTT in der Uhr eingeschaltet? NG verwirft Nachrichten mit unbekannten Feldern komplett und meldet das nur unter `…/result` – dann gern ein Issue mit der NG-Version. |
 | Preis ist 100-mal zu groß oder zu klein | Welche Einheit zeigt dein Sensor? Erkannt werden alles mit „ct“ oder „Cent“ als Cent, alles andere als Euro. Bitte ein Issue anlegen, wenn dein Sensor anders heißt. |
 | Icon fehlt | Das Icon ist nicht auf der Uhr gespeichert – siehe oben. |
 | Müll-Ampel bleibt dunkel | Steht morgen wirklich ein Termin im Kalender? Kommt eines der Stichwörter im Titel des Termins vor? Ist es schon nach dem „Anzeigen bis“ am Abholtag? |

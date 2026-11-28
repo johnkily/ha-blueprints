@@ -36,6 +36,19 @@ blueprint:
         „awtrix_a1b2c3“. Mehrere Uhren mit Komma trennen.
       selector:
         text:
+    firmware:
+      name: Firmware der Uhr
+      description: >
+        AWTRIX 3 oder der Nachfolger AWTRIX NG. Bei NG vorher in der Weboberfläche
+        der Uhr MQTT einschalten (ab Werk aus) und den Prefix eintragen.
+      default: awtrix3
+      selector:
+        select:
+          options:
+            - label: AWTRIX 3
+              value: awtrix3
+            - label: AWTRIX NG
+              value: ng
     verzoegerung:
       name: Erst warnen nach
       description: 0 = sofort. Praktisch fürs Garagentor, das beim Rausfahren kurz offen steht.
@@ -125,6 +138,12 @@ triggers:
 variables:
   sensoren: !input sensoren
   uhren_text: !input uhren
+  firmware: !input firmware
+  # AWTRIX NG (Nachfolger von AWTRIX 3): andere Topics unter cmd/, andere Feldnamen,
+  # unbekannte Felder lehnt die Uhr komplett ab.
+  ng: "{{ firmware == 'ng' }}"
+  # NG: Meldung mit eigenem Namen, damit „weg“ nur sie wegräumt
+  meldungsname: "{{ (this.entity_id if this is defined else 'automation.awtrix_offen').split('.')[1][:32] }}"
   verzoegerung: !input verzoegerung
   ecke: !input ecke
   farbe: !input farbe
@@ -160,10 +179,10 @@ actions:
           then:
             - action: mqtt.publish
               data:
-                topic: "{{ repeat.item }}/indicator{{ ecke }}"
+                topic: "{{ repeat.item }}/{{ 'cmd/indicators/' if ng else 'indicator' }}{{ ecke }}"
                 payload: >
                   {% set d = {'color': farbe | map('int') | list} %}
-                  {% if blinken | int > 0 %}{% set d = dict(d, blink=blinken | int) %}{% endif %}
+                  {% if blinken | int > 0 %}{% set d = dict(d, **{('blinkMs' if ng else 'blink'): blinken | int}) %}{% endif %}
                   {{ d | to_json }}
             # Meldung nur beim Öffnen, nicht bei jeder Prüfung alle 5 Minuten
             - if:
@@ -172,15 +191,17 @@ actions:
               then:
                 - action: mqtt.publish
                   data:
-                    topic: "{{ repeat.item }}/notify"
+                    topic: "{{ repeat.item }}/{{ 'cmd/notify' if ng else 'notify' }}"
                     payload: >
-                      {{ {'text': meldungstext | trim, 'color': farbe | map('int') | list, 'hold': true,
-                          'stack': false, 'wakeup': wecken, 'blinkText': 600} | to_json }}
+                      {% if ng %}{{ {'name': meldungsname, 'text': meldungstext | trim, 'textColor': farbe | map('int') | list,
+                          'hold': true, 'stack': false, 'wakeup': wecken, 'textBlinkMs': 600} | to_json }}
+                      {%- else %}{{ {'text': meldungstext | trim, 'color': farbe | map('int') | list, 'hold': true,
+                          'stack': false, 'wakeup': wecken, 'blinkText': 600} | to_json }}{% endif %}
           else:
             - action: mqtt.publish
               data:
-                topic: "{{ repeat.item }}/indicator{{ ecke }}"
-                payload: '{"color": [0, 0, 0]}'
+                topic: "{{ repeat.item }}/{{ 'cmd/indicators/' if ng else 'indicator' }}{{ ecke }}"
+                payload: "{{ {} | to_json if ng else {'color': [0, 0, 0]} | to_json }}"
             - if:
                 - condition: template
                   # nur wegräumen, wenn vorher gewarnt wurde (sonst träfe es fremde Meldungen)
@@ -191,5 +212,5 @@ actions:
               then:
                 - action: mqtt.publish
                   data:
-                    topic: "{{ repeat.item }}/notify/dismiss"
+                    topic: "{{ repeat.item }}/{{ ('cmd/notify/dismiss/' ~ meldungsname) if ng else 'notify/dismiss' }}"
                     payload: ""

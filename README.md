@@ -25,7 +25,7 @@ Sortiert nach den Seiten unseres Dashboards. Wie es bei uns aussieht und was noc
 
 ## Übersicht
 
-Die Startseite: Strompreis, Müll, Hausgeräte – und alles, was auf den AWTRIX-Pixeluhren landet.
+Die Startseite: Strompreis, Müll, Hausgeräte – und alles, was auf den AWTRIX-Pixeluhren landet. Die AWTRIX-Blueprints laufen mit AWTRIX 3 und dem Nachfolger AWTRIX NG.
 
 <p><img src="docs/bilder/awtrix_uhr.gif" width="49%" alt="AWTRIX-Uhr mit Strompreis-App und Eck-Ampeln"> <img src="docs/bilder/muell_karte.gif" width="49%" alt="Müll-Kachel-Karte, die morgige Tonne wackelt"></p>
 

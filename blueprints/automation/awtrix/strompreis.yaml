@@ -32,6 +32,19 @@ blueprint:
         „awtrix_a1b2c3“. Mehrere Uhren mit Komma trennen.
       selector:
         text:
+    firmware:
+      name: Firmware der Uhr
+      description: >
+        AWTRIX 3 oder der Nachfolger AWTRIX NG. Bei NG vorher in der Weboberfläche
+        der Uhr MQTT einschalten (ab Werk aus) und den Prefix eintragen.
+      default: awtrix3
+      selector:
+        select:
+          options:
+            - label: AWTRIX 3
+              value: awtrix3
+            - label: AWTRIX NG
+              value: ng
     guenstig:
       name: Grün bis (ct/kWh)
       description: Bis zu diesem Preis leuchtet die Zahl grün.
@@ -103,6 +116,10 @@ triggers:
 variables:
   preis_entity: !input preis
   uhren_text: !input uhren
+  firmware: !input firmware
+  # AWTRIX NG (Nachfolger von AWTRIX 3): andere Topics unter cmd/, andere Feldnamen,
+  # unbekannte Felder lehnt die Uhr komplett ab.
+  ng: "{{ firmware == 'ng' }}"
   guenstig: !input guenstig
   teuer: !input teuer
   nachkomma: !input nachkomma
@@ -128,7 +145,7 @@ actions:
       sequence:
         - action: mqtt.publish
           data:
-            topic: "{{ repeat.item }}/custom/{{ app }}"
+            topic: "{{ repeat.item }}/{{ 'cmd/apps/pushed' if ng else 'custom' }}/{{ app }}"
             # Text, Farbe und Icon erst hier: als eigene Variable würde HA „24,1“
             # als Zahlenpaar (24, 1) lesen.
             payload: >
@@ -137,6 +154,7 @@ actions:
               {% set icon = (icon_guenstig if ct <= g else icon_teuer) | string | trim %}
               {% set text = (('%.' ~ nachkomma ~ 'f') | format(ct | float)) | replace('.', ',') %}
               {# lifetime: kommt 30 min kein neuer Preis, verschwindet die App, statt einen alten Preis zu zeigen #}
-              {% set d = {'text': text, 'color': farbe, 'duration': dauer | int, 'lifetime': 1800} %}
+              {% if ng %}{% set d = {'text': text, 'textColor': farbe, 'durationMs': dauer | int * 1000, 'lifetimeMs': 1800000} %}
+              {% else %}{% set d = {'text': text, 'color': farbe, 'duration': dauer | int, 'lifetime': 1800} %}{% endif %}
               {% if icon != '' %}{% set d = dict(d, icon=icon) %}{% endif %}
               {{ d | to_json }}

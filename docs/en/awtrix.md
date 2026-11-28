@@ -11,7 +11,7 @@ Four blueprints for the AWTRIX pixel clock:
 - **Waste bin indicator** – from the evening before, one corner lights up in the colour of the bin that is collected; on collection day it blinks in the morning.
 - **Door/gate open** – a corner blinks as long as the garage door, gate or a window is open; optionally with a notification on the clock that stays until everything is closed.
 
-Each can be used on its own, and all of them work with several clocks at once.
+Each can be used on its own, and all of them work with several clocks at once. They run on **AWTRIX 3** and on its successor **AWTRIX NG** – see [With AWTRIX NG](#with-awtrix-ng).
 
 ![Our AWTRIX clock: time, temperature, humidity, then the electricity price in red. On the right: PV surplus (top, red = none right now), battery traffic light (middle, yellow), waste bin indicator (bottom, green = organic tomorrow)](../bilder/awtrix_uhr.gif)
 
@@ -23,7 +23,7 @@ Each can be used on its own, and all of them work with several clocks at once.
 
 | | |
 |---|---|
-| **Clock** | Ulanzi TC001 Smart Pixel Clock* ([Amazon.de](https://link.amazon/B06xvJcpa)) with the free **AWTRIX 3** firmware |
+| **Clock** | Ulanzi TC001 Smart Pixel Clock* ([Amazon.de](https://link.amazon/B06xvJcpa)) with the free **AWTRIX 3** firmware or its successor **AWTRIX NG** |
 | **MQTT** | The **Mosquitto broker** add-on and the **MQTT** integration in Home Assistant |
 | **Electricity price** | A sensor with the current price – e.g. from the Tibber integration, Nordpool or EPEX Spot. Both €/kWh and ct/kWh are recognised. |
 | **Battery traffic light** | A sensor in percent, e.g. the state of charge of your home battery or EV |
@@ -42,6 +42,16 @@ Each can be used on its own, and all of them work with several clocks at once.
    - Note the **Prefix** (e.g. `awtrix_a1b2c3`) – this is the *MQTT name of the clock* the blueprints ask for.
 
    Save, the clock restarts. It now shows up in Home Assistant as a device under *MQTT*.
+
+### With AWTRIX NG
+
+AWTRIX 3 is no longer developed; its successor is [AWTRIX NG](https://github.com/Blueforcer/awtrix-ng). It has new MQTT topics and field names – the blueprints support both:
+
+- In the clock's web page, **switch on MQTT** (off by default on NG) and enter broker, user and **prefix** as above.
+- In the blueprint, choose **Clock firmware: AWTRIX NG**. AWTRIX 3 is the default, so existing automations keep working unchanged.
+- App names (e.g. for the electricity price) may only contain letters, digits, `_` and `-`, up to 32 characters.
+
+Both our clocks have been running NG since 28 Nov 2026, tested with AWTRIX NG 1.3.0. On NG, the *door/gate open* notification carries the automation's name and is dismissed precisely.
 
 ## 2. Import the blueprint
 
@@ -132,6 +142,7 @@ AWTRIX only shows icons that are stored on the clock:
 | Problem | Solution |
 |---|---|
 | Clock shows nothing | Is the **prefix** exactly right (upper/lower case)? Does the clock appear under *Settings → Devices → MQTT*? |
+| Clock with AWTRIX NG shows nothing | Is *Clock firmware* in the blueprint set to **AWTRIX NG**? Is MQTT switched on in the clock? NG drops messages with unknown fields completely and only reports it under `…/result` – please open an issue with your NG version. |
 | Price is 100 times too high or too low | Which unit does your sensor show? Anything containing “ct” or “Cent” is treated as cents, everything else as euros. Please open an issue if your sensor uses a different unit. |
 | Icon missing | The icon isn't stored on the clock – see above. |
 | Waste indicator stays dark | Is there really an event tomorrow in the calendar? Does one of the keywords appear in the event title? Is it already past the *Anzeigen bis* time on collection day? |

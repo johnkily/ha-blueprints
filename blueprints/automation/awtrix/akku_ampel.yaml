@@ -34,6 +34,19 @@ blueprint:
         „awtrix_a1b2c3“. Mehrere Uhren mit Komma trennen.
       selector:
         text:
+    firmware:
+      name: Firmware der Uhr
+      description: >
+        AWTRIX 3 oder der Nachfolger AWTRIX NG. Bei NG vorher in der Weboberfläche
+        der Uhr MQTT einschalten (ab Werk aus) und den Prefix eintragen.
+      default: awtrix3
+      selector:
+        select:
+          options:
+            - label: AWTRIX 3
+              value: awtrix3
+            - label: AWTRIX NG
+              value: ng
     ecke:
       name: Ecke
       description: AWTRIX hat drei Indikatoren am rechten Rand.
@@ -59,6 +72,10 @@ triggers:
 variables:
   akku_entity: !input akku
   uhren_text: !input uhren
+  firmware: !input firmware
+  # AWTRIX NG (Nachfolger von AWTRIX 3): andere Topics unter cmd/, andere Feldnamen,
+  # unbekannte Felder lehnt die Uhr komplett ab.
+  ng: "{{ firmware == 'ng' }}"
   ecke: !input ecke
   roh: "{{ states(akku_entity) }}"
   stand: "{{ [[roh | float(0), 0] | max, 100] | min }}"
@@ -77,5 +94,5 @@ actions:
       sequence:
         - action: mqtt.publish
           data:
-            topic: "{{ repeat.item }}/indicator{{ ecke }}"
+            topic: "{{ repeat.item }}/{{ 'cmd/indicators/' if ng else 'indicator' }}{{ ecke }}"
             payload: "{{ {'color': [rot | int, gruen | int, 0]} | to_json }}"

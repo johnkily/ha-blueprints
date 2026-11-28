@@ -32,6 +32,19 @@ blueprint:
         „awtrix_a1b2c3“. Mehrere Uhren mit Komma trennen.
       selector:
         text:
+    firmware:
+      name: Firmware der Uhr
+      description: >
+        AWTRIX 3 oder der Nachfolger AWTRIX NG. Bei NG vorher in der Weboberfläche
+        der Uhr MQTT einschalten (ab Werk aus) und den Prefix eintragen.
+      default: awtrix3
+      selector:
+        select:
+          options:
+            - label: AWTRIX 3
+              value: awtrix3
+            - label: AWTRIX NG
+              value: ng
     ecke:
       name: Ecke
       default: "1"
@@ -122,6 +135,10 @@ triggers:
 variables:
   kalender: !input kalender
   uhren_text: !input uhren
+  firmware: !input firmware
+  # AWTRIX NG (Nachfolger von AWTRIX 3): andere Topics unter cmd/, andere Feldnamen,
+  # unbekannte Felder lehnt die Uhr komplett ab.
+  ng: "{{ firmware == 'ng' }}"
   ecke: !input ecke
   vorabend: !input vorabend
   bis: !input bis
@@ -174,8 +191,9 @@ actions:
       sequence:
         - action: mqtt.publish
           data:
-            topic: "{{ repeat.item }}/indicator{{ ecke }}"
+            topic: "{{ repeat.item }}/{{ 'cmd/indicators/' if ng else 'indicator' }}{{ ecke }}"
             payload: >
+              {% if ng and farbe == [0, 0, 0] %}{}{% else %}
               {% set d = {'color': farbe} %}
-              {% if phase == 'heute' and blinken and farbe != [0, 0, 0] %}{% set d = dict(d, blink=800) %}{% endif %}
-              {{ d | to_json }}
+              {% if phase == 'heute' and blinken and farbe != [0, 0, 0] %}{% set d = dict(d, **{('blinkMs' if ng else 'blink'): 800}) %}{% endif %}
+              {{ d | to_json }}{% endif %}

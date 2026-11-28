@@ -6,6 +6,8 @@
 
 **Behoben: Müll – Plan für die Kachel-Karte (Deutsch und Englisch)** – ist der Text-Helfer nur 100 Zeichen lang (die Voreinstellung), kürzt der Blueprint jetzt den Zwei-Wochen-Streifen passend, statt gar nichts zu schreiben. Vorher blieb der Helfer leer und die Karte zeigte „Noch keine Abholtermine“, ohne Fehler im Trace – Home Assistant lehnt zu lange Texte still ab. Gemeldet auf simon42. Die nächsten Termine je Tonne passen immer hinein; mit 255 Zeichen ändert sich nichts. Anleitung um den Fall ergänzt.
 
+**Neu: AWTRIX NG** – die vier AWTRIX-Blueprints (Strompreis, Akku-Ampel, Müll-Ampel, Tür/Tor offen) und die englischen Fassungen haben die Auswahl *Firmware der Uhr: AWTRIX 3 / AWTRIX NG*. Unter NG gehen die Nachrichten an die neuen `cmd/`-Topics mit den NG-Feldnamen; die Meldung „offen“ trägt den Namen der Automation und wird gezielt weggeräumt. Voreingestellt bleibt AWTRIX 3, bestehende Automationen laufen unverändert. Auf der Testinstanz in beiden Modi geprüft und gegen eine echte Uhr mit AWTRIX NG 1.3.0 (alle Befehle `{"ok":true}`). Hinweis von Andreas auf Facebook.
+
 ## v1.4 – 26.11.2026
 
 **Neu: Monthly review – your home's "Wrapped" (Englisch)** – eigene englische Fassung des Monatsrückblicks mit englischen Feldnamen und englischer Nachricht (Zahlenformat 1,667 / 21.5). Logik identisch mit der deutschen, beide auf der Testinstanz geprüft. Die deutsche Fassung behält ihre Sprachauswahl.
