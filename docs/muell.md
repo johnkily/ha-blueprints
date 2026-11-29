@@ -39,7 +39,7 @@ Unter *Einstellungen → Automationen & Szenen → Blueprints* öffnen, **Abfall
 **c) Karte einfügen:** Dashboard → **Bearbeiten** → **Karte hinzufügen** → ganz unten **Manuell** → alles hineinkopieren → **Speichern**.
 
 ```yaml
-# Müll-Kachel-Karte für Home Assistant – nur die eingebaute Markdown-Karte, kein HACS.
+# Müll-Kachel-Karte für Home Assistant – nur die eingebaute Markdown-Karte, nichts aus dem Marketplace.
 # Braucht den Text-Helfer „Müll-Plan“ (input_text.mull_plan), den der Blueprint
 # „Müll – Plan für die Kachel-Karte“ füllt.
 # Einfügen: Dashboard bearbeiten → Karte hinzufügen → ganz unten „Manuell“ →
@@ -99,7 +99,7 @@ Wer keinen Helfer anlegen möchte: Diese Karte liest den nächsten Termin direkt
 <details><summary>Schlichte Karte anzeigen</summary>
 
 ```yaml
-# Müll-Karte für Home Assistant – nur eingebaute Karten, kein HACS.
+# Müll-Karte für Home Assistant – nur eingebaute Karten, nichts aus dem Marketplace.
 # Einfügen: Dashboard bearbeiten → Karte hinzufügen → ganz unten „Manuell“ →
 # alles hier hineinkopieren → in Zeile 11 und 38 „calendar.abfall“ durch deinen
 # Abfallkalender ersetzen → Speichern.

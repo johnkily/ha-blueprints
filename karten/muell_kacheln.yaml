@@ -1,4 +1,4 @@
-# Müll-Kachel-Karte für Home Assistant – nur die eingebaute Markdown-Karte, kein HACS.
+# Müll-Kachel-Karte für Home Assistant – nur die eingebaute Markdown-Karte, nichts aus dem Marketplace.
 # Braucht den Text-Helfer „Müll-Plan“ (input_text.mull_plan), den der Blueprint
 # „Müll – Plan für die Kachel-Karte“ füllt.
 # Einfügen: Dashboard bearbeiten → Karte hinzufügen → ganz unten „Manuell“ →

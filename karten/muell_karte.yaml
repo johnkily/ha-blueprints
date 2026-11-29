@@ -1,4 +1,4 @@
-# Müll-Karte für Home Assistant – nur eingebaute Karten, kein HACS.
+# Müll-Karte für Home Assistant – nur eingebaute Karten, nichts aus dem Marketplace.
 # Einfügen: Dashboard bearbeiten → Karte hinzufügen → ganz unten „Manuell“ →
 # alles hier hineinkopieren → in Zeile 11 und 38 „calendar.abfall“ durch deinen
 # Abfallkalender ersetzen → Speichern.
