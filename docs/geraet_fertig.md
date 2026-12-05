@@ -40,12 +40,12 @@ Zwischen Wandsteckdose und Gerät stecken, in Home Assistant einbinden (Zigbee: 
 |---|---|---|---|---|---|
 | **Waschmaschine** | 20 W | 2 min | 5 W | 5 min | 30 min (wenn sie danach nicht ausgeschaltet wird) |
 | **Trockner (Wärmepumpe)** | 200 W | 2 min | 20 W | 3 min | 30 min, *Ausgeschaltet/Tür offen unter* 1 W |
-| **Spülmaschine** | 20 W | 2 min | 5 W | 15 min | – |
+| **Spülmaschine** | 20 W | 2 min | 5 W | 30 min | – |
 
 **Warum so unterschiedlich?**
 
 - **Trockner** mit Wärmepumpe laufen nach dem Trocknen noch rund 20 Minuten mit etwa 100 W zum Abkühlen weiter – das gehört noch zum Programm. Danach kommt der Knitterschutz: Alle paar Minuten dreht die Trommel kurz, dazwischen braucht das Gerät ein paar Watt. Genau daran erkennt die **Erinnerung**, dass die Tür noch zu ist. Wird die Tür geöffnet oder das Gerät ausgeschaltet, fällt die Leistung auf 0 W – dann kommt keine Erinnerung.
-- **Spülmaschinen** machen lange Pausen (Einweichen, Trocknen ohne Heizung). Deshalb 15 Minuten, bevor „fertig“ gemeldet wird.
+- **Spülmaschinen** trocknen am Ende ohne Heizung, unsere rund 25 Minuten unter 5 W, erst danach kommt das Endsignal. Mit 15 Minuten käme die Meldung mitten im Trocknen. Deshalb 30 Minuten: Die Nachricht kommt dann etwas nach dem Ende, beim Geschirr macht das nichts.
 
 **Eigene Werte finden:** Einen Lauf abwarten, dann den Leistungs-Sensor öffnen und den Verlauf ansehen. *Läuft ab* liegt deutlich über dem Standby, *Fertig unter* knapp darüber; die längste Pause im Programm bestimmt die zweite Dauer.
 

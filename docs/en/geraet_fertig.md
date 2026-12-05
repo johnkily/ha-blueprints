@@ -44,12 +44,12 @@ Fields under **Erkennung**: *Läuft ab* (running from) · *… für mindestens* 
 |---|---|---|---|---|---|
 | **Washing machine** | 20 W | 2 min | 5 W | 5 min | 30 min (if it isn't switched off afterwards) |
 | **Dryer (heat pump)** | 200 W | 2 min | 20 W | 3 min | 30 min, *Ausgeschaltet/Tür offen unter* 1 W |
-| **Dishwasher** | 20 W | 2 min | 5 W | 15 min | – |
+| **Dishwasher** | 20 W | 2 min | 5 W | 30 min | – |
 
 **Why so different?**
 
 - **Heat pump dryers** keep running for about 20 minutes at around 100 W after drying to cool down – that's still part of the programme. Then the anti-crease phase starts: every few minutes the drum turns briefly, in between the appliance draws a few watts. That's exactly how the **reminder** knows the door is still closed. If the door is opened or the appliance switched off, the power drops to 0 W – then no reminder comes.
-- **Dishwashers** take long breaks (soaking, drying without heating). That's why it waits 15 minutes before reporting “done”.
+- **Dishwashers** dry without heating at the end, ours for about 25 minutes below 5 W, and only then comes the end signal. With 15 minutes the message would arrive in the middle of drying. That's why 30 minutes: the message comes a little after the end, which doesn't matter for dishes.
 
 **Finding your own values:** wait for one run, then open the power sensor and look at the history. *Läuft ab* is clearly above standby, *Fertig unter* just above it; the longest break in the programme determines the second duration.
 
