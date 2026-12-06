@@ -2,6 +2,8 @@
 
 *[English version](en/klingel_tv.md)*
 
+*📰 Im Blog: [Es klingelt, der Film wartet: Haustür als Bild-im-Bild am Fernseher](https://kilysworld.com/2026/12/06/es-klingelt-der-film-wartet-die-haustur-als-bild-im-bild-auf-dem-fernseher-mit-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
+
 Klingelt es, während der Fernseher läuft, pausiert der Film. Oben rechts erscheint die Kamera an der Tür als Bild-im-Bild, oben links eine Meldung mit zwei Knöpfen: **Weiterschauen** und **Bild schließen**. Weiter geht es erst, wenn du „Weiterschauen“ drückst. So verpasst niemand etwas, während er an der Tür ist.
 
 Das Ganze läuft über die App **QuickBars for Home Assistant** auf dem Fernseher. Eine zusätzliche Integration in Home Assistant braucht es nicht: Die App hört selbst auf Home Assistant, der Blueprint schickt ihr nur Bescheid.
