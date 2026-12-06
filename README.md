@@ -12,6 +12,8 @@ Sortiert nach den Seiten unseres Dashboards. Wie es bei uns aussieht und was noc
 
 **So geht's:** Erst kurz in die 📖 **Anleitung** schauen – dort steht, was du brauchst (Geräte, Helfer, Apps). Dann auf **Importieren** klicken. Alle Anleitungen auf einen Blick: [docs](docs/README.md).
 
+<!-- getestet-de -->✅ Die Blueprints und Karten prüfen wir regelmäßig auf einer eigenen Test-Instanz, zuletzt mit Home Assistant 2026.12.0 am 06.12.2026. In jeder Anleitung steht, wann sie zuletzt getestet wurde.<!-- /getestet-de -->
+
 <details>
 <summary><b>Wie funktioniert der Import?</b></summary>
 
@@ -118,6 +120,8 @@ Bitte ein [Issue](https://github.com/johnkily/ha-blueprints/issues) anlegen – 
 ## English
 
 Ready-made Home Assistant automations: click **Import**, pick your devices, done. Have a quick look at the 📖 **guide** first – it lists what you need. All guides at a glance: [docs](docs/README.md#english).
+
+<!-- getestet-en -->✅ We regularly test the blueprints and cards on our own Home Assistant test instance. Each guide shows the version and date it was last tested with.<!-- /getestet-en -->
 
 **Dashboard cards:** [Glass kit](docs/en/glas_karten.md) (our look as button-card templates) · [Forecast with price band](docs/en/energie_prognose.md) · [Waste bin tile card](docs/en/muell.md) · [Home Wrapped card](https://github.com/johnkily/haus-wrapped-card) · [Ticket board card](https://github.com/johnkily/ticket-board-card)
 
