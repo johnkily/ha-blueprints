@@ -1,5 +1,7 @@
 # Gute Nacht per Sprachbefehl
 
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
+
 *[English version](en/gute_nacht.md)*
 
 „Hey Google, gute Nacht.“ Mehr sagen wir abends nicht. Google schaltet in Home Assistant einen Helfer ein, und den Rest macht Home Assistant: Lichter aus, Rollos zu, abschließen. Das Licht im Flur bleibt noch ein paar Minuten an, bis wir oben sind. Steht noch ein Fenster offen, sagt der Lautsprecher Bescheid.

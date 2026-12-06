@@ -1,5 +1,7 @@
 # Licht- und Radiowecker
 
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
+
 *[English version](en/wecker.md)*
 
 Aufwachen mit Sonnenaufgang statt mit Piepen: Vor der Weckzeit geht eine Lampe ganz langsam an, von tiefem Rot über Orange zu warmem Weiß. Zur Weckzeit startet auf Wunsch das Radio. Beides geht auch einzeln – nur Licht oder nur Radio.

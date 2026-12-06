@@ -4,6 +4,8 @@
 
 *📰 From our house: [Kily's World in English](https://kilysworld.com/in-english/) – what our smart home looks like day to day*
 
+<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.0) on 2026-12-06*<!-- /getestet -->
+
 Set departure and target in Home Assistant, **evcc** picks the cheapest quarter hours and charges until shortly before departure. Home Assistant only hands over the charging plan and cleans up afterwards – **100 % plans otherwise stay in evcc**.
 
 > The blueprint has German field names – this guide translates them.

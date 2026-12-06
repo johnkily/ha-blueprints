@@ -1,5 +1,7 @@
 # Morgenbericht – Schritt für Schritt
 
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
+
 *[English version](en/morgenbericht.md)*
 
 Was war nachts los? Der Blueprint schreibt nachts in eine To-do-Liste, was auffällt: eine Tür, die aufgeht, ein Schloss, das aufgeschlossen wird, Bewegung an der Einfahrt, ein Gerät, das nicht mehr erreichbar ist, oder ungewöhnlich viel Stromverbrauch. Morgens steht der Bericht in der Liste. Die Liste kannst du als Karte ins Dashboard legen.

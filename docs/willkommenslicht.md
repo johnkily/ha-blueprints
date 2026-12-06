@@ -4,6 +4,8 @@
 
 *📰 Im Blog: [Willkommen zu Hause: Der Windfang leuchtet in der Farbe des Autos, das heimkommt](https://kilysworld.com/2026/11/25/willkommen-zu-hause-der-windfang-leuchtet-in-der-farbe-des-autos-das-heimkommt/) – wie wir das im Alltag nutzen, mit Fotos*
 
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
+
 Kommt jemand heim, leuchtet ein Licht im Eingang in „seiner“ Farbe. Bei uns sind das die Farben unserer Autos: Türkis für mich, Pink für meine Frau. Kommen beide kurz hintereinander, wechseln die Farben. Ist die Haustür wieder zu, ist das Licht nach 20 Sekunden wieder so wie vorher.
 
 ## Was du brauchst

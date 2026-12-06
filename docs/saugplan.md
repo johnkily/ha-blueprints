@@ -1,5 +1,7 @@
 # Saugroboter-Wochenplan – Schritt für Schritt
 
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
+
 *[English version](en/saugplan.md)*
 
 Der Saugroboter saugt an den Tagen, die du in Home Assistant auswählst, und an anderen Tagen saugt und wischt er. Im Urlaub bleibt er in der Station, auf Wunsch auch an Feiertagen. Wenn du willst, wartet er, bis niemand mehr zu Hause ist. Ist er fertig oder bleibt er hängen, kommt eine Nachricht aufs Handy.

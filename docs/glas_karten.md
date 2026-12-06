@@ -4,6 +4,8 @@
 
 *📰 Im Blog: [Eine Tour durch unser Home Assistant – und was als Nächstes kommt](https://kilysworld.com/2026/11/01/eine-tour-durch-unser-home-assistant-und-was-als-nachstes-kommt/) – wie wir das im Alltag nutzen, mit Fotos*
 
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
+
 Unser Dashboard sieht nicht nach Standard aus, und danach wurde oft gefragt. Das Geheimnis sind wenige Zutaten, die überall gleich sind. Hier gibt es sie als Vorlagen für die **button-card** zum Nachbauen.
 
 ![Glas-Kit am PC](bilder/glas_desktop.png)
