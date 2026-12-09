@@ -2,7 +2,7 @@
 
 *[English version](en/urlaubsmodus.md)*
 
-*📰 Im Blog: [Urlaubsmodus in Home Assistant, der sich selbst einschaltet](https://kilysworld.com/2026/12/09/urlaubsmodus-in-home-assistant-schaltet-sich-selbst-ein-wenn-wir-weit-weg-sind/) – wie wir das im Alltag nutzen*
+*📰 Im Blog: [Urlaubsmodus in Home Assistant, der sich selbst einschaltet](https://kilysworld.com/2026/12/09/urlaubsmodus-in-home-assistant-schaltet-sich-selbst-ein-wenn-wir-weit-weg-sind/) – wie wir das im Alltag nutzen, mit Fotos*
 
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 09.12.2026*<!-- /getestet -->
 
