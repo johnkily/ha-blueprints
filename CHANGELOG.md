@@ -1,5 +1,9 @@
 # Änderungen
 
+## Nächstes Release (noch nicht veröffentlicht)
+
+**Neu: Urlaubsmodus automatisch einschalten** – prüft jeden Abend, ob alle Personen weiter als eine einstellbare Entfernung weg sind, und schaltet dann einen Urlaubsmodus-Helfer ein; Rückfall nach einstellbaren Stunden ohne jemanden zu Hause (auch nach einem Neustart von Home Assistant), Ausnahme-Schalter für Haussitter, Ausschalten beim Heimkommen, Nachricht ans Handy. Englische Fassung mit englischen Feldern. Anleitung Deutsch und Englisch.
+
 ## v1.5 – 28.11.2026
 
 **Verbessert: Willkommenslicht** – bis zu fünf Personen statt drei (Farbe 4 und 5 mit Vorgabe Lila und Grün). Wunsch aus der Diskussion #2. Bestehende Automationen laufen unverändert weiter.

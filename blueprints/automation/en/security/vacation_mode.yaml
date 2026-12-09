@@ -1,0 +1,223 @@
+blueprint:
+  name: Vacation mode – turn on automatically
+  description: >
+    Turns your vacation mode (a toggle helper) on by itself when everybody is
+    away. Two ways: every evening Home Assistant checks whether everybody is far
+    from home, so vacation mode is already on the first evening. And as a
+    fallback, once nobody has been home for a while. When someone comes home, it
+    turns off again. With a switch for house sitters or guests. What happens in
+    vacation mode (lights, blinds …) you hang on the helper.
+
+
+    Guide: https://github.com/johnkily/ha-blueprints/blob/main/docs/en/urlaubsmodus.md
+    – like it? A ⭐ on GitHub helps others find it.
+  domain: automation
+  author: johnkily
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/johnkily/ha-blueprints/blob/main/blueprints/automation/en/security/vacation_mode.yaml
+  input:
+    personen:
+      name: Who has to be away
+      description: Vacation mode only turns on when none of these people is home.
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: person
+    urlaubsmodus:
+      name: Vacation mode
+      description: >
+        A toggle helper (Settings → Devices & services → Helpers → Toggle). Hang
+        your presence simulation on it.
+      selector:
+        entity:
+          filter:
+            - domain: input_boolean
+    entfernung:
+      name: Far away from
+      description: >
+        In the evening everybody has to be at least this far from home. The unit
+        is your system's unit (km for metric, miles for US customary).
+      default: 150
+      selector:
+        number:
+          min: 5
+          max: 2000
+          step: 5
+          unit_of_measurement: km
+    pruefzeit:
+      name: Evening check at
+      default: "21:00:00"
+      selector:
+        time: {}
+    handys:
+      name: Notify
+      description: Leave empty = no notification.
+      default: []
+      selector:
+        device:
+          multiple: true
+          filter:
+            - integration: mobile_app
+    extras:
+      name: More settings
+      collapsed: true
+      input:
+        stunden_weg:
+          name: Also turn on after
+          description: >
+            Nobody has been home for this long, no matter how far away. Also
+            works when a phone doesn't report a location. 0 = off.
+          default: 24
+          selector:
+            number:
+              min: 0
+              max: 168
+              unit_of_measurement: h
+        besuch:
+          name: Don't turn on while this is on
+          description: >
+            A toggle helper for house sitters or guests. While it's on, vacation
+            mode stays off, nobody should sit in the dark.
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: input_boolean
+        heim_aus:
+          name: Turn off when someone comes home
+          default: true
+          selector:
+            boolean: {}
+
+mode: parallel
+max: 5
+
+# For the duration in the trigger (normal variables don't exist there yet)
+trigger_variables:
+  personen_t: !input personen
+  stunden_t: !input stunden_weg
+
+triggers:
+  - trigger: time
+    at: !input pruefzeit
+    id: abends
+  - trigger: template
+    value_template: >
+      {{ stunden_t | float(0) > 0 and personen_t | count > 0
+         and personen_t | select('is_state', 'home') | list | count == 0 }}
+    for:
+      seconds: "{{ (stunden_t | float(0) * 3600) | int }}"
+    id: lange_weg
+  # After a restart the waiting time starts again – otherwise the trigger above
+  # sees no change and would not fire for the whole vacation.
+  - trigger: homeassistant
+    event: start
+    id: start
+  - trigger: state
+    entity_id: !input personen
+    to: home
+    not_from: [unavailable, unknown]
+    id: heim
+
+variables:
+  personen: !input personen
+  urlaubsmodus: !input urlaubsmodus
+  entfernung: !input entfernung
+  stunden_weg: !input stunden_weg
+  handys: !input handys
+  besuch: !input besuch
+  heim_aus: !input heim_aus
+  niemand_da: "{{ personen | count > 0 and personen | select('is_state', 'home') | list | count == 0 }}"
+  # Evening: everybody far away? A person without a location doesn't count as far away.
+  alle_weit: >
+    {% set ns = namespace(ok = personen | count > 0) %}
+    {% for p in personen %}
+      {% set d = distance(p) %}
+      {% if d is none or d < entfernung | float(0) or is_state(p, 'home') %}{% set ns.ok = false %}{% endif %}
+    {% endfor %}{{ ns.ok }}
+  tag: "urlaub_{{ this.attributes.id | default('modus') }}"
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: start
+          - condition: template
+            value_template: "{{ stunden_weg | float(0) > 0 and niemand_da }}"
+        sequence:
+          - wait_template: "{{ personen | select('is_state', 'home') | list | count > 0 }}"
+            timeout:
+              seconds: "{{ (stunden_weg | float(0) * 3600) | int }}"
+          - if:
+              - condition: template
+                value_template: >
+                  {{ not wait.completed and is_state(urlaubsmodus, 'off')
+                     and (besuch == '' or not is_state(besuch, 'on')) }}
+            then:
+              - action: input_boolean.turn_on
+                target:
+                  entity_id: "{{ urlaubsmodus }}"
+              - variables:
+                  titel: "🏖️ Vacation mode on"
+                  text: >
+                    {% set h = stunden_weg | float(0) %}
+                    Nobody has been home for {{ h | int if h == h | int else h }} hours.
+              - repeat:
+                  for_each: "{{ handys }}"
+                  sequence:
+                    - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
+                      continue_on_error: true
+                      data:
+                        title: "{{ titel }}"
+                        message: "{{ text | trim }}"
+                        data:
+                          tag: "{{ tag }}"
+      - conditions:
+          - condition: trigger
+            id: heim
+          - condition: template
+            value_template: "{{ heim_aus and is_state(urlaubsmodus, 'on') }}"
+        sequence:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: "{{ urlaubsmodus }}"
+          - variables:
+              titel: "🏡 Vacation mode off"
+              text: "{{ state_attr(trigger.entity_id, 'friendly_name') or trigger.entity_id }} is back home."
+          - repeat:
+              for_each: "{{ handys }}"
+              sequence:
+                - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
+                  continue_on_error: true
+                  data:
+                    title: "{{ titel }}"
+                    message: "{{ text | trim }}"
+                    data:
+                      tag: "{{ tag }}"
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ trigger.id in ['abends', 'lange_weg'] and is_state(urlaubsmodus, 'off') and niemand_da
+                 and (besuch == '' or not is_state(besuch, 'on'))
+                 and (trigger.id == 'lange_weg' or alle_weit) }}
+        sequence:
+          - action: input_boolean.turn_on
+            target:
+              entity_id: "{{ urlaubsmodus }}"
+          - variables:
+              titel: "🏖️ Vacation mode on"
+              text: >
+                {% set h = stunden_weg | float(0) %}
+                {% if trigger.id == 'abends' %}Everybody is far away from home.{% else %}Nobody has been home for {{ h | int if h == h | int else h }} hours.{% endif %}
+          - repeat:
+              for_each: "{{ handys }}"
+              sequence:
+                - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
+                  continue_on_error: true
+                  data:
+                    title: "{{ titel }}"
+                    message: "{{ text | trim }}"
+                    data:
+                      tag: "{{ tag }}"

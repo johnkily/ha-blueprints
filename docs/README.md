@@ -20,6 +20,7 @@ Zu jedem Blueprint und jeder Karte gibt es hier eine Schritt-für-Schritt-Anleit
 | [Stumme Geräte melden: leere Batterien finden, bevor etwas schiefgeht](stumme_geraete.md) | [Silent devices: find empty batteries before something goes wrong](en/stumme_geraete.md) |
 | [Ticket-Board – alles, was im Haus zu tun ist](ticket_board.md) | [Ticket board – everything that needs doing around the house](en/ticket_board.md) |
 | [Türen abschließen, wenn niemand zu Hause ist](tueren_abschliessen.md) | [Lock the doors when nobody is home](en/tueren_abschliessen.md) |
+| [Urlaubsmodus automatisch einschalten](urlaubsmodus.md) | [Vacation mode – turn on automatically](en/urlaubsmodus.md) |
 | [Waschmaschine, Trockner & Co. – fertig melden](geraet_fertig.md) | [Washing machine, dryer & co. – done notification](en/geraet_fertig.md) |
 | [Willkommenslicht – Begrüßung in der Farbe der Person](willkommenslicht.md) | [Welcome light – a greeting in each person's colour](en/willkommenslicht.md) |
 | [Zigbee-Wächter: Koordinator hängt → automatisch neu starten](zigbee_waechter.md) | [Zigbee watchdog: coordinator stuck → restart automatically](en/zigbee_waechter.md) |
