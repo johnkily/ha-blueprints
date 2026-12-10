@@ -342,6 +342,124 @@ BLUEPRINTS.update({
 })
 
 
+BLUEPRINTS.update({
+    "blueprints/automation/zigbee/zigbee_waechter.yaml": {
+        "ziel": "blueprints/automation/en/zigbee/zigbee_watchdog.yaml",
+        "ersetzen": [
+            ("name: Zigbee-Wächter – Koordinator hängt, automatisch neu starten",
+             "name: Zigbee watchdog – restart a stuck coordinator automatically"),
+            block("  description: >\n    Fragt alle 5 Minuten", "  domain: automation",
+                  "  description: >\n"
+                  "    Every 5 minutes asks a Zigbee device via Zigbee2MQTT for its state and\n"
+                  "    waits for the answer. If none of the selected devices answers, the Zigbee\n"
+                  "    coordinator is usually stuck: Home Assistant restarts the Zigbee chip (if\n"
+                  "    your coordinator has a restart button, e.g. SMLIGHT SLZB-06) and\n"
+                  "    Zigbee2MQTT, checks whether Zigbee answers again and notifies you. At most\n"
+                  "    one restart per lock time.\n\n\n"
+                  "    Guide: https://github.com/johnkily/ha-blueprints/blob/main/docs/en/zigbee_waechter.md – " + STERN + "\n"),
+            ("name: Zigbee-Geräte zum Nachfragen", "name: Zigbee devices to ask"),
+            block("      description: >\n        Namen der Geräte, wie sie in Zigbee2MQTT", "      selector:\n        text: {}\n    handys:",
+                  "      description: >\n"
+                  "        Device names as they are called in Zigbee2MQTT (friendly name),\n"
+                  "        separated by commas – e.g. “Plug washing machine, Plug hallway”.\n"
+                  "        Plugs or other mains-powered devices work best: they answer even\n"
+                  "        when switched off. Battery devices sleep and don't work, pure repeaters (range extenders) have no state and don't answer either.\n"
+                  "        Enter several so that a single unplugged device doesn't cause a\n"
+                  "        false alarm.\n"),
+            ("name: Nachricht an", "name: Notify"),
+            ("description: Leer lassen = keine Handy-Nachricht.", "description: Leave empty = no phone notification."),
+            ("name: Weitere Benachrichtigungen (optional)", "name: Further notifications (optional)"),
+            ("name: Zusätzlich an notify-Entitäten", "name: Also send to notify entities"),
+            block("          description: >\n            Benachrichtigungs-Entitäten", "          default: []\n          selector:\n            entity:\n              multiple: true",
+                  "          description: >\n"
+                  "            Notification entities from Home Assistant (notify.…), e.g. from\n"
+                  "            Telegram, Pushover or a notification group. Empty = none.\n"),
+            ("name: Zusätzlich ein Skript ausführen", "name: Also run a script"),
+            block("          description: >\n            Für alles andere", "          default: \"\"\n          selector:\n            entity:\n              filter:\n                - domain: script",
+                  "          description: >\n"
+                  "            For everything else – Signal, e-mail (SMTP), Threema …: a script that passes\n"
+                  "            on the variables “titel” (title) and “nachricht” (message). Template in the guide.\n"
+                  "            Empty = no script.\n"),
+            ("      name: Neustart\n", "      name: Restart\n"),
+            ("name: Neustart-Knopf des Zigbee-Chips (empfohlen)", "name: Restart button of the Zigbee chip (recommended)"),
+            block("          description: >\n            Bei SMLIGHT-Koordinatoren", "          default: \"\"\n          selector:\n            entity:\n              filter:\n                - domain: button",
+                  "          description: >\n"
+                  "            For SMLIGHT coordinators the SMLIGHT integration provides a\n"
+                  "            “Zigbee restart” button. Restarting Zigbee2MQTT alone doesn't reliably\n"
+                  "            reach a stuck chip. Leave empty if your coordinator has no such button.\n"),
+            ("name: Steckdose des Koordinators (optional)", "name: Coordinator's power plug (optional)"),
+            block("          description: >\n            Hilft der Neustart nicht", "          default: \"\"\n          selector:\n            entity:\n              filter:\n                - domain: switch",
+                  "          description: >\n"
+                  "            If the restart doesn't help, the watchdog switches this plug off for\n"
+                  "            10 seconds and on again, then checks once more. Only use a Wi-Fi or\n"
+                  "            other non-Zigbee plug – a Zigbee plug can't be reached while the\n"
+                  "            coordinator is stuck. Empty = no power cycle.\n"),
+            ("name: Zigbee2MQTT-App (Slug)", "name: Zigbee2MQTT app (slug)"),
+            block("          description: >\n            Kennung der Zigbee2MQTT-App", "          default: 45df7312_zigbee2mqtt",
+                  "          description: >\n"
+                  "            ID of the Zigbee2MQTT app that gets restarted. It's in the address bar\n"
+                  "            under Settings → Apps → Zigbee2MQTT. The default fits the official\n"
+                  "            Zigbee2MQTT app. Leave empty if Zigbee2MQTT doesn't run as an app.\n"),
+            ("name: Verbindungsstatus von Zigbee2MQTT (empfohlen)", "name: Zigbee2MQTT connection state (recommended)"),
+            block("          description: >\n            Der Binärsensor „Connection state“", "          default: \"\"\n          selector:\n            entity:\n              filter:\n                - domain: binary_sensor",
+                  "          description: >\n"
+                  "            The binary sensor “Connection state” of the Zigbee2MQTT Bridge device.\n"
+                  "            The watchdog only checks once Zigbee2MQTT has been connected for 5 minutes –\n"
+                  "            so it doesn't restart anything while Zigbee2MQTT is starting up or updating.\n"),
+            ("name: Höchstens ein Neustart pro", "name: At most one restart per"),
+            ("      name: Feinheiten\n", "      name: Fine-tuning\n"),
+            ("name: Auf Antwort warten", "name: Wait for answer"),
+            ("description: So lange wartet der Wächter je Gerät auf eine Antwort.",
+             "description: How long the watchdog waits for an answer from each device."),
+            ("name: Basis-Topic von Zigbee2MQTT", "name: Zigbee2MQTT base topic"),
+            ("name: Meldung auch in Home Assistant anzeigen", "name: Also show in Home Assistant"),
+            ("description: Als Benachrichtigung in der Seitenleiste von Home Assistant.",
+             "description: As a notification in the Home Assistant sidebar."),
+            ("# single + Sperrzeit am Ende: Solange der Wächter nach einem Neustart wartet,\n"
+             "# laufen keine weiteren Prüfungen (und damit keine weiteren Neustarts).",
+             "# single + lock time at the end: while the watchdog waits after a restart,\n"
+             "# no further checks run (and therefore no further restarts)."),
+            ("  # 1) Nachfragen – das erste Gerät, das antwortet, beendet den Lauf.",
+             "  # 1) Ask – the first device that answers ends the run."),
+            ("stop: Zigbee antwortet", "stop: Zigbee answers"),
+            ("  # 2) Keiner hat geantwortet: melden, Chip und Zigbee2MQTT neu starten.",
+             "  # 2) Nobody answered: notify, restart chip and Zigbee2MQTT."),
+            ("titel: ⚠️ Zigbee hängt – Neustart", "titel: ⚠️ Zigbee stuck – restarting"),
+            ("Keines der Geräte ({{ geraete | join(', ') }}) hat geantwortet.",
+             "None of the devices ({{ geraete | join(', ') }}) answered."),
+            ("{{ 'Zigbee-Chip und Zigbee2MQTT' if chip_knopf != '' else 'Zigbee2MQTT' }} werden neu gestartet.",
+             "Restarting {{ 'the Zigbee chip and Zigbee2MQTT' if chip_knopf != '' else 'Zigbee2MQTT' }}."),
+            ("  # 3) Nachprüfen: Das erste Gerät, das antwortet, meldet „läuft wieder“ und beendet den Lauf\n"
+             "  #    nach der Sperrzeit. (Ergebnis bewusst in der Schleife – Variablen aus einer Schleife\n"
+             "  #    heraus zu ändern, klappt erst ab HA 2025.4.)",
+             "  # 3) Check again: the first device that answers reports “running again” and ends the run\n"
+             "  #    after the lock time. (Result handled inside the loop on purpose – changing variables\n"
+             "  #    from inside a loop only works from HA 2025.4.)"),
+            ("✅ Zigbee läuft wieder", "✅ Zigbee running again"),
+            ("Nach dem Neustart antwortet Zigbee wieder.", "Zigbee answers again after the restart."),
+            ("stop: Zigbee läuft wieder", "stop: Zigbee running again"),
+            ("  # 3b) Optional: Koordinator über seine (Nicht-Zigbee-)Steckdose stromlos schalten,\n"
+             "  #     Zigbee2MQTT neu starten und noch einmal nachprüfen. Wunsch von Walter auf Facebook.",
+             "  # 3b) Optional: power-cycle the coordinator through its (non-Zigbee) plug,\n"
+             "  #     restart Zigbee2MQTT and check once more. Requested by Walter on Facebook."),
+            ("Nach dem Stromlos-Schalten des Koordinators antwortet Zigbee wieder.",
+             "Zigbee answers again after power-cycling the coordinator."),
+            ("  # 4) Niemand antwortet: melden. Danach Sperrzeit – der Lauf bleibt aktiv,\n"
+             "  #    neue Prüfungen werden still verworfen (mode: single).",
+             "  # 4) Nobody answers: notify. Then the lock time – the run stays active,\n"
+             "  #    new checks are silently dropped (mode: single)."),
+            block("      fehltext: >-\n", "  - repeat:\n      for_each: \"{{ handys }}\"\n      sequence:\n        - action: \"notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}\"\n          continue_on_error: true\n          data:\n            title: ❌",
+                  "      fehltext: >-\n"
+                  "        {% if strom_schalter not in ['', none] %}Restart and power cycle didn't help\n"
+                  "        either. Please check the Zigbee coordinator and its plug.{% else %}The restart\n"
+                  "        didn't help. Please unplug the Zigbee coordinator briefly (pull the cable or\n"
+                  "        PoE and plug it back in).{% endif %}\n"),
+            ("❌ Zigbee antwortet weiter nicht", "❌ Zigbee still not answering"),
+        ],
+    },
+})
+
+
 def uebersetzen(quelle, regeln):
     text = open(os.path.join(ROOT, quelle), encoding="utf-8").read()
     fehlt = []

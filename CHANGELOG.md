@@ -2,6 +2,8 @@
 
 ## Nächstes Release (noch nicht veröffentlicht)
 
+**Neu: Zigbee-Wächter auf Englisch** – eigene englische Fassung (`en/zigbee/zigbee_watchdog.yaml`) mit englischen Feldern und Meldungen, Logik identisch mit der deutschen; beide auf der Testinstanz geprüft. Die englische Anleitung verweist jetzt auf diese Datei.
+
 **Neu: Urlaubsmodus automatisch einschalten** – prüft jeden Abend, ob alle Personen weiter als eine einstellbare Entfernung weg sind, und schaltet dann einen Urlaubsmodus-Helfer ein; Rückfall nach einstellbaren Stunden ohne jemanden zu Hause (auch nach einem Neustart von Home Assistant), Ausnahme-Schalter für Haussitter, Ausschalten beim Heimkommen, Nachricht ans Handy. Englische Fassung mit englischen Feldern. Anleitung Deutsch und Englisch.
 
 ## v1.5 – 28.11.2026

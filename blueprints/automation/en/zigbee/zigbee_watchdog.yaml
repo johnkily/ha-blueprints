@@ -1,0 +1,493 @@
+blueprint:
+  name: Zigbee watchdog – restart a stuck coordinator automatically
+  description: >
+    Every 5 minutes asks a Zigbee device via Zigbee2MQTT for its state and
+    waits for the answer. If none of the selected devices answers, the Zigbee
+    coordinator is usually stuck: Home Assistant restarts the Zigbee chip (if
+    your coordinator has a restart button, e.g. SMLIGHT SLZB-06) and
+    Zigbee2MQTT, checks whether Zigbee answers again and notifies you. At most
+    one restart per lock time.
+
+
+    Guide: https://github.com/johnkily/ha-blueprints/blob/main/docs/en/zigbee_waechter.md – like it? A ⭐ on GitHub helps others find it.
+  domain: automation
+  author: johnkily
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/johnkily/ha-blueprints/blob/main/blueprints/automation/en/zigbee/zigbee_watchdog.yaml
+  input:
+    geraete:
+      name: Zigbee devices to ask
+      description: >
+        Device names as they are called in Zigbee2MQTT (friendly name),
+        separated by commas – e.g. “Plug washing machine, Plug hallway”.
+        Plugs or other mains-powered devices work best: they answer even
+        when switched off. Battery devices sleep and don't work, pure repeaters (range extenders) have no state and don't answer either.
+        Enter several so that a single unplugged device doesn't cause a
+        false alarm.
+      selector:
+        text: {}
+    handys:
+      name: Notify
+      description: Leave empty = no phone notification.
+      default: []
+      selector:
+        device:
+          multiple: true
+          filter:
+            - integration: mobile_app
+    weitere:
+      name: Further notifications (optional)
+      collapsed: true
+      input:
+        notify_ziele:
+          name: Also send to notify entities
+          description: >
+            Notification entities from Home Assistant (notify.…), e.g. from
+            Telegram, Pushover or a notification group. Empty = none.
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: notify
+        skript:
+          name: Also run a script
+          description: >
+            For everything else – Signal, e-mail (SMTP), Threema …: a script that passes
+            on the variables “titel” (title) and “nachricht” (message). Template in the guide.
+            Empty = no script.
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: script
+    neustart:
+      name: Restart
+      collapsed: true
+      input:
+        chip_knopf:
+          name: Restart button of the Zigbee chip (recommended)
+          description: >
+            For SMLIGHT coordinators the SMLIGHT integration provides a
+            “Zigbee restart” button. Restarting Zigbee2MQTT alone doesn't reliably
+            reach a stuck chip. Leave empty if your coordinator has no such button.
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: button
+        strom_schalter:
+          name: Coordinator's power plug (optional)
+          description: >
+            If the restart doesn't help, the watchdog switches this plug off for
+            10 seconds and on again, then checks once more. Only use a Wi-Fi or
+            other non-Zigbee plug – a Zigbee plug can't be reached while the
+            coordinator is stuck. Empty = no power cycle.
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: switch
+        z2m_app:
+          name: Zigbee2MQTT app (slug)
+          description: >
+            ID of the Zigbee2MQTT app that gets restarted. It's in the address bar
+            under Settings → Apps → Zigbee2MQTT. The default fits the official
+            Zigbee2MQTT app. Leave empty if Zigbee2MQTT doesn't run as an app.
+          default: 45df7312_zigbee2mqtt
+          selector:
+            text: {}
+        bruecke:
+          name: Zigbee2MQTT connection state (recommended)
+          description: >
+            The binary sensor “Connection state” of the Zigbee2MQTT Bridge device.
+            The watchdog only checks once Zigbee2MQTT has been connected for 5 minutes –
+            so it doesn't restart anything while Zigbee2MQTT is starting up or updating.
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: binary_sensor
+        sperre:
+          name: At most one restart per
+          default: 30
+          selector:
+            number:
+              min: 10
+              max: 240
+              unit_of_measurement: min
+    feinheiten:
+      name: Fine-tuning
+      collapsed: true
+      input:
+        wartezeit:
+          name: Wait for answer
+          description: How long the watchdog waits for an answer from each device.
+          default: 15
+          selector:
+            number:
+              min: 5
+              max: 60
+              unit_of_measurement: s
+        basis:
+          name: Zigbee2MQTT base topic
+          default: zigbee2mqtt
+          selector:
+            text: {}
+        in_ha:
+          name: Also show in Home Assistant
+          description: As a notification in the Home Assistant sidebar.
+          default: false
+          selector:
+            boolean: {}
+
+# single + lock time at the end: while the watchdog waits after a restart,
+# no further checks run (and therefore no further restarts).
+mode: single
+max_exceeded: silent
+
+triggers:
+  - trigger: time_pattern
+    minutes: /5
+
+variables:
+  geraete_text: !input geraete
+  geraete: "{{ geraete_text.split(',') | map('trim') | reject('eq', '') | list }}"
+  handys: !input handys
+  notify_ziele: !input notify_ziele
+  skript: !input skript
+  chip_knopf: !input chip_knopf
+  strom_schalter: !input strom_schalter
+  z2m_app: !input z2m_app
+  bruecke: !input bruecke
+  sperre: !input sperre
+  wartezeit: !input wartezeit
+  basis: !input basis
+  in_ha: !input in_ha
+  tag: "zigbee_waechter_{{ this.attributes.id | default('1') }}"
+
+conditions:
+  - condition: template
+    value_template: "{{ geraete | count > 0 }}"
+  - condition: template
+    value_template: >
+      {{ bruecke == '' or (is_state(bruecke, 'on')
+         and (now() - states[bruecke].last_changed).total_seconds() > 300) }}
+
+actions:
+  # 1) Ask – the first device that answers ends the run.
+  - repeat:
+      for_each: "{{ geraete }}"
+      sequence:
+        - action: mqtt.publish
+          data:
+            topic: "{{ basis }}/{{ repeat.item }}/get"
+            payload: '{"state": ""}'
+        - wait_for_trigger:
+            - trigger: mqtt
+              topic: "{{ basis }}/{{ repeat.item }}"
+          timeout:
+            seconds: "{{ wartezeit | int }}"
+          continue_on_timeout: true
+        - if:
+            - condition: template
+              value_template: "{{ wait.trigger is not none }}"
+          then:
+            - stop: Zigbee answers
+
+  # 2) Nobody answered: notify, restart chip and Zigbee2MQTT.
+  - variables:
+      meldungen:
+        - titel: ⚠️ Zigbee stuck – restarting
+          text: >-
+            None of the devices ({{ geraete | join(', ') }}) answered.
+            Restarting {{ 'the Zigbee chip and Zigbee2MQTT' if chip_knopf != '' else 'Zigbee2MQTT' }}.
+  - repeat:
+      for_each: "{{ handys }}"
+      sequence:
+        - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
+          continue_on_error: true
+          data:
+            title: "{{ meldungen[0].titel }}"
+            message: "{{ meldungen[0].text }}"
+            data:
+              tag: "{{ tag }}"
+  - if:
+      - condition: template
+        value_template: "{{ in_ha }}"
+    then:
+      - action: persistent_notification.create
+        data:
+          notification_id: "{{ tag }}"
+          title: "{{ meldungen[0].titel }}"
+          message: "{{ meldungen[0].text }}"
+  - if:
+      - condition: template
+        value_template: "{{ notify_ziele | count > 0 }}"
+    then:
+      - action: notify.send_message
+        continue_on_error: true
+        target:
+          entity_id: "{{ notify_ziele }}"
+        data:
+          title: "{{ meldungen[0].titel }}"
+          message: "{{ meldungen[0].text }}"
+  - if:
+      - condition: template
+        value_template: "{{ skript not in ['', none] }}"
+    then:
+      - action: script.turn_on
+        continue_on_error: true
+        target:
+          entity_id: "{{ skript }}"
+        data:
+          variables:
+            titel: "{{ meldungen[0].titel }}"
+            nachricht: "{{ meldungen[0].text }}"
+  - if:
+      - condition: template
+        value_template: "{{ chip_knopf != '' }}"
+    then:
+      - action: button.press
+        target:
+          entity_id: "{{ chip_knopf }}"
+        continue_on_error: true
+      - delay:
+          seconds: 20
+  - if:
+      - condition: template
+        value_template: "{{ z2m_app != '' }}"
+    then:
+      - action: hassio.addon_restart
+        data:
+          addon: "{{ z2m_app }}"
+        continue_on_error: true
+  - if:
+      - condition: template
+        value_template: "{{ bruecke != '' }}"
+    then:
+      - wait_template: "{{ is_state(bruecke, 'on') }}"
+        timeout:
+          minutes: 3
+        continue_on_timeout: true
+  - delay:
+      seconds: 30
+
+  # 3) Check again: the first device that answers reports “running again” and ends the run
+  #    after the lock time. (Result handled inside the loop on purpose – changing variables
+  #    from inside a loop only works from HA 2025.4.)
+  - repeat:
+      for_each: "{{ geraete }}"
+      sequence:
+        - action: mqtt.publish
+          data:
+            topic: "{{ basis }}/{{ repeat.item }}/get"
+            payload: '{"state": ""}'
+        - wait_for_trigger:
+            - trigger: mqtt
+              topic: "{{ basis }}/{{ repeat.item }}"
+          timeout:
+            seconds: 60
+          continue_on_timeout: true
+        - if:
+            - condition: template
+              value_template: "{{ wait.trigger is not none }}"
+          then:
+            - repeat:
+                for_each: "{{ handys }}"
+                sequence:
+                  - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
+                    continue_on_error: true
+                    data:
+                      title: ✅ Zigbee running again
+                      message: Zigbee answers again after the restart.
+                      data:
+                        tag: "{{ tag }}"
+            - if:
+                - condition: template
+                  value_template: "{{ in_ha }}"
+              then:
+                - action: persistent_notification.create
+                  data:
+                    notification_id: "{{ tag }}"
+                    title: ✅ Zigbee running again
+                    message: Zigbee answers again after the restart.
+            - if:
+                - condition: template
+                  value_template: "{{ notify_ziele | count > 0 }}"
+              then:
+                - action: notify.send_message
+                  continue_on_error: true
+                  target:
+                    entity_id: "{{ notify_ziele }}"
+                  data:
+                    title: ✅ Zigbee running again
+                    message: Zigbee answers again after the restart.
+            - if:
+                - condition: template
+                  value_template: "{{ skript not in ['', none] }}"
+              then:
+                - action: script.turn_on
+                  continue_on_error: true
+                  target:
+                    entity_id: "{{ skript }}"
+                  data:
+                    variables:
+                      titel: ✅ Zigbee running again
+                      nachricht: Zigbee answers again after the restart.
+            - delay:
+                minutes: "{{ sperre | int }}"
+            - stop: Zigbee running again
+
+
+  # 3b) Optional: power-cycle the coordinator through its (non-Zigbee) plug,
+  #     restart Zigbee2MQTT and check once more. Requested by Walter on Facebook.
+  - if:
+      - condition: template
+        value_template: "{{ strom_schalter not in ['', none] }}"
+    then:
+      - action: switch.turn_off
+        continue_on_error: true
+        target:
+          entity_id: "{{ strom_schalter }}"
+      - delay:
+          seconds: 10
+      - action: switch.turn_on
+        continue_on_error: true
+        target:
+          entity_id: "{{ strom_schalter }}"
+      - delay:
+          seconds: 30
+      - if:
+          - condition: template
+            value_template: "{{ z2m_app != '' }}"
+        then:
+          - action: hassio.addon_restart
+            data:
+              addon: "{{ z2m_app }}"
+            continue_on_error: true
+      - if:
+          - condition: template
+            value_template: "{{ bruecke != '' }}"
+        then:
+          - wait_template: "{{ is_state(bruecke, 'on') }}"
+            timeout:
+              minutes: 3
+            continue_on_timeout: true
+      - delay:
+          seconds: 30
+      - repeat:
+          for_each: "{{ geraete }}"
+          sequence:
+            - action: mqtt.publish
+              data:
+                topic: "{{ basis }}/{{ repeat.item }}/get"
+                payload: '{"state": ""}'
+            - wait_for_trigger:
+                - trigger: mqtt
+                  topic: "{{ basis }}/{{ repeat.item }}"
+              timeout:
+                seconds: 60
+              continue_on_timeout: true
+            - if:
+                - condition: template
+                  value_template: "{{ wait.trigger is not none }}"
+              then:
+                - repeat:
+                    for_each: "{{ handys }}"
+                    sequence:
+                      - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
+                        continue_on_error: true
+                        data:
+                          title: ✅ Zigbee running again
+                          message: Zigbee answers again after power-cycling the coordinator.
+                          data:
+                            tag: "{{ tag }}"
+                - if:
+                    - condition: template
+                      value_template: "{{ in_ha }}"
+                  then:
+                    - action: persistent_notification.create
+                      data:
+                        notification_id: "{{ tag }}"
+                        title: ✅ Zigbee running again
+                        message: Zigbee answers again after power-cycling the coordinator.
+                - if:
+                    - condition: template
+                      value_template: "{{ notify_ziele | count > 0 }}"
+                  then:
+                    - action: notify.send_message
+                      continue_on_error: true
+                      target:
+                        entity_id: "{{ notify_ziele }}"
+                      data:
+                        title: ✅ Zigbee running again
+                        message: Zigbee answers again after power-cycling the coordinator.
+                - if:
+                    - condition: template
+                      value_template: "{{ skript not in ['', none] }}"
+                  then:
+                    - action: script.turn_on
+                      continue_on_error: true
+                      target:
+                        entity_id: "{{ skript }}"
+                      data:
+                        variables:
+                          titel: ✅ Zigbee running again
+                          nachricht: Zigbee answers again after power-cycling the coordinator.
+                - delay:
+                    minutes: "{{ sperre | int }}"
+                - stop: Zigbee running again
+  # 4) Nobody answers: notify. Then the lock time – the run stays active,
+  #    new checks are silently dropped (mode: single).
+  - variables:
+      fehltext: >-
+        {% if strom_schalter not in ['', none] %}Restart and power cycle didn't help
+        either. Please check the Zigbee coordinator and its plug.{% else %}The restart
+        didn't help. Please unplug the Zigbee coordinator briefly (pull the cable or
+        PoE and plug it back in).{% endif %}
+  - repeat:
+      for_each: "{{ handys }}"
+      sequence:
+        - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
+          continue_on_error: true
+          data:
+            title: ❌ Zigbee still not answering
+            message: "{{ fehltext }}"
+            data:
+              tag: "{{ tag }}"
+  - if:
+      - condition: template
+        value_template: "{{ in_ha }}"
+    then:
+      - action: persistent_notification.create
+        data:
+          notification_id: "{{ tag }}"
+          title: ❌ Zigbee still not answering
+          message: "{{ fehltext }}"
+  - if:
+      - condition: template
+        value_template: "{{ notify_ziele | count > 0 }}"
+    then:
+      - action: notify.send_message
+        continue_on_error: true
+        target:
+          entity_id: "{{ notify_ziele }}"
+        data:
+          title: ❌ Zigbee still not answering
+          message: "{{ fehltext }}"
+  - if:
+      - condition: template
+        value_template: "{{ skript not in ['', none] }}"
+    then:
+      - action: script.turn_on
+        continue_on_error: true
+        target:
+          entity_id: "{{ skript }}"
+        data:
+          variables:
+            titel: ❌ Zigbee still not answering
+            nachricht: "{{ fehltext }}"
+  - delay:
+      minutes: "{{ sperre | int }}"

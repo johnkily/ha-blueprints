@@ -4,15 +4,13 @@
 
 *📰 From our house: [Kily's World in English](https://kilysworld.com/in-english/) – what our smart home looks like day to day*
 
-<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.0) on 2026-12-06*<!-- /getestet -->
+<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.0) on 2026-12-10*<!-- /getestet -->
 
 Sometimes the Zigbee chip in the coordinator gets stuck: Zigbee2MQTT is running, Home Assistant is running, but no device reports anymore and every command fails (in the Zigbee2MQTT log e.g. `SRSP - AF - dataRequest after 6000ms`). Lights, switches and automations using Zigbee stop working – and at night or on holiday nobody notices.
 
 The watchdog asks a Zigbee device for its state every 5 minutes and waits for the answer. If none of the selected devices answers, it restarts the Zigbee chip and Zigbee2MQTT, checks whether Zigbee answers again and notifies you.
 
 **Why it asks actively instead of waiting for silence:** Home Assistant discards messages whose value hasn't changed. Zigbee then often looks silent for minutes although everything is working – at our place up to 17 minutes at night. A watchdog that waits for silence either raises false alarms all the time or reacts far too late.
-
-> **Note:** the input labels inside the blueprint are German. This guide gives the German label as it appears in Home Assistant, followed by its meaning.
 
 ## What you need
 
@@ -25,23 +23,23 @@ The watchdog asks a Zigbee device for its state every 5 minutes and waits for th
 
 ## 1. Import the blueprint
 
-[![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fjohnkily%2Fha-blueprints%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fzigbee%2Fzigbee_waechter.yaml)
+[![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fjohnkily%2Fha-blueprints%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fen%2Fzigbee%2Fzigbee_watchdog.yaml)
 
 ## 2. Create the automation
 
-*Settings → Automations & scenes → Blueprints* → **Zigbee-Wächter – Koordinator hängt, automatisch neu starten**.
+*Settings → Automations & scenes → Blueprints* → **Zigbee watchdog – restart a stuck coordinator automatically**.
 
-| Field (German label) | What to enter |
+| Field | What to enter |
 |---|---|
-| Zigbee-Geräte zum Nachfragen – *Zigbee devices to ask* | the device names **as in Zigbee2MQTT** (friendly name), separated by commas, e.g. `Plug washing machine, Plug hallway` |
-| Nachricht an – *notify* | whose phone gets notified; empty = no notification |
-| Weitere Benachrichtigungen – *further notifications* (optional, expand) | in addition to the phones: **notify entities** (e.g. Telegram, Pushover, a notify group) and/or **a script** for everything else – Signal, e-mail (SMTP), Threema; template below |
-| Neustart-Knopf des Zigbee-Chips – *restart button of the Zigbee chip* (expand) | for SMLIGHT the “Zigbee restart” button of your coordinator; leave empty if there is none |
-| Steckdose des Koordinators – *coordinator's power plug* (optional) | if the restart doesn't help, the watchdog switches this plug off for 10 seconds and on again, then checks once more – **only a Wi-Fi or other non-Zigbee plug**, a Zigbee plug can't be reached while the coordinator is stuck; for PoE coordinators only with a switchable PoE port |
-| Zigbee2MQTT-App (Slug) – *Zigbee2MQTT app slug* | the default `45df7312_zigbee2mqtt` fits the official Zigbee2MQTT app; otherwise it's in the address bar under *Settings → Apps → Zigbee2MQTT* |
-| Verbindungsstatus von Zigbee2MQTT – *Zigbee2MQTT connection state* | the binary sensor “Connection state” of the “Zigbee2MQTT Bridge” device – then the watchdog only checks once Zigbee2MQTT has been connected for 5 minutes |
-| Höchstens ein Neustart pro – *at most one restart per* | default 30 minutes |
-| Auf Antwort warten, Basis-Topic von Zigbee2MQTT, Meldung auch in Home Assistant anzeigen – *wait for answer, base topic, also show in Home Assistant* (expand) | the defaults usually fit: 15 seconds, `zigbee2mqtt`, off |
+| Zigbee devices to ask | the device names **as in Zigbee2MQTT** (friendly name), separated by commas, e.g. `Plug washing machine, Plug hallway` |
+| Notify | whose phone gets notified; empty = no notification |
+| Further notifications (optional, expand) | in addition to the phones: **notify entities** (e.g. Telegram, Pushover, a notify group) and/or **a script** for everything else – Signal, e-mail (SMTP), Threema; template below |
+| Restart button of the Zigbee chip (expand) | for SMLIGHT the “Zigbee restart” button of your coordinator; leave empty if there is none |
+| Coordinator's power plug (optional) | if the restart doesn't help, the watchdog switches this plug off for 10 seconds and on again, then checks once more – **only a Wi-Fi or other non-Zigbee plug**, a Zigbee plug can't be reached while the coordinator is stuck; for PoE coordinators only with a switchable PoE port |
+| Zigbee2MQTT app (slug) | the default `45df7312_zigbee2mqtt` fits the official Zigbee2MQTT app; otherwise it's in the address bar under *Settings → Apps → Zigbee2MQTT* |
+| Zigbee2MQTT connection state | the binary sensor “Connection state” of the “Zigbee2MQTT Bridge” device – then the watchdog only checks once Zigbee2MQTT has been connected for 5 minutes |
+| At most one restart per | default 30 minutes |
+| Wait for answer, Zigbee2MQTT base topic, Also show in Home Assistant (expand) | the defaults usually fit: 15 seconds, `zigbee2mqtt`, off |
 
 **Try it:** rename one device from the list in Zigbee2MQTT – on the next run the watchdog asks the next device. Only when **none** answers does it restart.
 
@@ -49,10 +47,10 @@ The watchdog asks a Zigbee device for its state every 5 minutes and waits for th
 
 | Case | Notification |
 |---|---|
-| No device answers | ⚠️ **Zigbee hängt – Neustart** (Zigbee stuck – restarting) |
-| Back after the restart | ✅ **Zigbee läuft wieder** (Zigbee running again) |
-| Back only after the power cycle *(with plug)* | ✅ **Zigbee läuft wieder** – after power-cycling the coordinator |
-| Restart didn't help | ❌ **Zigbee antwortet weiter nicht** (Zigbee still not answering) – unplug the coordinator briefly. (With plug: restart and power cycle both didn't help.) |
+| No device answers | ⚠️ **Zigbee stuck – restarting** |
+| Back after the restart | ✅ **Zigbee running again** |
+| Back only after the power cycle *(with plug)* | ✅ **Zigbee running again** – after power-cycling the coordinator |
+| Restart didn't help | ❌ **Zigbee still not answering** – unplug the coordinator briefly. (With plug: restart and power cycle both didn't help.) |
 
 As long as everything works, it stays quiet.
 
