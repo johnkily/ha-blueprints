@@ -2,7 +2,7 @@
 
 *[English version](en/willkommenslicht.md)*
 
-*📰 Im Blog: [Willkommen zu Hause: Der Windfang leuchtet in der Farbe des Autos, das heimkommt](https://kilysworld.com/2026/11/25/willkommen-zu-hause-der-windfang-leuchtet-in-der-farbe-des-autos-das-heimkommt/) – wie wir das im Alltag nutzen, mit Fotos*
+*📰 Im Blog: [Willkommenslicht mit Home Assistant: Farbe je Auto](https://kilysworld.com/2026/11/25/willkommen-zu-hause-der-windfang-leuchtet-in-der-farbe-des-autos-das-heimkommt/) – wie wir das im Alltag nutzen, mit Fotos*
 
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
 

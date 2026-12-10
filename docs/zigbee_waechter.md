@@ -2,7 +2,7 @@
 
 *[English version](en/zigbee_waechter.md)*
 
-*📰 Im Blog: [Zigbee hängt? Home Assistant startet den Koordinator selbst neu](https://kilysworld.com/2026/11/18/zigbee-haengt-home-assistant-startet-den-koordinator-selbst-neu/) – wie wir das im Alltag nutzen, mit Fotos*
+*📰 Im Blog: [Zigbee2MQTT hängt? Koordinator automatisch neu starten](https://kilysworld.com/2026/11/18/zigbee-haengt-home-assistant-startet-den-koordinator-selbst-neu/) – wie wir das im Alltag nutzen, mit Fotos*
 
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
 

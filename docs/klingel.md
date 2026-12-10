@@ -2,7 +2,7 @@
 
 *[English version](en/klingel.md)*
 
-*📰 Im Blog: [Türklingel für unter 10 €: Vibrationssensor + Home Assistant](https://kilysworld.com/2025/11/30/die-intelligente-turklingel-fur-unter-10e-wie-ich-mit-einem-vibrationssensor-und-home-assistant-meine-sicherheit-automatisiere/) – wie wir das im Alltag nutzen, mit Fotos*
+*📰 Im Blog: [Smarte Türklingel für 10 € mit Home Assistant](https://kilysworld.com/2025/11/30/die-intelligente-turklingel-fur-unter-10e-wie-ich-mit-einem-vibrationssensor-und-home-assistant-meine-sicherheit-automatisiere/) – wie wir das im Alltag nutzen, mit Fotos*
 
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
 

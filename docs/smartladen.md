@@ -2,7 +2,7 @@
 
 *[English version](en/smartladen.md)*
 
-*📰 Im Blog: [Morgen um 7 voll, zum günstigsten Strom: Smartladen mit evcc](https://kilysworld.com/2026/12/02/morgen-um-7-voll-zum-gunstigsten-strom-smartladen-mit-evcc-und-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
+*📰 Im Blog: [Smartladen mit evcc und Home Assistant: zur Abfahrt voll](https://kilysworld.com/2026/12/02/morgen-um-7-voll-zum-gunstigsten-strom-smartladen-mit-evcc-und-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
 
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
 

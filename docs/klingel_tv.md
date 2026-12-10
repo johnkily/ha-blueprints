@@ -2,7 +2,7 @@
 
 *[English version](en/klingel_tv.md)*
 
-*📰 Im Blog: [Es klingelt, der Film wartet: Haustür als Bild-im-Bild am Fernseher](https://kilysworld.com/2026/12/06/es-klingelt-der-film-wartet-die-haustur-als-bild-im-bild-auf-dem-fernseher-mit-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
+*📰 Im Blog: [Türklingel am Fernseher: Bild-im-Bild mit Home Assistant](https://kilysworld.com/2026/12/06/es-klingelt-der-film-wartet-die-haustur-als-bild-im-bild-auf-dem-fernseher-mit-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
 
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
 

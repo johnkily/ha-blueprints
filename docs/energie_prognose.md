@@ -2,7 +2,7 @@
 
 *[English version](en/energie_prognose.md)*
 
-*📰 Im Blog: [Prognose mit Preisband: Wann ist Strom heute günstig?](https://kilysworld.com/2026/11/29/was-bringt-der-tag-was-kostet-strom-wann-prognose-mit-preisband-fur-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
+*📰 Im Blog: [Strompreis-Prognose in Home Assistant mit Preisband](https://kilysworld.com/2026/11/29/was-bringt-der-tag-was-kostet-strom-wann-prognose-mit-preisband-fur-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
 
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
 

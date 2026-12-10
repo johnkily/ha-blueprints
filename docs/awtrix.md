@@ -2,7 +2,7 @@
 
 *[English version](en/awtrix.md)*
 
-*📰 Im Blog: [Strompreis und Hausakku auf der AWTRIX-Uhr – mit Home Assistant und einem Klick](https://kilysworld.com/2026/10/23/strompreis-und-hausakku-auf-der-awtrix-uhr-jetzt-mit-einem-klick/) – wie wir das im Alltag nutzen, mit Fotos*
+*📰 Im Blog: [AWTRIX-Uhr: Strompreis und Hausakku aus Home Assistant](https://kilysworld.com/2026/10/23/strompreis-und-hausakku-auf-der-awtrix-uhr-jetzt-mit-einem-klick/) – wie wir das im Alltag nutzen, mit Fotos*
 
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
 

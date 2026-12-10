@@ -2,7 +2,7 @@
 
 *[English version](en/muell.md)*
 
-*📰 Im Blog: [Welche Tonne muss raus? Müll-Karte und Erinnerung für Home Assistant](https://kilysworld.com/2026/10/28/welche-tonne-muss-raus-muell-karte-und-erinnerung-fuer-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
+*📰 Im Blog: [Müllkalender in Home Assistant: Karte und Erinnerung](https://kilysworld.com/2026/10/28/welche-tonne-muss-raus-muell-karte-und-erinnerung-fuer-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
 
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
 

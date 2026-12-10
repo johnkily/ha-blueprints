@@ -2,7 +2,7 @@
 
 *[English version](en/tueren_abschliessen.md)*
 
-*📰 Im Blog: [Hab ich abgeschlossen? Home Assistant schließt die Türen ab, wenn niemand zu Hause ist](https://kilysworld.com/2026/11/08/hab-ich-abgeschlossen-home-assistant-schliest-die-turen-ab-wenn-niemand-zu-hause-ist/) – wie wir das im Alltag nutzen, mit Fotos*
+*📰 Im Blog: [Home Assistant: Türen abschließen, wenn niemand da ist](https://kilysworld.com/2026/11/08/hab-ich-abgeschlossen-home-assistant-schliest-die-turen-ab-wenn-niemand-zu-hause-ist/) – wie wir das im Alltag nutzen, mit Fotos*
 
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
 

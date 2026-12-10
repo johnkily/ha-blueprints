@@ -2,7 +2,7 @@
 
 *[English version](en/sonnenschutz.md)*
 
-*📰 Im Blog: [Schluss mit Sauna-Feeling: automatische Beschattung mit Home Assistant](https://kilysworld.com/2025/11/23/schluss-mit-sauna-feeling-wie-home-assistant-deine-beschattung-im-sommer-komplett-autonom-regelt/) – wie wir das im Alltag nutzen, mit Fotos*
+*📰 Im Blog: [Automatische Beschattung mit Home Assistant je Hausseite](https://kilysworld.com/2025/11/23/schluss-mit-sauna-feeling-wie-home-assistant-deine-beschattung-im-sommer-komplett-autonom-regelt/) – wie wir das im Alltag nutzen, mit Fotos*
 
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
 

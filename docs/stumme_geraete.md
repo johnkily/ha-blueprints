@@ -2,7 +2,7 @@
 
 *[English version](en/stumme_geraete.md)*
 
-*📰 Im Blog: [Welcher Sensor ist still? So findet Home Assistant leere Batterien, bevor etwas schiefgeht](https://kilysworld.com/2026/11/11/welcher-sensor-ist-still-so-findet-home-assistant-leere-batterien-bevor-etwas-schiefgeht/) – wie wir das im Alltag nutzen, mit Fotos*
+*📰 Im Blog: [Leere Batterien finden: stumme Sensoren in Home Assistant](https://kilysworld.com/2026/11/11/welcher-sensor-ist-still-so-findet-home-assistant-leere-batterien-bevor-etwas-schiefgeht/) – wie wir das im Alltag nutzen, mit Fotos*
 
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
 
