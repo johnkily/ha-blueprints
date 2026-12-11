@@ -1,0 +1,265 @@
+blueprint:
+  name: Anwesenheitssimulation im Urlaub
+  description: >
+    Solange euer Urlaubsmodus an ist, sieht das Haus abends bewohnt aus. Nach
+    Sonnenuntergang geht ein erstes Licht an, etwas später ein zweites, und die
+    Rollos schließen. Am späten Abend gehen die Lichter zeitversetzt wieder aus,
+    morgens öffnen sich die Rollos. Jeder Schritt kommt jeden Tag ein paar
+    Minuten später oder früher, damit es nicht nach Zeitschaltuhr aussieht. Geht
+    der Urlaubsmodus erst am Abend an, holt die Simulation den Abend sofort nach.
+    Endet er, öffnen sich die Rollos wieder.
+
+
+    Passt zum Blueprint „Urlaubsmodus automatisch einschalten“, geht aber mit
+    jedem Schalter-Helfer.
+
+
+    Anleitung: https://github.com/johnkily/ha-blueprints/blob/main/docs/anwesenheitssimulation.md – gefällt er dir? Ein ⭐ auf GitHub hilft anderen, ihn zu finden.
+
+
+    Presence simulation while on vacation: lights on after sunset, a second
+    light later, blinds close, lights off late in the evening, blinds open in
+    the morning, every step a few minutes different each day. Like it? A ⭐ on
+    GitHub helps others find it.
+  domain: automation
+  author: johnkily
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/johnkily/ha-blueprints/blob/main/blueprints/automation/licht/anwesenheitssimulation.yaml
+  input:
+    urlaubsmodus:
+      name: Urlaubsmodus
+      description: Der Schalter-Helfer, der den Urlaub anzeigt. Nur solange er an ist, läuft die Simulation.
+      selector:
+        entity:
+          filter:
+            - domain: input_boolean
+    abend:
+      name: Am Abend
+      input:
+        licht_1:
+          name: Erstes Licht
+          description: Lichter oder Steckdosen, die zuerst angehen. Am besten ein Raum, in dem ihr abends wirklich sitzt.
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: [light, switch]
+        versatz:
+          name: Erstes Licht an
+          description: Minuten nach Sonnenuntergang. Negativ = vor Sonnenuntergang.
+          default: 15
+          selector:
+            number:
+              min: -120
+              max: 180
+              unit_of_measurement: min
+        licht_2:
+          name: Zweites Licht (optional)
+          description: Kommt später dazu, zum Beispiel oben oder im Schlafzimmer.
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: [light, switch]
+        licht_2_nach:
+          name: Zweites Licht und Rollos nach
+          description: Minuten nach dem ersten Licht.
+          default: 45
+          selector:
+            number:
+              min: 0
+              max: 240
+              unit_of_measurement: min
+        rollos:
+          name: Rollos (optional)
+          description: Schließen mit dem zweiten Licht und öffnen morgens.
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: cover
+    spaeter:
+      name: Später am Abend und morgens
+      input:
+        aus_zeit:
+          name: Licht aus um
+          default: "22:45:00"
+          selector:
+            time: {}
+        licht_2_aus_nach:
+          name: Zweites Licht aus nach
+          description: Minuten nach dem ersten Licht.
+          default: 20
+          selector:
+            number:
+              min: 0
+              max: 120
+              unit_of_measurement: min
+        morgens:
+          name: Rollos auf um
+          default: "07:30:00"
+          selector:
+            time: {}
+        zufall:
+          name: Zufall
+          description: Jeder Schritt kommt bis zu so viele Minuten später. 0 = immer pünktlich.
+          default: 15
+          selector:
+            number:
+              min: 0
+              max: 60
+              unit_of_measurement: min
+        ende_rollos_auf:
+          name: Rollos öffnen, wenn der Urlaubsmodus endet
+          default: true
+          selector:
+            boolean: {}
+
+mode: parallel
+max: 10
+
+triggers:
+  - trigger: sun
+    event: sunset
+    offset:
+      minutes: !input versatz
+    id: abend
+  - trigger: time
+    at: !input aus_zeit
+    id: aus
+  - trigger: time
+    at: !input morgens
+    id: morgen
+  # Geht der Urlaubsmodus erst am Abend an (z. B. um 21 Uhr), den Abend nachholen
+  - trigger: state
+    entity_id: !input urlaubsmodus
+    from: "off"
+    to: "on"
+    id: spaet
+  - trigger: state
+    entity_id: !input urlaubsmodus
+    from: "on"
+    to: "off"
+    id: ende
+
+variables:
+  urlaubsmodus: !input urlaubsmodus
+  licht_1: !input licht_1
+  licht_2: !input licht_2
+  rollos: !input rollos
+  versatz: !input versatz
+  licht_2_nach: !input licht_2_nach
+  licht_2_aus_nach: !input licht_2_aus_nach
+  aus_zeit: !input aus_zeit
+  zufall: !input zufall
+  ende_rollos_auf: !input ende_rollos_auf
+  # Liegt „jetzt“ zwischen dem Start am Abend und „Licht aus“? (für den späten Start)
+  im_abend: >
+    {% set ns_ = state_attr('sun.sun', 'next_setting') %}
+    {% if ns_ is none %}false{% else %}
+      {% set setting = as_local(as_datetime(ns_)) %}
+      {% set letzte = setting - timedelta(days=1) if is_state('sun.sun', 'below_horizon') else setting %}
+      {% set start = letzte + timedelta(minutes=versatz | float(0)) %}
+      {% set t = (aus_zeit ~ ':00').split(':') %}
+      {% set aus = start.replace(hour=t[0] | int, minute=t[1] | int, second=t[2] | int, microsecond=0) %}
+      {% set aus = aus + timedelta(days=1) if aus <= start else aus %}
+      {{ start <= now() < aus }}
+    {% endif %}
+
+actions:
+  - choose:
+      # Abend: erstes Licht, später zweites Licht und Rollos
+      - conditions:
+          - condition: template
+            value_template: >
+              {{ is_state(urlaubsmodus, 'on') and (trigger.id == 'abend' or (trigger.id == 'spaet' and im_abend)) }}
+        sequence:
+          - delay:
+              seconds: "{{ (range(0, (zufall | float(0) * 60) | int + 1) | random) if trigger.id == 'abend' else 0 }}"
+          - condition: template
+            value_template: "{{ is_state(urlaubsmodus, 'on') }}"
+          - action: homeassistant.turn_on
+            target:
+              entity_id: "{{ licht_1 }}"
+          - delay:
+              seconds: "{{ (licht_2_nach | float(0) * 60 + (range(0, (zufall | float(0) * 60) | int + 1) | random)) | int }}"
+          - condition: template
+            value_template: "{{ is_state(urlaubsmodus, 'on') }}"
+          - if:
+              - condition: template
+                value_template: "{{ licht_2 | count > 0 }}"
+            then:
+              - action: homeassistant.turn_on
+                target:
+                  entity_id: "{{ licht_2 }}"
+          - if:
+              - condition: template
+                value_template: "{{ rollos | count > 0 }}"
+            then:
+              - action: cover.close_cover
+                target:
+                  entity_id: "{{ rollos }}"
+                continue_on_error: true
+      # Später: Lichter zeitversetzt aus
+      - conditions:
+          - condition: trigger
+            id: aus
+          - condition: template
+            value_template: "{{ is_state(urlaubsmodus, 'on') }}"
+        sequence:
+          - delay:
+              seconds: "{{ range(0, (zufall | float(0) * 60) | int + 1) | random }}"
+          - condition: template
+            value_template: "{{ is_state(urlaubsmodus, 'on') }}"
+          - action: homeassistant.turn_off
+            target:
+              entity_id: "{{ licht_1 }}"
+          - delay:
+              seconds: "{{ (licht_2_aus_nach | float(0) * 60) | int }}"
+          - condition: template
+            value_template: "{{ is_state(urlaubsmodus, 'on') and licht_2 | count > 0 }}"
+          - action: homeassistant.turn_off
+            target:
+              entity_id: "{{ licht_2 }}"
+      # Morgens: Rollos auf, vergessene Lichter aus
+      - conditions:
+          - condition: trigger
+            id: morgen
+          - condition: template
+            value_template: "{{ is_state(urlaubsmodus, 'on') }}"
+        sequence:
+          - delay:
+              seconds: "{{ range(0, (zufall | float(0) * 60) | int + 1) | random }}"
+          - condition: template
+            value_template: "{{ is_state(urlaubsmodus, 'on') }}"
+          - variables:
+              noch_an: "{{ (licht_1 + licht_2) | select('is_state', 'on') | list }}"
+          - if:
+              - condition: template
+                value_template: "{{ noch_an | count > 0 }}"
+            then:
+              - action: homeassistant.turn_off
+                target:
+                  entity_id: "{{ noch_an }}"
+          - if:
+              - condition: template
+                value_template: "{{ rollos | count > 0 }}"
+            then:
+              - action: cover.open_cover
+                target:
+                  entity_id: "{{ rollos }}"
+                continue_on_error: true
+      # Urlaub zu Ende: geschlossene Rollos wieder öffnen
+      - conditions:
+          - condition: trigger
+            id: ende
+          - condition: template
+            value_template: "{{ ende_rollos_auf and rollos | select('is_state', 'closed') | list | count > 0 }}"
+        sequence:
+          - action: cover.open_cover
+            target:
+              entity_id: "{{ rollos | select('is_state', 'closed') | list }}"
+            continue_on_error: true

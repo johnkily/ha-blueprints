@@ -4,6 +4,7 @@ Zu jedem Blueprint und jeder Karte gibt es hier eine Schritt-für-Schritt-Anleit
 
 | Anleitung | English |
 |---|---|
+| [Anwesenheitssimulation im Urlaub](anwesenheitssimulation.md) | [Presence simulation while on vacation](en/anwesenheitssimulation.md) |
 | [AWTRIX-Blueprints – Schritt für Schritt](awtrix.md) | [AWTRIX blueprints – step by step](en/awtrix.md) |
 | [Glas-Kit – so bekommen unsere Karten ihre Optik](glas_karten.md) | [Glass kit – how our cards get their look](en/glas_karten.md) |
 | [Gute Nacht per Sprachbefehl](gute_nacht.md) | [Good night by voice command](en/gute_nacht.md) |
