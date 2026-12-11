@@ -56,7 +56,7 @@ As long as everything works, it stays quiet.
 
 ## Notifications via Signal, e-mail or Threema
 
-These services often have no notify entity in Home Assistant but a classic service such as `notify.signal` or `notify.email`. Create a small script (*Settings → Automations & scenes → Scripts → Create script → ⋮ → Edit in YAML*) and select it in the blueprint under „Zusätzlich ein Skript ausführen“ (*also run a script*):
+These services often have no notify entity in Home Assistant but a classic service such as `notify.signal` or `notify.email`. Create a small script (*Settings → Automations & scenes → Scripts → Create script → ⋮ → Edit in YAML*) and select it in the blueprint under **Also run a script**:
 
 ```yaml
 alias: Forward Zigbee message
