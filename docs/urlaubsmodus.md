@@ -66,6 +66,8 @@ Eure Automationen für die Anwesenheitssimulation bekommen die Bedingung *Zustan
 | Geht nicht an, obwohl alle weg sind | Steht der Schalter „Besuch im Haus“ noch an? |
 | Keine Nachricht | Handy unter *Nachricht an* ausgewählt? Im Zweifel unter *Automation → Traces* nachsehen, ob sie gelaufen ist. |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Urlaubsmodus%20automatisch%20einschalten) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 
 **Gefällt dir der Blueprint?** Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, ihn zu finden – und Fragen oder Wünsche gern als [Issue](https://github.com/johnkily/ha-blueprints/issues) oder unter [Ideen](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 

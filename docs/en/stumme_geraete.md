@@ -75,6 +75,8 @@ Each notification comes once, not every hour. If more than half of the devices g
 | Mains-powered device is not checked | Turn off “Only devices with a battery” |
 | A device keeps showing up as silent | It reports less often than the limit – add it under “Don't check” or raise the limit |
 
+**Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Silent%20devices) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
+
 **Like it?** A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it – questions and wishes are welcome as an [issue](https://github.com/johnkily/ha-blueprints/issues) or under [Ideas](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 
 **Did it work?** Then I'd be happy about a [coffee or tea on Ko-fi 🍵](https://ko-fi.com/johnkily).

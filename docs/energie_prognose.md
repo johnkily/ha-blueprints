@@ -78,6 +78,8 @@ Die fertige Karte steht in [`energie_tageskurve.yaml`](https://github.com/johnki
 | Tageskurve leer | Anführungszeichen um die `rgba(...)`-Farben? Stimmen die Entitäten? |
 | Prognose-Linie fehlt | Solcast-Sensor „Prognose heute“ mit Attribut `detailedForecast`? |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Prognose%20mit%20Preisband) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 ---
 
 Wie das bei uns im ganzen Energie-Cockpit aussieht, steht im Blog: [Kily's World](https://kilysworld.com). Gefällt es dir? Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, es zu finden.

@@ -132,6 +132,8 @@ kacheln:
 | Werte wirken zu hoch | Zähler, die sich zwischendurch zurücksetzen, brauchen `state_class: total_increasing`. |
 | Fehler beim Import | Home Assistant älter als 2026.10 – dort gibt es `recorder.get_statistics` noch nicht. |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Monatsr%C3%BCckblick) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 ---
 
 Unser eigenes Haus-Wrapped ist eine ganze Dashboard-Seite mit Waschgängen, Mähroboter und Tickets – wie es aussieht, steht im Blog: [Kily's World](https://kilysworld.com). Gefällt dir der Blueprint? Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, ihn zu finden.

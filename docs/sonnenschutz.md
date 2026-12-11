@@ -76,6 +76,8 @@ Damit beschattet die Automation **einmal am Tag**: Öffnest du ein Rollo von Han
 | Rollo fährt abends nicht hoch | Steht es noch genau auf der Beschattungs-Position? Von Hand verstellte Rollos fasst die Automation absichtlich nicht an. |
 | Fehler „Position“ | Das Rollo kann keine Position anfahren (nur auf/zu). Dann passt dieser Blueprint nicht. |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Sonnenschutz%20je%20Fassade) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 
 **Gefällt dir der Blueprint?** Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, ihn zu finden – und Fragen oder Wünsche gern als [Issue](https://github.com/johnkily/ha-blueprints/issues) oder unter [Ideen](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 

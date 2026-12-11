@@ -63,6 +63,8 @@ Sind Gäste, der Tiersitter oder die Großeltern im Haus, aber ohne Handy in Hom
 | Warnt „steht offen“, obwohl die Tür zu ist | Kontakte und Schlösser stehen in unterschiedlicher Reihenfolge. Reihenfolge prüfen: erster Kontakt = erstes Schloss. |
 | Keine Nachricht | Handy unter *Nachricht an* ausgewählt? Im Zweifel unter *Automation → Traces* nachsehen, ob sie gelaufen ist. |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=T%C3%BCren%20abschlie%C3%9Fen%2C%20wenn%20niemand%20zu%20Hause%20ist) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 
 **Gefällt dir der Blueprint?** Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, ihn zu finden – und Fragen oder Wünsche gern als [Issue](https://github.com/johnkily/ha-blueprints/issues) oder unter [Ideen](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 

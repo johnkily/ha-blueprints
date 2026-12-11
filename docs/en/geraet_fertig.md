@@ -64,6 +64,8 @@ Fields under **Erkennung**: *Läuft ab* (running from) · *… für mindestens* 
 | No notification although at home | The Home Assistant app needs location access, otherwise Home Assistant doesn't know who is at home – or switch off *Nur Handys, die zu Hause sind*. |
 | No notification after a Home Assistant restart | If the appliance is running during the restart, the automation loses that run. Next time it works again. |
 
+**Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Washing%20machine%2C%20dryer%20%26%20co.) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
+
 
 **Like it?** A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it – questions and wishes are welcome as an [issue](https://github.com/johnkily/ha-blueprints/issues) or under [Ideas](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 

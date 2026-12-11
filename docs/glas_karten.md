@@ -121,6 +121,8 @@ Eigene Farben für alles: Solar `255,202,40`, Netz `100,181,246`, Einspeisung `1
 | „Template glas_licht not found“ | Die Vorlagen stehen nicht ganz oben im Raw-Editor oder in einem anderen Dashboard. Sie gelten nur für das Dashboard, in dem sie stehen. |
 | Sieht flach aus | Helles Design? Das Glas ist für dunkel gemacht. Und ohne farbigen Hintergrund ist auch Glas nur grau. |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Glas-Kit) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 ---
 
 Wie das bei uns im ganzen Dashboard aussieht, steht im Blog: [Kily's World](https://kilysworld.com). Gefällt es dir? Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, es zu finden.

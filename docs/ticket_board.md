@@ -148,6 +148,8 @@ Ist nichts fällig, kommt auch nichts. Der Blueprint gehört zur Profi-Karte: Ei
 | „Meine“ zeigt nichts | Ist dein HA-Benutzer mit deiner Person verknüpft? |
 | Alte Version wird angezeigt | Von Hand installiert: Zahl hinter `?v=` in der Ressource hochzählen. Marketplace: App bzw. Browser neu laden. |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Ticket-Board) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 ---
 
 **Gefällt es dir?** Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, es zu finden – Fragen und Wünsche gern als [Issue](https://github.com/johnkily/ha-blueprints/issues) oder unter [Ideen](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).

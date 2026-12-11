@@ -126,6 +126,8 @@ tiles:
 | Values look too high | Meters that reset need `state_class: total_increasing`. |
 | Import error | Home Assistant older than 2026.10 – `recorder.get_statistics` doesn't exist there yet. |
 
+**Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Monthly%20review) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
+
 ---
 
 Like it? A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it.

@@ -60,6 +60,8 @@ Zwischen Wandsteckdose und Gerät stecken, in Home Assistant einbinden (Zigbee: 
 | Keine Nachricht, obwohl zu Hause | Die Home-Assistant-App braucht die Standortfreigabe, sonst weiß Home Assistant nicht, wer zu Hause ist – oder *Nur Handys, die zu Hause sind* ausschalten. |
 | Nach einem Neustart von Home Assistant keine Meldung | Läuft das Gerät während des Neustarts, verliert die Automation den Lauf. Beim nächsten Mal klappt es wieder. |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Waschmaschine%2C%20Trockner%20%26%20Co.) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 
 **Gefällt dir der Blueprint?** Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, ihn zu finden – und Fragen oder Wünsche gern als [Issue](https://github.com/johnkily/ha-blueprints/issues) oder unter [Ideen](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 

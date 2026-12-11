@@ -58,6 +58,8 @@ Einfach eine **To-do-Liste-Karte** mit der Liste anlegen. Die Haken zum Abhaken 
 | Kein Stromhinweis | Hat der Zähler eine Langzeitstatistik (taucht er im Energie-Dashboard auf)? Und läuft Home Assistant 2026.10 oder neuer? |
 | Zu viele Einträge von der Kamera | Bewegungsmelder weglassen oder nur die Personenerkennung nehmen. |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Morgenbericht) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 
 **Gefällt dir der Blueprint?** Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, ihn zu finden – und Fragen oder Wünsche gern als [Issue](https://github.com/johnkily/ha-blueprints/issues) oder unter [Ideen](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 

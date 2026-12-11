@@ -84,6 +84,8 @@ auto_hide: 20
 
 QuickBars ist ein Projekt von [Trooped](https://github.com/Trooped/QuickBars) und hat mit diesem Blueprint nichts zu tun – Fragen zur App am besten dort.
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Klingel%20aufs%20TV) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 
 **Gefällt dir der Blueprint?** Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, ihn zu finden – und Fragen oder Wünsche gern als [Issue](https://github.com/johnkily/ha-blueprints/issues) oder unter [Ideen](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 

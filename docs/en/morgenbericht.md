@@ -62,6 +62,8 @@ Just add a **To-do list card** with the list. The checkboxes don't get in the wa
 | No power entry | Does the meter have long-term statistics (does it show up in the Energy dashboard)? And are you on Home Assistant 2026.10 or newer? |
 | Too many entries from the camera | Leave out motion sensors or use only person detection. |
 
+**Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Morning%20report) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
+
 
 **Like it?** A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it – questions and wishes are welcome as an [issue](https://github.com/johnkily/ha-blueprints/issues) or under [Ideas](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 

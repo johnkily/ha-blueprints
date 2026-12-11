@@ -72,6 +72,8 @@ You can also set the suction power here: *Vacuum: Set fan speed*.
 | Starts although "only when nobody is home" | It counts the persons whose state is "Home" (under *Settings → People*). Every person needs a device for tracking – the phone with the Home Assistant app or e.g. the router connection. |
 | No "done" notification | It comes as soon as the robot reports "docked" or "idle" after cleaning. If it never reports "cleaning", the blueprint waits 5 minutes and notifies anyway – the trace shows which states it reported. |
 
+**Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Robot%20vacuum%20weekly%20schedule) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
+
 
 **Like it?** A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it – questions and wishes are welcome as an [issue](https://github.com/johnkily/ha-blueprints/issues) or under [Ideas](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 

@@ -84,6 +84,8 @@ The blueprint passes `titel` (title) and `nachricht` (message) to the script. Wh
 | Restart happens, but Zigbee2MQTT doesn't restart | Check the slug (*Settings → Apps → Zigbee2MQTT*, address bar). If Zigbee2MQTT doesn't run as an app, leave the field empty. |
 | Different base topic | It's in Zigbee2MQTT under *Settings → MQTT* – enter it under the expandable fine-tuning section |
 
+**Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Zigbee%20watchdog) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
+
 ---
 
 *Links marked with \* are affiliate links. If you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases.*

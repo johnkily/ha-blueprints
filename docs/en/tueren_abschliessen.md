@@ -67,6 +67,8 @@ The door names come from your locks.
 | Warns “open” although the door is closed | Contacts and locks are in a different order. Check the order: first contact = first lock. |
 | No notification | Phone selected under *Notify*? If in doubt, check under *Automation → Traces* whether it ran. |
 
+**Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Lock%20the%20doors%20when%20nobody%20is%20home) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
+
 
 **Like it?** A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it – questions and wishes are welcome as an [issue](https://github.com/johnkily/ha-blueprints/issues) or under [Ideas](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 

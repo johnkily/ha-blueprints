@@ -53,6 +53,8 @@ Wake up to a sunrise instead of a beep: before your alarm time a lamp slowly tur
 | Lautstärke (*volume*) | 0 = leave as is |
 | Radio aus nach (*radio off after*) | default 60 min, 0 = keeps playing |
 
+**Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Light%20and%20radio%20alarm%20clock) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
+
 ---
 
 Like it? A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it.

@@ -75,6 +75,8 @@ Jede Meldung kommt einmal, nicht stündlich. Fallen mehr als die Hälfte der Ger
 | Gerät ohne Batterie wird nicht geprüft | „Nur Geräte mit Batterie“ ausschalten |
 | Ein Gerät meldet sich ständig als still | Es funkt seltener als die Grenze – unter „Nicht prüfen“ eintragen oder die Grenze erhöhen |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Stumme%20Ger%C3%A4te%20melden) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 **Gefällt dir der Blueprint?** Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, ihn zu finden – und Fragen oder Wünsche gern als [Issue](https://github.com/johnkily/ha-blueprints/issues) oder unter [Ideen](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 
 **Hat's geklappt?** Dann freue ich mich über einen [Kaffee oder Tee auf Ko-fi 🍵](https://ko-fi.com/johnkily).

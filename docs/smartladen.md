@@ -52,6 +52,8 @@ Abfahrt und Ladeziel einstellen, Schalter an – fertig. Die drei Helfer passen 
 | Plan wird nicht angenommen | Stimmt die Fahrzeug-Kennung? Hat evcc einen dynamischen Tarif? |
 | Lädt sofort statt günstig | In evcc muss der Ladepunkt auf „Smart“ stehen (bei älteren evcc-Versionen „PV“ oder „Min+PV“) – bei „Sofort“ lädt evcc immer gleich. |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Smartladen%20mit%20Abfahrtszeit%20%28evcc%29) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 ---
 
 Gefällt er dir? Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, ihn zu finden.

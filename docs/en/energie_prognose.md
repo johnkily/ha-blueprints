@@ -35,6 +35,8 @@ The card looks for the list in `today`, `raw_today`, `prices`, `data` or `foreca
 
 The card is in [`energie_tageskurve.yaml`](https://github.com/johnkily/ha-blueprints/blob/main/karten/glas/energie_tageskurve.yaml) – paste it and replace the four entities (PV power in W, Solcast “forecast today”, house consumption in W, battery %). Keep colours like `"rgba(255,255,255,0.5)"` in quotes, or YAML splits them at the commas and the chart stays empty.
 
+**Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Forecast%20with%20price%20band) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
+
 ---
 
 Like it? A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it.

@@ -68,6 +68,8 @@ Auch die Saugstärke lässt sich hier setzen: *Saugroboter: Lüftergeschwindigke
 | Startet trotz „niemand zu Hause“ | Gezählt werden die Personen, die auf „Zuhause“ stehen (unter *Einstellungen → Personen*). Jede Person braucht ein Gerät zur Ortung – das Handy mit der Home-Assistant-App oder z. B. die Anmeldung am Router. |
 | Keine Fertig-Nachricht | Die Nachricht kommt, sobald er nach dem Saugen wieder „angedockt“ oder „untätig“ meldet. Meldet er gar nicht erst „reinigt“, wartet der Blueprint 5 Minuten und meldet dann trotzdem – im Trace sieht man, welche Zustände er geliefert hat. |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Saugroboter-Wochenplan) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 
 **Gefällt dir der Blueprint?** Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, ihn zu finden – und Fragen oder Wünsche gern als [Issue](https://github.com/johnkily/ha-blueprints/issues) oder unter [Ideen](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 

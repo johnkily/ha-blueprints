@@ -84,6 +84,8 @@ Der Blueprint gibt dem Skript `titel` und `nachricht` mit. Warum ein Skript stat
 | Neustart passiert, aber Zigbee2MQTT startet nicht neu | Slug prüfen (*Einstellungen → Apps → Zigbee2MQTT*, Adresszeile). Läuft Zigbee2MQTT nicht als App, das Feld leer lassen. |
 | Anderes Basis-Topic | steht in Zigbee2MQTT unter *Einstellungen → MQTT* – unter *Feinheiten* eintragen |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Zigbee-W%C3%A4chter) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 ---
 
 *Mit \* gekennzeichnete Links sind Affiliate-Links. Kaufst du darüber, bekomme ich eine kleine Provision, für dich ändert sich am Preis nichts. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.*

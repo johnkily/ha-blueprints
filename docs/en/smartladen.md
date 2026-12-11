@@ -32,6 +32,8 @@ Set departure and target in Home Assistant, **evcc** picks the cheapest quarter 
 
 Switch on – done. Changing departure or target updates the plan; at departure time the toggle switches off and the plan is deleted. Messages are German.
 
+**Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Smart%20charging%20with%20departure%20time%20%28evcc%29) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
+
 ---
 
 Like it? A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it.

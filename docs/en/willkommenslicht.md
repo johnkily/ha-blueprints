@@ -58,6 +58,8 @@ When someone comes home, a light in the entrance glows in "their" colour. Ours a
 | Light only turns white | Can the light do colours? Some only do when no effect is set – leave the effect field empty. |
 | Doesn't end | Door contact entered? Without one it only ends after the maximum duration. |
 
+**Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Welcome%20light) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
+
 ---
 
 *Links marked with \* are affiliate links. If you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases.*

@@ -150,6 +150,8 @@ AWTRIX only shows icons that are stored on the clock:
 | Waste indicator stays dark | Is there really an event tomorrow in the calendar? Does one of the keywords appear in the event title? Is it already past the *Anzeigen bis* time on collection day? |
 | Automation doesn't run | Open the automation → **Traces** (top right) shows where it gets stuck. |
 
+**Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=AWTRIX%20blueprints) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
+
 
 **Like it?** A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it – questions and wishes are welcome as an [issue](https://github.com/johnkily/ha-blueprints/issues) or under [Ideas](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 

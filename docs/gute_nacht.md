@@ -93,6 +93,8 @@ Ist alles zu, kommt keine Nachricht – außer du willst sie jeden Abend („All
 | Keine Ansage | Ist eine Sprachausgabe (TTS) eingetragen? Ohne TTS-Entität gibt es nur die Nachricht. |
 | Handy-Nachricht kommt nicht | Handy unter „Handy-Nachricht“ ausgewählt? Sie kommt nur, wenn etwas offen ist – oder mit „auch, wenn alles zu ist“. |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Gute%20Nacht%20per%20Sprachbefehl) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 ---
 
 Gefällt er dir? Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, ihn zu finden. Wie wir das im Alltag nutzen: [Kily's World](https://kilysworld.com).

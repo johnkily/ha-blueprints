@@ -152,6 +152,8 @@ If nothing is due, nothing is sent. The blueprint belongs to the pro card: items
 | “Mine” shows nothing | Is your HA user linked to your person? |
 | The old version is shown | Installed by hand: increase the number after `?v=`. Marketplace: reload the app or browser. |
 
+**Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Ticket%20board) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
+
 ---
 
 **Like it?** A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it – questions and wishes welcome as an [issue](https://github.com/johnkily/ha-blueprints/issues) or under [Ideas](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).

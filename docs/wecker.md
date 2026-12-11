@@ -66,6 +66,8 @@ Bei uns weckt eine Hue-Lightstripe am Bett mit einem Sonnenaufgang über 20 Minu
 | Kein Radio | Stream-Adresse direkt im Browser testen. Manche Lautsprecher brauchen Music Assistant. |
 | Wecker klingelt im Urlaub | Den Urlaubsschalter unter „Pausieren, wenn eingeschaltet“ eintragen. |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Licht-%20und%20Radiowecker) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 ---
 
 Gefällt er dir? Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, ihn zu finden. Mehr aus unserem Haus: [Kily's World](https://kilysworld.com).

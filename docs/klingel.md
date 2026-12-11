@@ -68,6 +68,8 @@ Im Feld *Zusätzliche Aktionen* auf **„Aktion hinzufügen“** tippen:
 | Meldet ein Klingeln mehrfach | Sperrzeit erhöhen. |
 | Meldet ohne Klingeln (Türenknallen, Lkw) | Empfindlichkeit des Sensors senken oder einen anderen Platz am Gong suchen. |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Klingel-Blueprint) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 
 **Gefällt dir der Blueprint?** Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, ihn zu finden – und Fragen oder Wünsche gern als [Issue](https://github.com/johnkily/ha-blueprints/issues) oder unter [Ideen](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 

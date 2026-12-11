@@ -88,6 +88,8 @@ Lights, locks and the announcement work as usual in all modes.
 | No announcement | Is a TTS entity selected? Without one there's only the message. |
 | No phone message | Phone selected? It only comes if something is open – or with “auch, wenn alles zu ist”. |
 
+**Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Good%20night%20by%20voice%20command) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
+
 ---
 
 Like it? A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it. How we use it every day: [Kily's World](https://kilysworld.com) (German).

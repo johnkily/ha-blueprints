@@ -68,6 +68,8 @@ Give your presence simulation automations the condition *State: Vacation mode is
 | Doesn't turn on although everybody is away | Is the "Guests in the house" helper still on? |
 | No notification | Phone selected under *Notify*? If in doubt, check *Automation → Traces* to see whether it ran. |
 
+**Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Vacation%20mode) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
+
 ---
 
 **Like it?** A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it – questions and wishes welcome as an [issue](https://github.com/johnkily/ha-blueprints/issues) or under [Ideas](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).

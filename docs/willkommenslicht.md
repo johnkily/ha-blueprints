@@ -56,6 +56,8 @@ Kommt jemand heim, leuchtet ein Licht im Eingang in „seiner“ Farbe. Bei uns 
 | Licht wird nur weiß | Kann das Licht Farben? Bei manchen Lampen nur, wenn kein Effekt gesetzt ist – Effekt-Feld leer lassen. |
 | Endet nicht | Türkontakt eingetragen? Ohne endet es erst nach der Höchstdauer. |
 
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Willkommenslicht) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->
+
 ---
 
 *Mit \* gekennzeichnete Links sind Affiliate-Links. Kaufst du darüber, bekomme ich eine kleine Provision, für dich ändert sich am Preis nichts. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.*
