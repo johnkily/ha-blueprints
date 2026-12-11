@@ -73,7 +73,8 @@ blueprint:
           name: Datums-Helfer fürs Dashboard (optional)
           description: >-
             Helfer „Datum und/oder Uhrzeit“ mit nur Datum. Nach dem Tippen steht dort das
-            Abholdatum – die Müll-Karte zeigt dann „✓ Draußen“ statt zu wackeln.
+            Abholdatum – die Müll-Karte zeigt dann „✓ Draußen“ statt zu wackeln. Setzt ihn
+            jemand auf dem Dashboard (Profi-Karte antippen), hört die Erinnerung ebenfalls auf.
           default: ""
           selector:
             entity:
@@ -129,6 +130,15 @@ triggers:
     event_data:
       action: MUELL_RAUS
     id: bestaetigt
+  # Auf dem Dashboard bestätigt (Datums-Helfer auf heute oder später gesetzt): Nachricht wegräumen
+  - trigger: template
+    value_template: >-
+      {{ merker_t != '' and states(merker_t) | regex_match('\d{4}-\d{2}-\d{2}$')
+         and states(merker_t) >= now().date().isoformat() }}
+    id: karte
+
+trigger_variables:
+  merker_t: !input merker
 
 variables:
   kalender: !input kalender
@@ -177,6 +187,20 @@ actions:
                 data:
                   tag: muell
       - stop: Bestätigt
+  - if:
+      - condition: template
+        value_template: "{{ trigger.id | default('') == 'karte' }}"
+    then:
+      - repeat:
+          for_each: "{{ handys }}"
+          sequence:
+            - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
+              continue_on_error: true
+              data:
+                message: clear_notification
+                data:
+                  tag: muell
+      - stop: Auf dem Dashboard bestätigt
   - condition: template
     value_template: "{{ pause == '' or not is_state(pause, 'on') }}"
   - action: calendar.get_events
@@ -237,6 +261,9 @@ actions:
                   event_type: mobile_app_notification_action
                   event_data:
                     action: MUELL_RAUS
+                # oder auf dem Dashboard bestätigt
+                - trigger: template
+                  value_template: "{{ merker != '' and states(merker) == morgen }}"
               timeout:
                 minutes: "{{ abstand | float(60) }}"
               continue_on_timeout: true

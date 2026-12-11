@@ -6,6 +6,8 @@
 # Heißt dein Helfer anders, Zeile 9 anpassen.
 # Optional: Datums-Helfer „Müll rausgestellt“ (input_datetime.mull_rausgestellt) aus dem
 # Blueprint „Müll – Erinnerung“ – nach dem Tippen auf „Rausgestellt“ zeigt die Tonne „✓ Draußen“.
+# Mit diesem Helfer lässt sich die Karte auch antippen, wenn die Tonne heute oder morgen dran ist:
+# Nach einer Rückfrage gilt sie als rausgestellt, und die Erinnerung hört auf.
 # Anleitung: https://github.com/johnkily/ha-blueprints/blob/main/docs/muell.md#profi-variante
 type: custom:button-card
 entity: input_text.mull_plan
@@ -16,8 +18,32 @@ triggers_update:
 show_name: false
 show_icon: false
 show_state: false
+# Tonne heute oder morgen dran und noch nicht bestätigt? Dann { iso, namen }, sonst nichts.
+variables:
+  faellig: |
+    [[[
+      const NAMEN = { p: 'Papier', b: 'Bio', g: 'Gelber Sack', r: 'Restmüll' };
+      const helfer = states['input_datetime.mull_rausgestellt'];
+      const roh = (entity && entity.state) || '';
+      if (!helfer || !roh.includes('|')) return null;
+      const heute = new Date(); heute.setHours(0, 0, 0, 0);
+      const liste = roh.split('|')[0].trim().split(/\s+/).filter(x => NAMEN[x[0]])
+        .map(x => ({ k: x[0], iso: x.slice(1), tage: Math.round((new Date(x.slice(1) + 'T00:00:00') - heute) / 86400000) }))
+        .filter(t => t.tage >= 0).sort((a, b) => a.tage - b.tage);
+      if (!liste.length || liste[0].tage > 1 || helfer.state === liste[0].iso) return null;
+      const gleich = liste.filter(t => t.tage === liste[0].tage).map(t => NAMEN[t.k]);
+      return { iso: liste[0].iso, namen: gleich.join(' und ') };
+    ]]]
+# Antippen nur, solange eine Tonne fällig ist – sonst passiert nichts
 tap_action:
-  action: none
+  action: "[[[ return variables.faellig ? 'perform-action' : 'none' ]]]"
+  perform_action: input_datetime.set_datetime
+  target:
+    entity_id: input_datetime.mull_rausgestellt
+  data:
+    date: "[[[ return variables.faellig ? variables.faellig.iso : '' ]]]"
+  confirmation:
+    text: "[[[ return variables.faellig ? variables.faellig.namen + ' rausgestellt?' : '' ]]]"
 styles:
   card:
     - padding: 0
@@ -127,8 +153,9 @@ custom_fields:
       const gleich = liste.filter(t => t.tage === n.tage);   // zwei Tonnen am selben Tag
       const wann = n.tage <= 0 ? 'heute' : (n.tage === 1 ? 'morgen' : 'in ' + n.tage + ' Tagen');
       const draussen = n.tage <= 1 && RAUS === n.iso;
-      const hinweis = draussen ? ' · <b style="color:#66bb6a;">✓ steht draußen</b>'
-        : ((n.tage === 1 && new Date().getHours() >= 15) ? ' · <b>heute Abend rausstellen!</b>' : '');
+      const hinweis = (draussen ? ' · <b style="color:#66bb6a;">✓ steht draußen</b>'
+        : ((n.tage === 1 && new Date().getHours() >= 15) ? ' · <b>heute Abend rausstellen!</b>' : ''))
+        + (variables.faellig ? ' <span style="opacity:.6;">· antippen, wenn sie draußen ist</span>' : '');
       const zeile = '<div style="display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 14px;border-radius:14px;'
         + 'background:rgba(127,127,127,.1);font-size:13px;text-align:left;">'
         + gleich.map(t => '<ha-icon icon="' + TONNEN[t.k].icon + '" style="--mdc-icon-size:20px;color:' + TONNEN[t.k].farbe

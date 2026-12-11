@@ -146,7 +146,9 @@ A single notification in the evening is easily swiped away. With **“Repeat unt
 | Date helper for the dashboard *(optional)* | a *Date and/or time* helper (date only). After tapping it holds the pickup date – the button-card variant in the [German guide](../muell.md#erinnern-bis-die-tonne-draußen-ist) then shows “✓ Draußen” instead of wobbling |
 | Don't remind while this is on *(optional)* | e.g. your vacation mode toggle |
 
-Idea by Stefan on Facebook – thanks!
+**Confirming on the dashboard:** whatever sets the date helper to the pickup date counts as confirmed, not only the button in the notification. The reminder stops and the notification disappears from all phones, even if no repetition is running. The button-card variant in the [German guide](../muell.md#erinnern-bis-die-tonne-draußen-ist) does this when you tap it: after “Papier rausgestellt?” (“Paper put out?”) it shows “✓ Draußen”.
+
+Ideas by Stefan on Facebook and NiFu90 on GitHub – thanks!
 
 Questions and feedback are welcome in the [Home Assistant forum](https://community.home-assistant.io/t/waste-collection-dashboard-from-any-calendar-ics-next-pickup-per-bin-two-week-strip-no-hacs-needed/1030765).
 

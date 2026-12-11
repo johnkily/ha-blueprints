@@ -1,5 +1,9 @@
 # Änderungen
 
+## Nächstes Release (noch nicht veröffentlicht)
+
+**Verbessert: Müll-Karte antippen, Erinnerung hört auf** – die Profi-Karte lässt sich antippen, sobald eine Tonne heute oder morgen dran ist; nach der Rückfrage „Papier rausgestellt?“ zeigt sie „✓ Draußen“. Die Müll-Erinnerung hört auf, sobald der Datums-Helfer gesetzt wird, egal ob per Knopf in der Nachricht oder auf dem Dashboard, und räumt die Nachricht von den Handys. Englische Fassung genauso. Wunsch aus #3.
+
 ## v1.6 – 11.12.2026
 
 **Neu: Anwesenheitssimulation im Urlaub** – solange ein Urlaubsmodus-Helfer an ist: erstes Licht mit einstellbarem Versatz zum Sonnenuntergang, zweites Licht und Rollos später, Licht aus zeitversetzt, Rollos morgens auf (vergessene Lichter aus), Zufall bis zu einstellbaren Minuten je Schritt; geht der Urlaubsmodus erst am Abend an, wird der Abend sofort nachgeholt; Ende des Urlaubsmodus bricht ab und öffnet geschlossene Rollos. Passt zu „Urlaubsmodus automatisch einschalten“. Englische Fassung mit englischen Feldern. Anleitung Deutsch und Englisch.

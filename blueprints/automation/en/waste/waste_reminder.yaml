@@ -70,7 +70,8 @@ blueprint:
           name: Date helper for the dashboard (optional)
           description: >-
             A “Date and/or time” helper with date only. After tapping it holds the
-            pickup date – a waste card can then show the bin as put out.
+            pickup date – a waste card can then show the bin as put out. If someone sets it
+            on the dashboard (tapping the pro card), the reminder stops as well.
           default: ""
           selector:
             entity:
@@ -126,6 +127,15 @@ triggers:
     event_data:
       action: MUELL_RAUS
     id: bestaetigt
+  # Auf dem Dashboard bestätigt (Datums-Helfer auf heute oder später gesetzt): Nachricht wegräumen
+  - trigger: template
+    value_template: >-
+      {{ merker_t != '' and states(merker_t) | regex_match('\d{4}-\d{2}-\d{2}$')
+         and states(merker_t) >= now().date().isoformat() }}
+    id: karte
+
+trigger_variables:
+  merker_t: !input merker
 
 variables:
   kalender: !input kalender
@@ -174,6 +184,20 @@ actions:
                 data:
                   tag: muell
       - stop: Confirmed
+  - if:
+      - condition: template
+        value_template: "{{ trigger.id | default('') == 'karte' }}"
+    then:
+      - repeat:
+          for_each: "{{ handys }}"
+          sequence:
+            - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
+              continue_on_error: true
+              data:
+                message: clear_notification
+                data:
+                  tag: muell
+      - stop: Confirmed on the dashboard
   - condition: template
     value_template: "{{ pause == '' or not is_state(pause, 'on') }}"
   - action: calendar.get_events
@@ -234,6 +258,9 @@ actions:
                   event_type: mobile_app_notification_action
                   event_data:
                     action: MUELL_RAUS
+                # oder auf dem Dashboard bestätigt
+                - trigger: template
+                  value_template: "{{ merker != '' and states(merker) == morgen }}"
               timeout:
                 minutes: "{{ abstand | float(60) }}"
               continue_on_timeout: true
