@@ -2,7 +2,7 @@
 
 *[English version](en/anwesenheitssimulation.md)*
 
-*📰 Im Blog: [Licht an, Rollos zu: Anwesenheitssimulation für den Urlaub](https://kilysworld.com/2026/12/11/anwesenheitssimulation-fuer-den-urlaub-mit-home-assistant/) – wie wir das im Alltag nutzen*
+*📰 Im Blog: [Anwesenheitssimulation im Urlaub mit Home Assistant](https://kilysworld.com/2026/12/11/anwesenheitssimulation-fuer-den-urlaub-mit-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
 
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 09.12.2026*<!-- /getestet -->
 
