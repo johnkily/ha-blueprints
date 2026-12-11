@@ -2,19 +2,12 @@ name: Etwas klappt nicht / Something doesn't work
 description: Ein Blueprint oder eine Karte verhält sich nicht wie erwartet.
 labels: ["fehler"]
 body:
-  - type: dropdown
+  - type: input
     id: baustein
     attributes:
       label: Welcher Baustein? / Which one?
-      options:
-        - AWTRIX – Strompreis
-        - AWTRIX – Akku-Ampel
-        - AWTRIX – Müll-Ampel
-        - Klingel – Nachricht mit Kamerabild
-        - Sonnenschutz je Fassade
-        - Waschmaschine, Trockner & Co.
-        - Müll – Erinnerung / Plan / Karte
-        - Anderes / other
+      description: Name des Blueprints oder der Karte – über „Hier melden“ in der Anleitung schon ausgefüllt. / Blueprint or card name – already filled in when you come from "Report it here" in the guide.
+      placeholder: "Zigbee-Wächter"
     validations:
       required: true
   - type: input
@@ -22,7 +15,7 @@ body:
     attributes:
       label: Home-Assistant-Version
       description: Einstellungen → Info
-      placeholder: "2026.10.1"
+      placeholder: "2026.12.1"
     validations:
       required: true
   - type: textarea
