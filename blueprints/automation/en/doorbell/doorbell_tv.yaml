@@ -1,0 +1,303 @@
+blueprint:
+  name: Doorbell on the TV – camera as picture-in-picture (QuickBars)
+  description: >
+    When someone rings while the TV is on, playback pauses, the door camera
+    appears as picture-in-picture in a corner, next to a notification with the
+    buttons "Continue watching" and "Close picture". Playback only resumes
+    when you press "Continue watching", so whoever goes to the door doesn't
+    miss anything.
+
+
+    Works with a doorbell sensor (e.g. a vibration sensor on the chime) or
+    directly with a video doorbell that reports a ring as an event entity
+    (Ring, Google Nest, UniFi Protect, Aqara).
+
+
+    Needs the free app "QuickBars for Home Assistant" on the TV (Android TV /
+    Google TV, e.g. Nvidia Shield, Chromecast with Google TV) with "Background
+    Connection" turned on. No integration is needed in Home Assistant.
+
+
+    Guide: https://github.com/johnkily/ha-blueprints/blob/main/docs/en/klingel_tv.md
+    – like it? A ⭐ on GitHub helps others find it.
+  domain: automation
+  author: johnkily
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/johnkily/ha-blueprints/blob/main/blueprints/automation/en/doorbell/doorbell_tv.yaml
+  input:
+    klingel:
+      name: Doorbell
+      description: >-
+        Turns "on" when someone rings – e.g. a vibration sensor on the chime.
+        Video doorbells like Ring, Google Nest, UniFi Protect or Aqara report a
+        ring as an event (event.…) – you can pick that here directly.
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+            - domain: event
+    kamera:
+      name: Camera
+      description: This camera appears as picture-in-picture.
+      selector:
+        entity:
+          filter:
+            - domain: camera
+    fernseher:
+      name: TV
+      description: >
+        The media player of your TV or TV box. Ideally the one from the
+        "Android TV Remote" integration: it pauses playback in any app.
+        If it is "off", nothing happens.
+      selector:
+        entity:
+          filter:
+            - domain: media_player
+    wiedergabe:
+      name: Detect playback via (optional)
+      description: >
+        Some media players don't show whether something is playing (Android TV
+        Remote only shows "on"). Then pick a second one here that reports
+        "playing" – e.g. the Chromecast entry of the same box. Empty = the TV
+        above.
+      default: ""
+      selector:
+        entity:
+          filter:
+            - domain: media_player
+    pausieren:
+      name: Pause playback
+      description: If something is playing, it pauses and only resumes with "Continue watching".
+      default: true
+      selector:
+        boolean:
+    bild:
+      name: Picture and notification
+      collapsed: true
+      input:
+        kamera_titel:
+          name: Title above the camera picture
+          default: Front door
+          selector:
+            text:
+        position:
+          name: Corner for the camera picture
+          default: top_right
+          selector:
+            select:
+              options:
+                - label: top right
+                  value: top_right
+                - label: top left
+                  value: top_left
+                - label: bottom right
+                  value: bottom_right
+                - label: bottom left
+                  value: bottom_left
+        groesse:
+          name: Size of the camera picture
+          default: large
+          selector:
+            select:
+              options:
+                - label: small
+                  value: small
+                - label: medium
+                  value: medium
+                - label: large
+                  value: large
+        bild_dauer:
+          name: Show camera picture for
+          default: 90
+          selector:
+            number:
+              min: 10
+              max: 600
+              unit_of_measurement: s
+        titel:
+          name: Notification title
+          default: 🔔 Someone's at the door
+          selector:
+            text:
+        nachricht:
+          name: Notification text
+          description: If something was playing, "Playback paused – " is added in front automatically.
+          default: the front door is in the picture.
+          selector:
+            text:
+        meldung_dauer:
+          name: Show notification for
+          description: The buttons are available for this long, too.
+          default: 30
+          selector:
+            number:
+              min: 5
+              max: 300
+              unit_of_measurement: s
+        knopf_weiter:
+          name: Button "Continue watching"
+          default: Continue watching
+          selector:
+            text:
+        knopf_zu:
+          name: Button "Close picture"
+          default: Close picture
+          selector:
+            text:
+    technik:
+      name: Advanced
+      collapsed: true
+      input:
+        bedingung:
+          name: Only if (optional)
+          description: >
+            Extra condition, e.g. a specific Harmony activity or "nobody in the
+            living room = don't disturb".
+          default: []
+          selector:
+            condition:
+        sperrzeit:
+          name: Lock time
+          description: No new alert for this long after a ring.
+          default: 60
+          selector:
+            number:
+              min: 0
+              max: 600
+              unit_of_measurement: s
+        kennung:
+          name: Button ID
+          description: >
+            Only change it if you use the blueprint for several TVs – then use
+            one per TV, e.g. "doorbell_living_room".
+          default: klingel_tv
+          selector:
+            text:
+
+mode: single
+max_exceeded: silent
+
+triggers:
+  # Sensor: to "on". Event entity: every new event (its state is the event's time).
+  # Not from "unavailable", so a restart or lost connection doesn't ring.
+  - trigger: state
+    entity_id: !input klingel
+    not_from: unavailable
+    not_to: ["off", unavailable, unknown]
+
+variables:
+  kamera: !input kamera
+  fernseher: !input fernseher
+  wiedergabe_eingabe: !input wiedergabe
+  wiedergabe: "{{ wiedergabe_eingabe if wiedergabe_eingabe not in ['', none] else fernseher }}"
+  pausieren: !input pausieren
+  kamera_titel: !input kamera_titel
+  position: !input position
+  groesse: !input groesse
+  bild_dauer: !input bild_dauer
+  titel: !input titel
+  nachricht: !input nachricht
+  meldung_dauer: !input meldung_dauer
+  knopf_weiter: !input knopf_weiter
+  knopf_zu: !input knopf_zu
+  sperrzeit: !input sperrzeit
+  kennung: !input kennung
+  lief: "{{ pausieren and is_state(wiedergabe, 'playing') }}"
+
+conditions:
+  # Entity removed or re-created, e.g. when the integration reloads: no ring.
+  # If an event entity restores its old time on the way, that doesn't count – only a fresh event.
+  - condition: template
+    value_template: >-
+      {% if trigger.from_state is none or trigger.to_state is none %}false
+      {% elif trigger.to_state.domain != 'event' %}true
+      {% else %}{% set t = as_datetime(trigger.to_state.state, none) %}{{ t is not none and now() - t < timedelta(seconds=30) }}
+      {% endif %}
+  - condition: template
+    value_template: "{{ states(fernseher) not in ['off', 'standby', 'unavailable', 'unknown'] }}"
+  - condition: and
+    conditions: !input bedingung
+
+actions:
+  - variables:
+      start: "{{ as_timestamp(now()) }}"
+  # Pause through the TV itself (with Android TV Remote: the pause key,
+  # works in any app).
+  - if:
+      - condition: template
+        value_template: "{{ lief }}"
+    then:
+      - action: media_player.media_pause
+        target:
+          entity_id: "{{ fernseher }}"
+        continue_on_error: true
+  # The QuickBars app listens to these events itself – no integration needed.
+  - event: quickbars.open
+    event_data:
+      camera_entity: "{{ kamera }}"
+      position: "{{ position }}"
+      size: "{{ groesse }}"
+      auto_hide: "{{ bild_dauer | int }}"
+      show_title: true
+      camera_title: "{{ kamera_titel }}"
+      show_toast: false
+  - event: quickbars.notify
+    event_data:
+      cid: "{{ kennung }}"
+      title: "{{ titel }}"
+      message: "{{ ('Playback paused – ' if lief else '') ~ nachricht }}"
+      mdi_icon: mdi:doorbell
+      duration: "{{ meldung_dauer | int }}"
+      position: "{{ 'top_left' if position != 'top_left' else 'top_right' }}"
+      interrupt: true
+      actions:
+        - id: "{{ kennung }}_weiter"
+          label: "{{ knopf_weiter }}"
+        - id: "{{ kennung }}_zu"
+          label: "{{ knopf_zu }}"
+  # Wait for a button. Without a button press playback stays paused – on
+  # purpose: whoever was at the door shouldn't miss anything.
+  - wait_for_trigger:
+      - trigger: event
+        event_type: quickbars.action
+        event_data:
+          action_id: "{{ kennung }}_weiter"
+      - trigger: event
+        event_type: quickbars.action
+        event_data:
+          action_id: "{{ kennung }}_zu"
+    timeout:
+      seconds: "{{ meldung_dauer | int + 5 }}"
+    continue_on_timeout: true
+  - variables:
+      knopf: "{{ wait.trigger.event.data.action_id if wait.trigger else '' }}"
+  - if:
+      - condition: template
+        value_template: "{{ knopf in [kennung ~ '_weiter', kennung ~ '_zu'] }}"
+    then:
+      # Opening the same camera again = close picture (QuickBars toggles).
+      - if:
+          - condition: template
+            value_template: "{{ as_timestamp(now()) - start < bild_dauer | int }}"
+        then:
+          - event: quickbars.open
+            event_data:
+              camera_entity: "{{ kamera }}"
+              position: "{{ position }}"
+              size: "{{ groesse }}"
+              auto_hide: "{{ bild_dauer | int }}"
+              show_title: true
+              camera_title: "{{ kamera_titel }}"
+              show_toast: false
+      - if:
+          - condition: template
+            value_template: "{{ knopf == kennung ~ '_weiter' and lief }}"
+        then:
+          - action: media_player.media_play
+            target:
+              entity_id: "{{ fernseher }}"
+            continue_on_error: true
+  # Lock time against repeated triggers (a vibration sensor often reports several times).
+  - delay:
+      seconds: "{{ [0, sperrzeit | int - (as_timestamp(now()) - start) | int] | max }}"

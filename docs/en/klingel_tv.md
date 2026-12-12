@@ -6,11 +6,11 @@
 
 <!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.0) on 2026-12-06*<!-- /getestet -->
 
-When someone rings while the TV is on, playback pauses. The door camera appears as picture-in-picture in the top right corner, and a notification in the top left offers two buttons: **Weiterschauen** (continue watching) and **Bild schließen** (close picture). Playback only resumes when you press "continue". Whoever goes to the door doesn't miss anything.
+When someone rings while the TV is on, playback pauses. The door camera appears as picture-in-picture in the top right corner, and a notification in the top left offers two buttons: **Continue watching** and **Close picture**. Playback only resumes when you press "continue". Whoever goes to the door doesn't miss anything.
 
 It works through the **QuickBars for Home Assistant** app on the TV. No extra integration is needed in Home Assistant: the app listens to Home Assistant itself, and the blueprint just tells it what to show.
 
-> **Note:** the input labels inside the blueprint are German. This guide gives the German label as it appears in Home Assistant, followed by its meaning. The button labels and texts on the TV can be changed to English in the blueprint.
+> This is the English version of the blueprint: English labels, English texts and buttons on the TV. The [German version](../klingel_tv.md) works the same way.
 
 ## What you need
 
@@ -31,31 +31,31 @@ It works through the **QuickBars for Home Assistant** app on the TV. No extra in
 
 ## 2. Import the blueprint
 
-[![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fjohnkily%2Fha-blueprints%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fklingel%2Fklingel_tv.yaml)
+[![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fjohnkily%2Fha-blueprints%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fen%2Fdoorbell%2Fdoorbell_tv.yaml)
 
 Tap the button → **"Import blueprint"**.
 
 ## 3. Create the automation
 
-*Settings → Automations & scenes → Blueprints* → **Klingel aufs TV – Kamerabild als Bild-im-Bild (QuickBars)**.
+*Settings → Automations & scenes → Blueprints* → **Doorbell on the TV – camera as picture-in-picture (QuickBars)**.
 
 | Field | What to enter |
 |---|---|
-| Klingel-Sensor – *doorbell sensor* | your sensor that turns "on" when someone rings, or the ring event of your video doorbell |
-| Kamera – *camera* | the camera at the door |
-| Fernseher – *TV* | the media player of your TV box, ideally the one from **Android TV Remote**. If it is "off", nothing happens. |
-| Wiedergabe erkennen über – *detect playback via* | *optional.* Android TV Remote only shows "on" or "off", not whether something is playing. If your box has a second entry that reports "playing" (on the Shield it's the Chromecast entry), pick it here. Empty = the TV above. |
-| Film pausieren – *pause playback* | on = if something is playing, it pauses and only resumes with "continue" |
-| Bild und Meldung – *picture and notification* | corner and size of the camera picture, how long the picture (default 90 s) and the notification (30 s) stay, texts and button labels |
-| Nur wenn – *only if* | *advanced:* an extra condition, e.g. a specific Harmony activity |
-| Sperrzeit – *lockout time* | no new alert for this long after a ring (default 60 s) |
-| Kennung der Knöpfe – *button ID* | only change it if you use the blueprint for several TVs – then one per TV |
+| Doorbell | your sensor that turns "on" when someone rings, or the ring event of your video doorbell (`event.…`) |
+| Camera | the camera at the door |
+| TV | the media player of your TV box, ideally the one from **Android TV Remote**. If it is "off", nothing happens. |
+| Detect playback via | *optional.* Android TV Remote only shows "on" or "off", not whether something is playing. If your box has a second entry that reports "playing" (on the Shield it's the Chromecast entry), pick it here. Empty = the TV above. |
+| Pause playback | on = if something is playing, it pauses and only resumes with "Continue watching" |
+| Picture and notification | corner and size of the camera picture, how long the picture (default 90 s) and the notification (30 s) stay, texts and button labels |
+| Only if | *advanced:* an extra condition, e.g. a specific Harmony activity |
+| Lock time | no new alert for this long after a ring (default 60 s) |
+| Button ID | only change it if you use the blueprint for several TVs – then one per TV |
 
 **Save** – done.
 
 ## How it behaves
 
-- **Continue:** the camera picture closes and playback resumes – but only if the blueprint paused it.
+- **Continue watching:** the camera picture closes and playback resumes – but only if the blueprint paused it.
 - **Close picture:** only the camera picture closes. If nothing was playing, this is the only button you need.
 - **No button pressed:** the picture closes by itself after the set time, playback **stays paused**. On purpose: whoever is at the door shouldn't miss anything.
 - **TV off:** nothing happens. For a notification on your phone there is the [doorbell blueprint](klingel.md) – both run fine side by side.
@@ -79,8 +79,8 @@ auto_hide: 20
 |---|---|
 | Nothing shows on the TV | Turn on **"Background Connection"** in QuickBars, then check with the test above. |
 | The automation doesn't start at all | *Automation → Traces* shows why. Usually the TV is "off" or "standby" – which is intended. |
-| Playback doesn't pause | Pick the **Android TV Remote** entry as *Fernseher*. Cast entries only pause apps that cast themselves. |
-| "Film ist pausiert" is missing although something was playing | The selected TV doesn't report "playing". Pick an entry that does under *Wiedergabe erkennen über*. |
+| Playback doesn't pause | Pick the **Android TV Remote** entry as *TV*. Cast entries only pause apps that cast themselves. |
+| "Playback paused" is missing although something was playing | The selected TV doesn't report "playing". Pick an entry that does under *Detect playback via*. |
 | Picture stays black | Is the camera working in Home Assistant? Some cameras need a moment until the picture is there. |
 | One ring is reported several times | Increase the lockout time. |
 

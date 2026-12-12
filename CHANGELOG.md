@@ -4,6 +4,8 @@
 
 **Verbessert: Klingel aufs Handy und aufs TV – Video-Türklingeln direkt auswählbar** – Ring, Google Nest, UniFi Protect und Aqara melden das Klingeln als Ereignis-Entität (`event.…_ding`), nicht als Sensor. Beide Klingel-Blueprints nehmen die jetzt direkt, ein Hilfssensor ist nicht mehr nötig. Jedes neue Ereignis klingelt; ein Neustart, ein Verbindungsabbruch oder das Neuladen der Integration klingelt nicht. Vibrationssensoren laufen unverändert weiter. Auf der Testinstanz mit einer nachgebauten Ring-Klingel geprüft. Frage von Danilo auf Facebook.
 
+**Neu: Klingel aufs TV auf Englisch** – eigene englische Fassung (`en/doorbell/doorbell_tv.yaml`) mit englischen Feldern, Meldung und Knöpfen am Fernseher („Continue watching“ / „Close picture“), Logik identisch mit der deutschen, auf der Testinstanz geprüft. Die englische Anleitung verweist jetzt auf diese Datei.
+
 **Verbessert: Müll-Karte antippen, Erinnerung hört auf** – die Profi-Karte lässt sich antippen, sobald eine Tonne heute oder morgen dran ist; nach der Rückfrage „Papier rausgestellt?“ zeigt sie „✓ Draußen“. Die Müll-Erinnerung hört auf, sobald der Datums-Helfer gesetzt wird, egal ob per Knopf in der Nachricht oder auf dem Dashboard, und räumt die Nachricht von den Handys. Englische Fassung genauso. Wunsch aus #3.
 
 ## v1.6 – 11.12.2026

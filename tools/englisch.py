@@ -9,8 +9,12 @@ Input keys stay the same, so both versions behave identically.
 Each replacement must match at least once – if the German original changes and a text no
 longer matches, the script stops instead of writing a half-translated file.
 
-    python3 tools/englisch.py           # write all English files
+    python3 tools/englisch.py doorbell  # write only targets whose path contains "doorbell"
     python3 tools/englisch.py --check   # only check that all replacements still match
+
+CAUTION (12.12.2026): the English AWTRIX and waste files got hand edits since (AWTRIX NG firmware
+choice, tap-to-confirm) that are NOT in the rules below. Running without a filter overwrites them
+with German text in those places. Always pass a filter until the rules have caught up.
 """
 import os
 import sys
@@ -460,6 +464,111 @@ BLUEPRINTS.update({
 })
 
 
+# Doorbell on the TV (12.12.2026, for the Reddit post – the German input labels were the weak spot)
+BLUEPRINTS.update({
+    "blueprints/automation/klingel/klingel_tv.yaml": {
+        "ziel": "blueprints/automation/en/doorbell/doorbell_tv.yaml",
+        "ersetzen": [
+            ("name: Klingel aufs TV – Kamerabild als Bild-im-Bild (QuickBars)",
+             "name: Doorbell on the TV – camera as picture-in-picture (QuickBars)"),
+            block("  description: >\n    Klingelt es, während", "  domain: automation",
+                  "  description: >\n"
+                  "    When someone rings while the TV is on, playback pauses, the door camera\n"
+                  "    appears as picture-in-picture in a corner, next to a notification with the\n"
+                  "    buttons \"Continue watching\" and \"Close picture\". Playback only resumes\n"
+                  "    when you press \"Continue watching\", so whoever goes to the door doesn't\n"
+                  "    miss anything.\n\n\n"
+                  "    Works with a doorbell sensor (e.g. a vibration sensor on the chime) or\n"
+                  "    directly with a video doorbell that reports a ring as an event entity\n"
+                  "    (Ring, Google Nest, UniFi Protect, Aqara).\n\n\n"
+                  "    Needs the free app \"QuickBars for Home Assistant\" on the TV (Android TV /\n"
+                  "    Google TV, e.g. Nvidia Shield, Chromecast with Google TV) with \"Background\n"
+                  "    Connection\" turned on. No integration is needed in Home Assistant.\n\n\n"
+                  "    Guide: https://github.com/johnkily/ha-blueprints/blob/main/docs/en/klingel_tv.md\n"
+                  "    – like it? A ⭐ on GitHub helps others find it.\n"),
+            ("      name: Klingel-Sensor\n", "      name: Doorbell\n"),
+            block("      description: >-\n        Springt auf „an“, wenn es klingelt", "      selector:\n        entity:\n          filter:\n            - domain: binary_sensor",
+                  "      description: >-\n"
+                  "        Turns \"on\" when someone rings – e.g. a vibration sensor on the chime.\n"
+                  "        Video doorbells like Ring, Google Nest, UniFi Protect or Aqara report a\n"
+                  "        ring as an event (event.…) – you can pick that here directly.\n"),
+            ("      name: Kamera\n      description: Diese Kamera erscheint als Bild-im-Bild.",
+             "      name: Camera\n      description: This camera appears as picture-in-picture."),
+            block("      name: Fernseher\n", "      selector:\n        entity:\n          filter:\n            - domain: media_player\n    wiedergabe:",
+                  "      name: TV\n"
+                  "      description: >\n"
+                  "        The media player of your TV or TV box. Ideally the one from the\n"
+                  "        \"Android TV Remote\" integration: it pauses playback in any app.\n"
+                  "        If it is \"off\", nothing happens.\n"),
+            block("      name: Wiedergabe erkennen über (optional)\n", "      default: \"\"\n",
+                  "      name: Detect playback via (optional)\n"
+                  "      description: >\n"
+                  "        Some media players don't show whether something is playing (Android TV\n"
+                  "        Remote only shows \"on\"). Then pick a second one here that reports\n"
+                  "        \"playing\" – e.g. the Chromecast entry of the same box. Empty = the TV\n"
+                  "        above.\n"),
+            ("      name: Film pausieren\n      description: Läuft gerade etwas, wird es pausiert und erst mit „Weiterschauen“ fortgesetzt.",
+             "      name: Pause playback\n      description: If something is playing, it pauses and only resumes with \"Continue watching\"."),
+            ("      name: Bild und Meldung\n", "      name: Picture and notification\n"),
+            ("          name: Titel über dem Kamerabild\n          default: Haustür",
+             "          name: Title above the camera picture\n          default: Front door"),
+            ("          name: Ecke für das Kamerabild", "          name: Corner for the camera picture"),
+            ("label: oben rechts", "label: top right"),
+            ("label: oben links", "label: top left"),
+            ("label: unten rechts", "label: bottom right"),
+            ("label: unten links", "label: bottom left"),
+            ("          name: Größe des Kamerabilds", "          name: Size of the camera picture"),
+            ("label: klein", "label: small"),
+            ("label: mittel", "label: medium"),
+            ("label: groß", "label: large"),
+            ("          name: Kamerabild anzeigen für", "          name: Show camera picture for"),
+            ("          name: Titel der Meldung\n          default: 🔔 Es klingelt",
+             "          name: Notification title\n          default: 🔔 Someone's at the door"),
+            ("          name: Text der Meldung\n          description: Läuft ein Film, steht davor automatisch „Film ist pausiert – “.\n          default: die Haustür siehst du im Bild.",
+             "          name: Notification text\n          description: If something was playing, \"Playback paused – \" is added in front automatically.\n          default: the front door is in the picture."),
+            ("          name: Meldung anzeigen für\n          description: So lange stehen auch die Knöpfe zur Auswahl.",
+             "          name: Show notification for\n          description: The buttons are available for this long, too."),
+            ("          name: Knopf „Weiterschauen“\n          default: Weiterschauen",
+             "          name: Button \"Continue watching\"\n          default: Continue watching"),
+            ("          name: Knopf „Bild schließen“\n          default: Bild schließen",
+             "          name: Button \"Close picture\"\n          default: Close picture"),
+            ("      name: Für Fortgeschrittene\n", "      name: Advanced\n"),
+            block("          name: Nur wenn (optional)\n", "          default: []\n",
+                  "          name: Only if (optional)\n"
+                  "          description: >\n"
+                  "            Extra condition, e.g. a specific Harmony activity or \"nobody in the\n"
+                  "            living room = don't disturb\".\n"),
+            ("          name: Sperrzeit\n          description: So lange wird nach einem Klingeln nicht noch einmal gemeldet.",
+             "          name: Lock time\n          description: No new alert for this long after a ring."),
+            block("          name: Kennung der Knöpfe\n", "          default: klingel_tv\n",
+                  "          name: Button ID\n"
+                  "          description: >\n"
+                  "            Only change it if you use the blueprint for several TVs – then use\n"
+                  "            one per TV, e.g. \"doorbell_living_room\".\n"),
+            ("  # Sensor: auf „an“. Ereignis-Entität: jedes neue Ereignis (der Zustand ist dessen Zeitpunkt).\n"
+             "  # Nicht aus „nicht verfügbar“ heraus, damit ein Neustart oder Verbindungsabbruch nicht klingelt.",
+             "  # Sensor: to \"on\". Event entity: every new event (its state is the event's time).\n"
+             "  # Not from \"unavailable\", so a restart or lost connection doesn't ring."),
+            ("  # Entität entfernt oder neu angelegt, z. B. beim Neuladen der Integration: kein Klingeln.\n"
+             "  # Holt eine Ereignis-Entität dabei ihren alten Zeitpunkt zurück, zählt das nicht – nur ein frisches Ereignis.",
+             "  # Entity removed or re-created, e.g. when the integration reloads: no ring.\n"
+             "  # If an event entity restores its old time on the way, that doesn't count – only a fresh event."),
+            ("  # Pausieren über den Fernseher selbst (bei Android TV Remote: Pause-Taste,\n  # geht in jeder App).",
+             "  # Pause through the TV itself (with Android TV Remote: the pause key,\n  # works in any app)."),
+            ("  # Die QuickBars-App hört selbst auf diese Events – keine Integration nötig.",
+             "  # The QuickBars app listens to these events itself – no integration needed."),
+            ("'Film ist pausiert – '", "'Playback paused – '"),
+            ("  # Auf einen Knopf warten. Ohne Knopfdruck bleibt der Film pausiert – mit\n  # Absicht: Wer an der Tür war, soll nichts verpassen.",
+             "  # Wait for a button. Without a button press playback stays paused – on\n  # purpose: whoever was at the door shouldn't miss anything."),
+            ("      # Noch einmal dieselbe Kamera öffnen = Bild schließen (QuickBars schaltet um).",
+             "      # Opening the same camera again = close picture (QuickBars toggles)."),
+            ("  # Sperrzeit gegen Mehrfach-Auslösen (ein Vibrationssensor meldet oft mehrmals).",
+             "  # Lock time against repeated triggers (a vibration sensor often reports several times)."),
+        ],
+    },
+})
+
+
 def uebersetzen(quelle, regeln):
     text = open(os.path.join(ROOT, quelle), encoding="utf-8").read()
     fehlt = []
@@ -485,7 +594,10 @@ def uebersetzen(quelle, regeln):
 def main():
     nur_pruefen = "--check" in sys.argv
     ok = True
+    filter_ = [a for a in sys.argv[1:] if not a.startswith("--")]
     for quelle, regeln in BLUEPRINTS.items():
+        if filter_ and not any(f in regeln["ziel"] for f in filter_):
+            continue
         text, fehlt = uebersetzen(quelle, regeln)
         if fehlt:
             ok = False
