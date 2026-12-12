@@ -23,11 +23,15 @@ blueprint:
   input:
     klingel:
       name: Klingel-Sensor
-      description: Springt auf „an“, wenn es klingelt – z. B. der Vibrationssensor am Gong.
+      description: >-
+        Springt auf „an“, wenn es klingelt – z. B. der Vibrationssensor am Gong.
+        Video-Türklingeln wie Ring, Google Nest, UniFi Protect oder Aqara melden
+        das Klingeln als Ereignis (event.…) – die kannst du hier direkt auswählen.
       selector:
         entity:
           filter:
             - domain: binary_sensor
+            - domain: event
     handys:
       name: Handys
       description: Die Home-Assistant-App muss auf den Handys eingerichtet sein.
@@ -110,10 +114,12 @@ mode: single
 max_exceeded: silent
 
 triggers:
+  # Sensor: auf „an“. Ereignis-Entität: jedes neue Ereignis (der Zustand ist dessen Zeitpunkt).
+  # Nicht aus „nicht verfügbar“ heraus, damit ein Neustart oder Verbindungsabbruch nicht klingelt.
   - trigger: state
     entity_id: !input klingel
-    from: "off"
-    to: "on"
+    not_from: unavailable
+    not_to: ["off", unavailable, unknown]
 
 variables:
   handys: !input handys
@@ -124,6 +130,16 @@ variables:
   schwenk_auswahl: !input schwenk_auswahl
   schwenk_position: !input schwenk_position
   sperrzeit: !input sperrzeit
+
+conditions:
+  # Entität entfernt oder neu angelegt, z. B. beim Neuladen der Integration: kein Klingeln.
+  # Holt eine Ereignis-Entität dabei ihren alten Zeitpunkt zurück, zählt das nicht – nur ein frisches Ereignis.
+  - condition: template
+    value_template: >-
+      {% if trigger.from_state is none or trigger.to_state is none %}false
+      {% elif trigger.to_state.domain != 'event' %}true
+      {% else %}{% set t = as_datetime(trigger.to_state.state, none) %}{{ t is not none and now() - t < timedelta(seconds=30) }}
+      {% endif %}
 
 actions:
   - if:

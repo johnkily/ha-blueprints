@@ -15,7 +15,7 @@ Das Ganze läuft über die App **QuickBars for Home Assistant** auf dem Fernsehe
 | | |
 |---|---|
 | **TV-Box oder Fernseher mit Android TV / Google TV** | z. B. Nvidia Shield (bei uns), Chromecast mit Google TV oder ein Fernseher mit Google TV. Darauf die kostenlose App [QuickBars for Home Assistant](https://play.google.com/store/apps/details?id=dev.trooped.tvquickbars) aus dem Play Store. |
-| **Klingel-Sensor** | Irgendetwas, das beim Klingeln „an“ meldet – z. B. ein Vibrationssensor am alten Gong, siehe [Klingel-Anleitung](klingel.md#was-du-brauchst). |
+| **Klingel-Sensor** | Irgendetwas, das beim Klingeln „an“ meldet – z. B. ein Vibrationssensor am alten Gong, siehe [Klingel-Anleitung](klingel.md#was-du-brauchst). Oder das Klingel-Ereignis einer Video-Türklingel (Ring, Google Nest, UniFi Protect, Aqara: `event.…`). |
 | **Kamera** | Jede Kamera, die in Home Assistant eingebunden ist. Bei uns ist es eine [Reolink TrackMix WiFi](https://www.amazon.de/dp/B0B4KB6CTB?tag=elcamdob-21)\* über dem Eingang. |
 | **Fernseher in Home Assistant** | Am besten über die Integration **Android TV Remote** (ist bei Home Assistant dabei). Darüber pausiert der Film in jeder App, auch in Netflix oder YouTube. |
 
@@ -39,7 +39,7 @@ Knopf antippen → **„Blueprint importieren“**.
 
 | Feld | Was eintragen |
 |---|---|
-| Klingel-Sensor | dein Sensor, der beim Klingeln „an“ meldet |
+| Klingel-Sensor | dein Sensor, der beim Klingeln „an“ meldet, oder das Klingel-Ereignis deiner Video-Türklingel |
 | Kamera | die Kamera an der Tür |
 | Fernseher | der Media-Player deiner TV-Box, am besten der aus **Android TV Remote**. Steht er auf „aus“, passiert nichts. |
 | Wiedergabe erkennen über | *optional.* Android TV Remote zeigt nur „an“ oder „aus“, nicht, ob gerade ein Film läuft. Hat deine Box noch einen zweiten Eintrag, der „spielt“ meldet (bei der Shield der Chromecast-Eintrag), den hier wählen. Leer = der Fernseher oben. |

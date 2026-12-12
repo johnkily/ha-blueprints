@@ -12,7 +12,7 @@ Klingelt es, kommt sofort eine Nachricht aufs Handy – mit einem Bild von der T
 
 | | |
 |---|---|
-| **Sensor** | Irgendetwas, das beim Klingeln „an“ meldet. Am einfachsten: ein **Zigbee-Vibrationssensor**, z. B. ein [Tuya-Vibrationssensor TS0210](https://www.amazon.de/dp/B0G4R5VWXW?tag=elcamdob-21)\* wie bei uns oder der [Vibrationssensor von Aqara](https://www.amazon.de/dp/B07PJT939B?tag=elcamdob-21)\*, mit doppelseitigem Klebeband innen auf den Gong geklebt. Ein smarter Klingeltaster oder ein Kontakt am Klingeltrafo geht genauso. |
+| **Sensor** | Irgendetwas, das beim Klingeln „an“ meldet. Am einfachsten: ein **Zigbee-Vibrationssensor**, z. B. ein [Tuya-Vibrationssensor TS0210](https://www.amazon.de/dp/B0G4R5VWXW?tag=elcamdob-21)\* wie bei uns oder der [Vibrationssensor von Aqara](https://www.amazon.de/dp/B07PJT939B?tag=elcamdob-21)\*, mit doppelseitigem Klebeband innen auf den Gong geklebt. Ein smarter Klingeltaster oder ein Kontakt am Klingeltrafo geht genauso. **Schon eine Video-Türklingel?** Ring, Google Nest, UniFi Protect oder Aqara melden das Klingeln als Ereignis (`event.…`, bei Ring z. B. `event.haustuer_ding`). Das kannst du direkt auswählen, ganz ohne Gong-Sensor (Idee von Danilo auf Facebook). |
 | **Handy** | Die **Home-Assistant-App** auf jedem Handy, das benachrichtigt werden soll, angemeldet an deinem Home Assistant. |
 | **Kamera** *(optional)* | Jede Kamera, die in Home Assistant eingebunden ist. Schwenkbare Kameras kann der Blueprint vorher auf die Tür drehen – bei uns hängt eine [Reolink TrackMix WiFi](https://www.amazon.de/dp/B0B4KB6CTB?tag=elcamdob-21)\* über dem Eingang. |
 
@@ -35,7 +35,7 @@ Knopf antippen → **„Blueprint importieren“**.
 
 | Feld | Was eintragen |
 |---|---|
-| Klingel-Sensor | dein Vibrationssensor (die Entität, die „Erkannt“ meldet) |
+| Klingel-Sensor | dein Vibrationssensor (die Entität, die „Erkannt“ meldet) oder das Klingel-Ereignis deiner Video-Türklingel (`event.…`) |
 | Handys | ein oder mehrere Handys mit der Home-Assistant-App |
 | Kamera | die Kamera über der Tür – oder leer lassen |
 | Titel / Text | was in der Nachricht stehen soll |

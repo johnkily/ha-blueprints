@@ -17,7 +17,7 @@ It works through the **QuickBars for Home Assistant** app on the TV. No extra in
 | | |
 |---|---|
 | **TV box or TV with Android TV / Google TV** | e.g. Nvidia Shield (ours), Chromecast with Google TV or a TV with Google TV, with the free [QuickBars for Home Assistant](https://play.google.com/store/apps/details?id=dev.trooped.tvquickbars) app from the Play Store. |
-| **Doorbell sensor** | Anything that turns "on" when someone rings – e.g. a vibration sensor on your old chime, see the [doorbell guide](klingel.md#what-you-need). |
+| **Doorbell sensor** | Anything that turns "on" when someone rings – e.g. a vibration sensor on your old chime, see the [doorbell guide](klingel.md#what-you-need). Or the ring event of a video doorbell (Ring, Google Nest, UniFi Protect, Aqara: `event.…`). |
 | **Camera** | Any camera in Home Assistant. Ours is a [Reolink TrackMix WiFi](https://www.amazon.de/dp/B0B4KB6CTB?tag=elcamdob-21)\* above the entrance. |
 | **TV in Home Assistant** | Ideally through the **Android TV Remote** integration (built into Home Assistant). It pauses playback in any app, including Netflix and YouTube. |
 
@@ -41,7 +41,7 @@ Tap the button → **"Import blueprint"**.
 
 | Field | What to enter |
 |---|---|
-| Klingel-Sensor – *doorbell sensor* | your sensor that turns "on" when someone rings |
+| Klingel-Sensor – *doorbell sensor* | your sensor that turns "on" when someone rings, or the ring event of your video doorbell |
 | Kamera – *camera* | the camera at the door |
 | Fernseher – *TV* | the media player of your TV box, ideally the one from **Android TV Remote**. If it is "off", nothing happens. |
 | Wiedergabe erkennen über – *detect playback via* | *optional.* Android TV Remote only shows "on" or "off", not whether something is playing. If your box has a second entry that reports "playing" (on the Shield it's the Chromecast entry), pick it here. Empty = the TV above. |
