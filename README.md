@@ -110,6 +110,8 @@ Oder einfach hier oben rechts einen ⭐ dalassen und den Blog weiterempfehlen �
 - [AWTRIX 3 – current electricity price in traffic-light colours](https://community.home-assistant.io/t/awtrix-3-current-electricity-price-in-traffic-light-colours-works-with-any-price-sensor-tibber-nordpool-epex/1030093)
 - [AWTRIX 3 – waste bin indicator from any waste calendar](https://community.home-assistant.io/t/awtrix-3-waste-bin-indicator-corner-lights-up-in-the-colour-of-tomorrows-bin-from-any-waste-calendar-ics/1030267)
 - [Waste collection dashboard from any calendar – next pickup per bin, no HACS](https://community.home-assistant.io/t/waste-collection-dashboard-from-any-calendar-ics-next-pickup-per-bin-two-week-strip-no-hacs-needed/1030765)
+- [Lock doors when nobody is home](https://community.home-assistant.io/t/lock-doors-when-nobody-is-home/1033598)
+- [Zigbee watchdog: restart a stuck coordinator automatically (Zigbee2MQTT, SLZB, "SRSP dataRequest" timeout)](https://community.home-assistant.io/t/zigbee-watchdog-restart-a-stuck-coordinator-automatically-zigbee2mqtt-slzb-srsp-datarequest-timeout/1039142)
 
 ## Probleme oder Ideen?
 
