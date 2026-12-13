@@ -1,6 +1,6 @@
 # Änderungen
 
-## Nächstes Release (noch nicht veröffentlicht)
+## v1.7 – 13.12.2026
 
 **Verbessert: Klingel aufs Handy und aufs TV – Video-Türklingeln direkt auswählbar** – Ring, Google Nest, UniFi Protect und Aqara melden das Klingeln als Ereignis-Entität (`event.…_ding`), nicht als Sensor. Beide Klingel-Blueprints nehmen die jetzt direkt, ein Hilfssensor ist nicht mehr nötig. Jedes neue Ereignis klingelt; ein Neustart, ein Verbindungsabbruch oder das Neuladen der Integration klingelt nicht. Vibrationssensoren laufen unverändert weiter. Auf der Testinstanz mit einer nachgebauten Ring-Klingel geprüft. Frage von Danilo auf Facebook.
 
