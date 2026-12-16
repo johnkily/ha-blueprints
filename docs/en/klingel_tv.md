@@ -83,6 +83,8 @@ auto_hide: 20
 | "Playback paused" is missing although something was playing | The selected TV doesn't report "playing". Pick an entry that does under *Detect playback via*. |
 | Picture stays black | Is the camera working in Home Assistant? Some cameras need a moment until the picture is there. |
 | One ring is reported several times | Increase the lockout time. |
+| UniFi Protect warns that `binary_sensor.…_doorbell` is deprecated | Pick the event `event.…_doorbell` under *Doorbell*. The blueprint already supports it, nothing else changes. |
+| "Test" on a condition says `'fernseher' is undefined` | That's expected: the test button in the editor doesn't know the blueprint's variables. Ring for real or use the test above, and please don't disable the conditions. |
 
 QuickBars is a project by [Trooped](https://github.com/Trooped/QuickBars) and has nothing to do with this blueprint – questions about the app are best asked there.
 

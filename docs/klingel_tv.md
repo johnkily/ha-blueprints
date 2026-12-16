@@ -81,6 +81,8 @@ auto_hide: 20
 | „Film ist pausiert“ fehlt, obwohl etwas lief | Der gewählte Fernseher zeigt nicht „spielt“ an. Unter *Wiedergabe erkennen über* einen Eintrag wählen, der es tut. |
 | Bild bleibt schwarz | Läuft die Kamera in Home Assistant? Manche Kameras brauchen einen Moment, bis das Bild steht. |
 | Meldet ein Klingeln mehrfach | Sperrzeit erhöhen. |
+| UniFi Protect warnt: `binary_sensor.…_doorbell` veraltet | Unter *Klingel* das Ereignis `event.…_doorbell` wählen. Der Blueprint kann das schon, sonst ändert sich nichts. |
+| „Testen“ an einer Bedingung meldet `'fernseher' is undefined` | Normal: Der Test-Knopf im Editor kennt die Variablen des Blueprints nicht. Echt klingeln oder den Test oben nehmen, die Bedingungen bitte nicht abschalten. |
 
 QuickBars ist ein Projekt von [Trooped](https://github.com/Trooped/QuickBars) und hat mit diesem Blueprint nichts zu tun – Fragen zur App am besten dort.
 
