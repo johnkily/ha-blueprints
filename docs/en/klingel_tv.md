@@ -48,6 +48,7 @@ Tap the button → **"Import blueprint"**.
 | TV | the media player of your TV box, ideally the one from **Android TV Remote**. If it is "off", nothing happens. |
 | Detect playback via | *optional.* Android TV Remote only shows "on" or "off", not whether something is playing. If your box has a second entry that reports "playing" (on the Shield it's the Chromecast entry), pick it here. Empty = the TV above. |
 | Pause playback | on = if something is playing, it pauses and only resumes with "Continue watching" |
+| Pause even if playback can't be detected | *optional, off by default.* Turn it on with **Android TV Remote** and leave "Detect playback via" empty: that integration never reports "playing", so without this option nothing would pause. On every ring the blueprint then sends "pause" (harmless if nothing plays), and playback resumes only when you press "Continue watching". |
 | Picture and notification | corner and size of the camera picture, how long the picture (default 90 s) and the notification (30 s) stay, texts and button labels |
 | Only if | *advanced:* an extra condition, e.g. a specific Harmony activity |
 | Lock time | no new alert for this long after a ring (default 60 s) |
