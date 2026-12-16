@@ -4,6 +4,8 @@
 
 *📰 From our house: [Kily's World in English](https://kilysworld.com/in-english/) – what our smart home looks like day to day*
 
+*🧩 All blueprints at a glance: [ha-blueprints](https://github.com/johnkily/ha-blueprints), each imported with one click*
+
 <!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.0) on 2026-12-06*<!-- /getestet -->
 
 When someone rings while the TV is on, playback pauses. The door camera appears as picture-in-picture in the top right corner, and a notification in the top left offers two buttons: **Continue watching** and **Close picture**. Playback only resumes when you press "continue". Whoever goes to the door doesn't miss anything.
@@ -16,8 +18,8 @@ It works through the **QuickBars for Home Assistant** app on the TV. No extra in
 
 | | |
 |---|---|
-| **TV box or TV with Android TV / Google TV** | e.g. Nvidia Shield (ours), Chromecast with Google TV or a TV with Google TV, with the free [QuickBars for Home Assistant](https://play.google.com/store/apps/details?id=dev.trooped.tvquickbars) app from the Play Store. |
-| **Doorbell sensor** | Anything that turns "on" when someone rings – e.g. a vibration sensor on your old chime, see the [doorbell guide](klingel.md#what-you-need). Or the ring event of a video doorbell (Ring, Google Nest, UniFi Protect, Aqara: `event.…`). |
+| **TV box or TV with Android TV / Google TV** | e.g. Nvidia Shield (ours), Chromecast with Google TV or a TV with Google TV, with the free [QuickBars for Home Assistant](https://play.google.com/store/apps/details?id=dev.trooped.tvquickbars) app from the Play Store. TVs running Samsung Tizen or LG webOS won't work, QuickBars is only available for Android TV. |
+| **Doorbell sensor** | Anything that turns "on" when someone rings – e.g. a vibration sensor on your old chime, see the [doorbell guide](klingel.md#what-you-need). Or the ring event of a video doorbell (Ring, Google Nest, UniFi Protect, Aqara: `event.…`). With Eufy (Eufy Security integration) pick the sensor `binary_sensor.…_ringing`. |
 | **Camera** | Any camera in Home Assistant. Ours is a [Reolink TrackMix WiFi](https://www.amazon.de/dp/B0B4KB6CTB?tag=elcamdob-21)\* above the entrance. |
 | **TV in Home Assistant** | Ideally through the **Android TV Remote** integration (built into Home Assistant). It pauses playback in any app, including Netflix and YouTube. |
 

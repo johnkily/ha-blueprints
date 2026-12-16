@@ -4,6 +4,8 @@
 
 *📰 Im Blog: [Türklingel am Fernseher: Bild-im-Bild mit Home Assistant](https://kilysworld.com/2026/12/06/es-klingelt-der-film-wartet-die-haustur-als-bild-im-bild-auf-dem-fernseher-mit-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
 
+*🧩 Alle Blueprints auf einen Blick: [ha-blueprints](https://github.com/johnkily/ha-blueprints), jeder mit einem Klick importiert*
+
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
 
 Klingelt es, während der Fernseher läuft, pausiert der Film. Oben rechts erscheint die Kamera an der Tür als Bild-im-Bild, oben links eine Meldung mit zwei Knöpfen: **Weiterschauen** und **Bild schließen**. Weiter geht es erst, wenn du „Weiterschauen“ drückst. So verpasst niemand etwas, während er an der Tür ist.
@@ -14,8 +16,8 @@ Das Ganze läuft über die App **QuickBars for Home Assistant** auf dem Fernsehe
 
 | | |
 |---|---|
-| **TV-Box oder Fernseher mit Android TV / Google TV** | z. B. Nvidia Shield (bei uns), Chromecast mit Google TV oder ein Fernseher mit Google TV. Darauf die kostenlose App [QuickBars for Home Assistant](https://play.google.com/store/apps/details?id=dev.trooped.tvquickbars) aus dem Play Store. |
-| **Klingel-Sensor** | Irgendetwas, das beim Klingeln „an“ meldet – z. B. ein Vibrationssensor am alten Gong, siehe [Klingel-Anleitung](klingel.md#was-du-brauchst). Oder das Klingel-Ereignis einer Video-Türklingel (Ring, Google Nest, UniFi Protect, Aqara: `event.…`). |
+| **TV-Box oder Fernseher mit Android TV / Google TV** | z. B. Nvidia Shield (bei uns), Chromecast mit Google TV oder ein Fernseher mit Google TV. Darauf die kostenlose App [QuickBars for Home Assistant](https://play.google.com/store/apps/details?id=dev.trooped.tvquickbars) aus dem Play Store. Fernseher mit Samsung Tizen oder LG webOS gehen nicht, QuickBars gibt es nur für Android TV. |
+| **Klingel-Sensor** | Irgendetwas, das beim Klingeln „an“ meldet – z. B. ein Vibrationssensor am alten Gong, siehe [Klingel-Anleitung](klingel.md#was-du-brauchst). Oder das Klingel-Ereignis einer Video-Türklingel (Ring, Google Nest, UniFi Protect, Aqara: `event.…`). Bei Eufy (Integration Eufy Security) nimmst du den Sensor `binary_sensor.…_ringing`. |
 | **Kamera** | Jede Kamera, die in Home Assistant eingebunden ist. Bei uns ist es eine [Reolink TrackMix WiFi](https://www.amazon.de/dp/B0B4KB6CTB?tag=elcamdob-21)\* über dem Eingang. |
 | **Fernseher in Home Assistant** | Am besten über die Integration **Android TV Remote** (ist bei Home Assistant dabei). Darüber pausiert der Film in jeder App, auch in Netflix oder YouTube. |
 
