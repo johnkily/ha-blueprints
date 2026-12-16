@@ -72,6 +72,16 @@ blueprint:
       default: true
       selector:
         boolean:
+    pause_always:
+      name: Pause even if playback can't be detected
+      description: >
+        For players that never report "playing" (Android TV Remote only shows
+        "on"): send "pause" on every ring, even if nothing is known to be
+        playing. Harmless when nothing plays. "Continue watching" then resumes
+        playback only when you press it. Needs "Pause playback" turned on.
+      default: false
+      selector:
+        boolean:
     bild:
       name: Picture and notification
       collapsed: true
@@ -192,6 +202,7 @@ variables:
   wiedergabe_eingabe: !input wiedergabe
   wiedergabe: "{{ wiedergabe_eingabe if wiedergabe_eingabe not in ['', none] else fernseher }}"
   pausieren: !input pausieren
+  pause_always: !input pause_always
   kamera_titel: !input kamera_titel
   position: !input position
   groesse: !input groesse
@@ -203,7 +214,9 @@ variables:
   knopf_zu: !input knopf_zu
   sperrzeit: !input sperrzeit
   kennung: !input kennung
-  lief: "{{ pausieren and is_state(wiedergabe, 'playing') }}"
+  erkannt: "{{ is_state(wiedergabe, 'playing') }}"
+  # Pausing was sent (playback seen, or "pause even if not detected" is on).
+  lief: "{{ pausieren and (erkannt or pause_always) }}"
 
 conditions:
   # Entity removed or re-created, e.g. when the integration reloads: no ring.
@@ -246,7 +259,7 @@ actions:
     event_data:
       cid: "{{ kennung }}"
       title: "{{ titel }}"
-      message: "{{ ('Playback paused – ' if lief else '') ~ nachricht }}"
+      message: "{{ ('Playback paused – ' if pausieren and erkannt else '') ~ nachricht }}"
       mdi_icon: mdi:doorbell
       duration: "{{ meldung_dauer | int }}"
       position: "{{ 'top_left' if position != 'top_left' else 'top_right' }}"
