@@ -46,6 +46,7 @@ Knopf antippen → **„Blueprint importieren“**.
 | Fernseher | der Media-Player deiner TV-Box, am besten der aus **Android TV Remote**. Steht er auf „aus“, passiert nichts. |
 | Wiedergabe erkennen über | *optional.* Android TV Remote zeigt nur „an“ oder „aus“, nicht, ob gerade ein Film läuft. Hat deine Box noch einen zweiten Eintrag, der „spielt“ meldet (bei der Shield der Chromecast-Eintrag), den hier wählen. Leer = der Fernseher oben. |
 | Film pausieren | an = läuft etwas, wird es pausiert und erst mit „Weiterschauen“ fortgesetzt |
+| Auch pausieren, wenn keine Wiedergabe erkannt wird | *optional, Standard aus.* Einschalten bei **Android TV Remote**, wenn du keinen zweiten Eintrag unter *Wiedergabe erkennen über* hast: Die Integration meldet nie „spielt“, ohne diese Option pausiert also nichts. Dann schickt der Blueprint bei jedem Klingeln „Pause“ (läuft nichts, schadet das nicht), und weiter geht es nur, wenn du „Weiterschauen“ drückst. |
 | Bild und Meldung | Ecke und Größe des Kamerabilds, wie lange Bild (Vorgabe 90 s) und Meldung (30 s) stehen, Texte und Beschriftung der Knöpfe |
 | Nur wenn | *für Fortgeschrittene:* eine zusätzliche Bedingung, z. B. eine bestimmte Harmony-Aktivität |
 | Sperrzeit | so lange wird nach einem Klingeln nicht erneut gemeldet (Vorgabe 60 s) |
@@ -80,7 +81,7 @@ auto_hide: 20
 | Auf dem Fernseher kommt nichts | In QuickBars **„Background Connection“** einschalten. Danach mit dem Test oben prüfen. |
 | Automation startet gar nicht | *Automation → Traces* zeigen, woran es liegt. Meist steht der Fernseher auf „aus“ oder „Standby“ – dann ist das so gewollt. |
 | Film pausiert nicht | Unter *Fernseher* den Eintrag aus **Android TV Remote** wählen. Cast-Einträge pausieren nur Apps, die selbst casten. |
-| „Film ist pausiert“ fehlt, obwohl etwas lief | Der gewählte Fernseher zeigt nicht „spielt“ an. Unter *Wiedergabe erkennen über* einen Eintrag wählen, der es tut. |
+| „Film ist pausiert“ fehlt, obwohl etwas lief | Der gewählte Fernseher zeigt nicht „spielt“ an. Unter *Wiedergabe erkennen über* einen Eintrag wählen, der es tut. Gibt es keinen, *Auch pausieren, wenn keine Wiedergabe erkannt wird* einschalten. Der Film pausiert dann, nur der Hinweis in der Meldung fehlt. |
 | Bild bleibt schwarz | Läuft die Kamera in Home Assistant? Manche Kameras brauchen einen Moment, bis das Bild steht. |
 | Meldet ein Klingeln mehrfach | Sperrzeit erhöhen. |
 | UniFi Protect warnt: `binary_sensor.…_doorbell` veraltet | Unter *Klingel* das Ereignis `event.…_doorbell` wählen. Der Blueprint kann das schon, sonst ändert sich nichts. |

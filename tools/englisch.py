@@ -558,6 +558,17 @@ BLUEPRINTS.update({
             ("  # Die QuickBars-App hört selbst auf diese Events – keine Integration nötig.",
              "  # The QuickBars app listens to these events itself – no integration needed."),
             ("'Film ist pausiert – '", "'Playback paused – '"),
+            # PR #6 (mikaYX, 16.12.2026): pause even without playback detection
+            block("    pause_always:\n      name: Auch pausieren", "      default: false\n",
+                  "    pause_always:\n"
+                  "      name: Pause even if playback can't be detected\n"
+                  "      description: >\n"
+                  "        For players that never report \"playing\" (Android TV Remote only shows\n"
+                  "        \"on\"): send \"pause\" on every ring, even if nothing is known to be\n"
+                  "        playing. Harmless when nothing plays. \"Continue watching\" then resumes\n"
+                  "        playback only when you press it. Needs \"Pause playback\" turned on.\n"),
+            ("  # Pause wurde geschickt (Wiedergabe erkannt oder „Auch pausieren …“ an).",
+             "  # Pausing was sent (playback seen, or \"pause even if not detected\" is on)."),
             ("  # Auf einen Knopf warten. Ohne Knopfdruck bleibt der Film pausiert – mit\n  # Absicht: Wer an der Tür war, soll nichts verpassen.",
              "  # Wait for a button. Without a button press playback stays paused – on\n  # purpose: whoever was at the door shouldn't miss anything."),
             ("      # Noch einmal dieselbe Kamera öffnen = Bild schließen (QuickBars schaltet um).",

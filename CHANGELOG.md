@@ -1,5 +1,9 @@
 # Änderungen
 
+## v1.8 – 16.12.2026
+
+**Verbessert: Klingel aufs TV – pausiert auch ohne Wiedergabe-Erkennung** – neue Option *Auch pausieren, wenn keine Wiedergabe erkannt wird* (Standard aus). Gedacht für Android TV Remote, das nie „spielt“ meldet: Ist sie an, geht bei jedem Klingeln „Pause“ raus, und weiter geht es nur mit „Weiterschauen“. Der Hinweis „Film ist pausiert“ steht nur dann in der Meldung, wenn wirklich eine Wiedergabe erkannt wurde. Bestehende Automationen laufen unverändert. Englische Fassung genauso (*Pause even if playback can't be detected*). Beigesteuert von @mikaYX in #6 (Issue #4), auf der Testinstanz in beiden Sprachen geprüft. Die Anleitung erklärt außerdem die UniFi-Protect-Warnung (#5), den Test-Knopf an Bedingungen, Eufy-Klingeln und dass Samsung- und LG-Fernseher nicht gehen.
+
 ## v1.7 – 13.12.2026
 
 **Verbessert: Klingel aufs Handy und aufs TV – Video-Türklingeln direkt auswählbar** – Ring, Google Nest, UniFi Protect und Aqara melden das Klingeln als Ereignis-Entität (`event.…_ding`), nicht als Sensor. Beide Klingel-Blueprints nehmen die jetzt direkt, ein Hilfssensor ist nicht mehr nötig. Jedes neue Ereignis klingelt; ein Neustart, ein Verbindungsabbruch oder das Neuladen der Integration klingelt nicht. Vibrationssensoren laufen unverändert weiter. Auf der Testinstanz mit einer nachgebauten Ring-Klingel geprüft. Frage von Danilo auf Facebook.

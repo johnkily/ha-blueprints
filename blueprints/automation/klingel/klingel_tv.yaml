@@ -73,6 +73,16 @@ blueprint:
       default: true
       selector:
         boolean:
+    pause_always:
+      name: Auch pausieren, wenn keine Wiedergabe erkannt wird
+      description: >
+        Für Fernseher, die nie „spielt“ melden (Android TV Remote zeigt nur „an“):
+        Bei jedem Klingeln „Pause“ schicken, auch wenn nicht bekannt ist, ob etwas
+        läuft. Läuft nichts, schadet das nicht. „Weiterschauen“ setzt dann nur fort,
+        wenn du es drückst. Braucht „Film pausieren“.
+      default: false
+      selector:
+        boolean:
     bild:
       name: Bild und Meldung
       collapsed: true
@@ -193,6 +203,7 @@ variables:
   wiedergabe_eingabe: !input wiedergabe
   wiedergabe: "{{ wiedergabe_eingabe if wiedergabe_eingabe not in ['', none] else fernseher }}"
   pausieren: !input pausieren
+  pause_always: !input pause_always
   kamera_titel: !input kamera_titel
   position: !input position
   groesse: !input groesse
@@ -204,7 +215,9 @@ variables:
   knopf_zu: !input knopf_zu
   sperrzeit: !input sperrzeit
   kennung: !input kennung
-  lief: "{{ pausieren and is_state(wiedergabe, 'playing') }}"
+  erkannt: "{{ is_state(wiedergabe, 'playing') }}"
+  # Pause wurde geschickt (Wiedergabe erkannt oder „Auch pausieren …“ an).
+  lief: "{{ pausieren and (erkannt or pause_always) }}"
 
 conditions:
   # Entität entfernt oder neu angelegt, z. B. beim Neuladen der Integration: kein Klingeln.
@@ -247,7 +260,7 @@ actions:
     event_data:
       cid: "{{ kennung }}"
       title: "{{ titel }}"
-      message: "{{ ('Film ist pausiert – ' if lief else '') ~ nachricht }}"
+      message: "{{ ('Film ist pausiert – ' if pausieren and erkannt else '') ~ nachricht }}"
       mdi_icon: mdi:doorbell
       duration: "{{ meldung_dauer | int }}"
       position: "{{ 'top_left' if position != 'top_left' else 'top_right' }}"

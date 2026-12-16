@@ -83,7 +83,7 @@ auto_hide: 20
 | Nothing shows on the TV | Turn on **"Background Connection"** in QuickBars, then check with the test above. |
 | The automation doesn't start at all | *Automation → Traces* shows why. Usually the TV is "off" or "standby" – which is intended. |
 | Playback doesn't pause | Pick the **Android TV Remote** entry as *TV*. Cast entries only pause apps that cast themselves. |
-| "Playback paused" is missing although something was playing | The selected TV doesn't report "playing". Pick an entry that does under *Detect playback via*. |
+| "Playback paused" is missing although something was playing | The selected TV doesn't report "playing". Pick an entry that does under *Detect playback via*. If there is none, turn on *Pause even if playback can't be detected*. Playback then pauses, only the hint in the notification is missing. |
 | Picture stays black | Is the camera working in Home Assistant? Some cameras need a moment until the picture is there. |
 | One ring is reported several times | Increase the lockout time. |
 | UniFi Protect warns that `binary_sensor.…_doorbell` is deprecated | Pick the event `event.…_doorbell` under *Doorbell*. The blueprint already supports it, nothing else changes. |
