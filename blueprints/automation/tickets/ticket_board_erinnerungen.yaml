@@ -216,8 +216,10 @@ actions:
               {% endif %}
             {% endif %}
             {% if g.art %}
-              {% set wer = m.a | default('') %}
-              {% set name = (state_attr(wer, 'friendly_name') or '') if wer else '' %}
+              {# Zuständige: eine Person als Text, seit Karte 1.3.0 auch mehrere als Liste #}
+              {% set roh = m.a | default('') %}
+              {% set wer = (roh if roh is list else ([roh] if roh else [])) | select('string') | list %}
+              {% set name = wer | map('state_attr', 'friendly_name') | reject('none') | join(' & ') %}
               {% set ns.l = ns.l + [{'zeile': g.art ~ ' ' ~ i.summary ~ ' – ' ~ g.text ~ ((' · ' ~ name) if name else ''),
                                      'a': wer, 'rang': ['🔥', '📅', '👀', '💤'].index(g.art)}] %}
             {% endif %}
@@ -239,8 +241,8 @@ actions:
         {% set ns = namespace(l=[]) %}
         {% if zustaendige %}
           {% set app = integration_entities('mobile_app') %}
-          {% for wer in treffer | map(attribute='a') | reject('eq', '') | unique %}
-            {% set zeilen = treffer | selectattr('a', 'eq', wer) | map(attribute='zeile') | list %}
+          {% for wer in treffer | map(attribute='a') | sum(start=[]) | unique %}
+            {% set zeilen = treffer | selectattr('a', 'contains', wer) | map(attribute='zeile') | list %}
             {% for tr in state_attr(wer, 'device_trackers') or [] if tr in app %}
               {% set ziel = device_attr(device_id(tr), 'name') | slugify %}
               {% if ziel and ziel not in feste %}

@@ -94,7 +94,7 @@ personen:
 
 - `entity` – deine To-do-Liste (Pflicht)
 - `titel` – Überschrift über dem Board
-- `personen` – wer Tickets übernehmen kann. Ohne diese Zeilen gibt es keine Zuständigen und keine Personen-Filter.
+- `personen` – wer Tickets übernehmen kann. Ohne diese Zeilen gibt es keine Zuständigen und keine Personen-Filter. Seit Version 1.3.0 kann ein Ticket auch mehreren gehören: im Ticket einfach mehrere Personen antippen. Die Erinnerungen aus Stufe 3 gehen dann an alle.
 - `archiv` – wie viele erledigte Tickets sichtbar sind (Vorgabe 6)
 - `spalten` – eigene Spaltennamen, wenn dir „Reingerotzt“ & Co. nicht gefallen (seit Version 1.2.0). Nur die Spalten nennen, die anders heißen sollen:
 
@@ -106,6 +106,7 @@ personen:
   ```
 
   Die Schlüssel sind `neu`, `beredet`, `arbeit`, `abnahme` und `erledigt`. Im Ticket steht nur der Schlüssel, umbenennen ändert also nichts an deinen Tickets. Die Erinnerungen aus Stufe 3 schreiben weiter „Abnahme“.
+- `anordnung: untereinander` – auf dem Handy stehen die Spalten dann untereinander, statt dass du seitlich wischst (seit Version 1.3.0). Auf Tablet und PC bleibt alles nebeneinander.
 
 Am besten passt die Karte in eine Ansicht vom Typ **Panel** oder in einen Abschnitt über die volle Breite.
 
