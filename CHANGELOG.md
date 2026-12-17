@@ -1,5 +1,9 @@
 # Änderungen
 
+## Nächstes Release (noch nicht veröffentlicht)
+
+**Ticket-Board 1.2.0** – eigene Spaltennamen mit `spalten` (oder `columns`), z. B. `neu: Ideen` statt „Reingerotzt“. Nur die genannten Spalten ändern sich, im Ticket steht weiter nur der Schlüssel. Auf der Testinstanz geprüft. Wunsch von Florian auf Facebook.
+
 ## v1.8 – 16.12.2026
 
 **Verbessert: Klingel aufs TV – pausiert auch ohne Wiedergabe-Erkennung** – neue Option *Auch pausieren, wenn keine Wiedergabe erkannt wird* (Standard aus). Gedacht für Android TV Remote, das nie „spielt“ meldet: Ist sie an, geht bei jedem Klingeln „Pause“ raus, und weiter geht es nur mit „Weiterschauen“. Der Hinweis „Film ist pausiert“ steht nur dann in der Meldung, wenn wirklich eine Wiedergabe erkannt wurde. Bestehende Automationen laufen unverändert. Englische Fassung genauso (*Pause even if playback can't be detected*). Beigesteuert von @mikaYX in #6 (Issue #4), auf der Testinstanz in beiden Sprachen geprüft. Die Anleitung erklärt außerdem die UniFi-Protect-Warnung (#5), den Test-Knopf an Bedingungen, Eufy-Klingeln und dass Samsung- und LG-Fernseher nicht gehen.

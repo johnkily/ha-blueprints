@@ -98,6 +98,16 @@ personen:
 - `titel` – heading above the board (*title*)
 - `personen` – who can take on tickets (*persons*). Without these lines there are no assignees and no person filters.
 - `archiv` – how many done tickets are visible (*archive*, default 6)
+- `spalten` – your own column names (*columns*, since version 1.2.0). Only list the columns you want to rename:
+
+  ```yaml
+  spalten:
+    neu: Ideas
+    beredet: Planned
+    erledigt: Finished
+  ```
+
+  The keys are `neu` (Inbox), `beredet` (Discussing), `arbeit` (In progress), `abnahme` (Review) and `erledigt` (Done). A ticket only stores the key, so renaming never changes your tickets. The reminders from level 3 still say "review".
 
 The card fits best in a **Panel** view or a full-width section.
 
