@@ -48,7 +48,7 @@ Alle Stufen arbeiten mit **To-do-Listen von Home Assistant**. Von Stufe 2 auf 3 
 
 - **Fünf Spalten:** Reingerotzt, Wird beredet, In Arbeit, Abnahme, Erledigt. Am PC einfach Karten zwischen den Spalten ziehen, am Handy tippen und den Status wählen.
 - **Wie eilig:** Irgendwann, Diese Woche, Brennt. Brennende Tickets leuchten rot.
-- **Wer kümmert sich:** mit Foto aus der Person in Home Assistant. Filter für Alle, Meine oder je Person.
+- **Wer kümmert sich:** mit Foto aus der Person in Home Assistant. Filter für Alle, Meine oder je Person. „Meine“ zeigt, was dir zugewiesen ist, und deine eigenen Wünsche, solange sie noch niemand übernommen hat oder auf deine Abnahme warten.
 - **Fällig:** mit Schnellwahl „in 1 Woche“, „in 2 Wochen“, „in 1 Monat“. Überfällige Tickets sind rot markiert.
 - **Wie wichtig:** bis zu fünf Herzchen.
 - **Verlauf und Kommentare:** jede Statusänderung mit Name und Uhrzeit, dazu Kommentare wie in einem Chat.

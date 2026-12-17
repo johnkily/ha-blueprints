@@ -50,7 +50,7 @@ All levels use **Home Assistant to-do lists**. Going from level 2 to 3 loses not
 
 - **Five columns:** Inbox, Discussing, In progress, Review, Done (German labels in the screenshots). On a PC, drag cards between columns; on a phone, tap and pick the status.
 - **How urgent:** Someday, This week, Urgent. Urgent tickets glow red.
-- **Who takes care:** with the picture of the person in Home Assistant. Filters for All, Mine or per person.
+- **Who takes care:** with the picture of the person in Home Assistant. Filters for All, Mine or per person. “Mine” shows what is assigned to you, plus your own requests as long as nobody has taken them yet or they wait for your review.
 - **Due date:** with quick picks “in 1 week”, “in 2 weeks”, “in 1 month”. Overdue tickets are marked red.
 - **How important:** up to five hearts.
 - **History and comments:** every status change with name and time, plus comments like in a chat.

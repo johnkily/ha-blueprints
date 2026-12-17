@@ -6,6 +6,8 @@
 
 **Ticket-Board 1.3.0** – ein Ticket kann mehreren Personen gehören (im Ticket mehrere antippen), die Karte zeigt dann alle Avatare, die Personen-Filter finden es bei jedem. Eine Person wird weiter wie bisher gespeichert, alte Tickets bleiben gültig. Neu außerdem `anordnung: untereinander` (oder `layout: stacked`): auf dem Handy stehen die Spalten untereinander statt zum Wischen. Die **Erinnerungen (Stufe 3)** nennen alle Zuständigen und schicken jedem seine Tickets. Beides auf der Testinstanz geprüft. Wünsche von Daniel auf GitHub (ticket-board-card #1) und MavarioX bei simon42.
 
+**Ticket-Board 1.3.1** – behoben: „Meine“ zeigte auch Tickets, die man selbst angelegt, aber jemand anderem zugewiesen hatte. Jetzt: mir zugewiesen, oder von mir gewünscht und noch ohne Zuständige bzw. wartet auf meine Abnahme. Auf der Testinstanz geprüft. Gemeldet von Daniel (ticket-board-card #2).
+
 ## v1.8 – 16.12.2026
 
 **Verbessert: Klingel aufs TV – pausiert auch ohne Wiedergabe-Erkennung** – neue Option *Auch pausieren, wenn keine Wiedergabe erkannt wird* (Standard aus). Gedacht für Android TV Remote, das nie „spielt“ meldet: Ist sie an, geht bei jedem Klingeln „Pause“ raus, und weiter geht es nur mit „Weiterschauen“. Der Hinweis „Film ist pausiert“ steht nur dann in der Meldung, wenn wirklich eine Wiedergabe erkannt wurde. Bestehende Automationen laufen unverändert. Englische Fassung genauso (*Pause even if playback can't be detected*). Beigesteuert von @mikaYX in #6 (Issue #4), auf der Testinstanz in beiden Sprachen geprüft. Die Anleitung erklärt außerdem die UniFi-Protect-Warnung (#5), den Test-Knopf an Bedingungen, Eufy-Klingeln und dass Samsung- und LG-Fernseher nicht gehen.
