@@ -22,6 +22,21 @@ Die Tickets liegen in einer ganz normalen **To-do-Liste von Home Assistant**. Ke
 
 Alle Stufen arbeiten mit **To-do-Listen von Home Assistant**. Von Stufe 2 auf 3 geht nichts verloren, der Blueprint liest einfach mit. Nur beim Wechsel von 1 auf 2 legt man die offenen Tickets einmal neu an, die Profi-Karte übernimmt die Einträge der einfachen Variante nicht automatisch.
 
+### Schnellstart: das Board in drei Schritten
+
+Neu bei Home Assistant? Dann so, die Einzelheiten stehen weiter unten.
+
+1. **Liste anlegen:** *Einstellungen → Geräte & Dienste → Integration hinzufügen* → **Lokale To-do-Liste**, Name „Hausmeisterei“.
+2. **Karte holen:** im Marketplace (früher HACS) nach **Ticket Board Card** suchen → *Herunterladen*. Danach die App bzw. den Browser **einmal komplett neu laden**, sonst kennt Home Assistant die Karte noch nicht.
+3. **Karte einfügen:** Dashboard bearbeiten → *Karte hinzufügen* → in der Liste **Ticket-Board** wählen. Sie nimmt deine To-do-Liste von selbst. Oder ganz unten *Manuell* und das hier:
+
+   ```yaml
+   type: custom:ticket-board-card
+   entity: todo.hausmeisterei
+   ```
+
+Siehst du einen roten Text statt des Boards, steht darin, was fehlt. Personen, Titel und alles andere kannst du später ergänzen. Ohne Marketplace? Dann fang mit [Stufe 1](#einfach-ohne-installation) an, die braucht keine Installation.
+
 **Und darüber?** Bei uns arbeitet zusätzlich eine KI freigegebene Tickets nachts ab und legt sie zur Abnahme hin. Das ist (noch) kein Baustein zum Nachbauen, sondern unser eigenes, über Monate gewachsenes System. Wie es läuft, steht im Blog: [Unser Hausmeister ist eine KI](https://kilysworld.com/2026/11/22/unser-hausmeister-ist-eine-ki-wie-claude-nachts-unsere-smart-home-tickets-abarbeitet/).
 
 ## Einfach (ohne Installation)
@@ -154,6 +169,7 @@ Ist nichts fällig, kommt auch nichts. Der Blueprint gehört zur Profi-Karte: Ei
 
 | Problem | Lösung |
 |---|---|
+| Roter Text „Die To-do-Liste … gibt es noch nicht“ | Liste wie im Schnellstart anlegen oder hinter `entity` den Namen deiner Liste eintragen. Der Text zeigt deine vorhandenen Listen. |
 | „Custom element doesn't exist“ | Karte im Marketplace heruntergeladen bzw. Ressource eingetragen (Schritt 2)? Danach Browser bzw. App neu laden. |
 | Board bleibt leer mit Fehlermeldung | Stimmt der Name der To-do-Liste unter `entity`? |
 | „Meine“ zeigt nichts | Ist dein HA-Benutzer mit deiner Person verknüpft? |

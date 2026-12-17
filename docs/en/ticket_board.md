@@ -22,6 +22,21 @@ The tickets live in a normal **Home Assistant to-do list**. No scripts, no `conf
 
 All levels use **Home Assistant to-do lists**. Going from level 2 to 3 loses nothing, the blueprint simply reads along. Only when switching from 1 to 2 you add the open tickets once more – the pro card doesn't take over the items of the simple version.
 
+### Quick start: the board in three steps
+
+New to Home Assistant? Do this, the details follow below.
+
+1. **Create the list:** *Settings → Devices & services → Add integration* → **Local To-do**, name it “Hausmeisterei” (or anything you like).
+2. **Get the card:** in the Marketplace (formerly HACS) search for **Ticket Board Card** → *Download*. Then **fully reload** the app or browser once, otherwise Home Assistant doesn't know the card yet.
+3. **Add the card:** edit a dashboard → *Add card* → pick **Ticket-Board** from the list. It picks up your to-do list by itself. Or scroll down to *Manual* and paste:
+
+   ```yaml
+   type: custom:ticket-board-card
+   entity: todo.hausmeisterei
+   ```
+
+If you see red text instead of the board, it tells you what's missing. People, title and everything else can come later. No Marketplace? Start with [level 1](#simple-no-installation), it needs no installation.
+
 **And beyond that?** In our house an AI also works through approved tickets at night and leaves them for review. That isn't a building block to copy (yet), it's our own system that grew over months. Our blog describes it (in German) – start at [Kily's World in English](https://kilysworld.com/in-english/).
 
 ## Simple (no installation)
@@ -158,6 +173,7 @@ If nothing is due, nothing is sent. The blueprint belongs to the pro card: items
 
 | Problem | Solution |
 |---|---|
+| Red text “The to-do list … doesn't exist yet” | Create the list as in the quick start, or put the name of your list after `entity`. The text shows your existing lists. |
 | “Custom element doesn't exist” | Card downloaded in the Marketplace or resource added (step 2)? Then reload the browser or app. |
 | Board stays empty with an error | Is the to-do list name under `entity` correct? |
 | “Mine” shows nothing | Is your HA user linked to your person? |
