@@ -80,7 +80,7 @@ auto_hide: 20
 | Problem | Lösung |
 |---|---|
 | Auf dem Fernseher kommt nichts | In QuickBars **„Background Connection“** einschalten. Danach mit dem Test oben prüfen. |
-| Auf dem Fernseher steht kurz „Camera not found“ | Die Kamera fehlt in QuickBars. In der App als Entität hinzufügen (Schritt 1). |
+| Auf dem Fernseher steht kurz „Camera not found“ | Die Kamera fehlt in QuickBars. In der App als Entität hinzufügen (Schritt 1). UniFi Protect legt je Kanal eine eigene Kamera-Entität an (hoch/mittel/niedrig). Nimm die, die du in QuickBars gespeichert hast. |
 | Automation startet gar nicht | *Automation → Traces* zeigen, woran es liegt. Meist steht der Fernseher auf „aus“ oder „Standby“ – dann ist das so gewollt. |
 | Film pausiert nicht | Unter *Fernseher* den Eintrag aus **Android TV Remote** wählen. Cast-Einträge pausieren nur Apps, die selbst casten. |
 | „Film ist pausiert“ fehlt, obwohl etwas lief | Der gewählte Fernseher zeigt nicht „spielt“ an. Unter *Wiedergabe erkennen über* einen Eintrag wählen, der es tut. Gibt es keinen, *Auch pausieren, wenn keine Wiedergabe erkannt wird* einschalten. Der Film pausiert dann, nur der Hinweis in der Meldung fehlt. |
