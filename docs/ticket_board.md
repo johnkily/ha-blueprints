@@ -26,9 +26,9 @@ Alle Stufen arbeiten mit **To-do-Listen von Home Assistant**. Von Stufe 2 auf 3 
 
 Neu bei Home Assistant? Dann so, die Einzelheiten stehen weiter unten.
 
-1. **Liste anlegen:** *Einstellungen → Geräte & Dienste → Integration hinzufügen* → **Lokale To-do-Liste**, Name „Hausmeisterei“.
+1. **Liste anlegen:** *Einstellungen → Geräte & Dienste → Integration hinzufügen* → **Lokales To-do**, Name „Hausmeisterei“.
 2. **Karte holen:** im Marketplace (früher HACS) nach **Ticket Board Card** suchen → *Herunterladen*. Danach die App bzw. den Browser **einmal komplett neu laden**, sonst kennt Home Assistant die Karte noch nicht.
-3. **Karte einfügen:** Dashboard bearbeiten → *Karte hinzufügen* → in der Liste **Ticket-Board** wählen. Sie nimmt deine To-do-Liste von selbst. Oder ganz unten *Manuell* und das hier:
+3. **Karte einfügen:** Die automatische „Übersicht“ lässt sich nicht direkt bearbeiten. Am einfachsten ein eigenes Dashboard anlegen: *Einstellungen → Dashboards → Dashboard hinzufügen → Neues Dashboard von Grund auf*, Name z. B. „Tickets“. Dort oben rechts auf den Stift → *Karte hinzufügen* → in der Liste **Ticket-Board** wählen. Sie nimmt deine To-do-Liste von selbst. Oder ganz unten *Manuell* und das hier:
 
    ```yaml
    type: custom:ticket-board-card
@@ -43,7 +43,7 @@ Siehst du einen roten Text statt des Boards, steht darin, was fehlt. Personen, T
 
 ![Einfaches Board aus drei To-do-Listen](bilder/ticketboard_einfach.png)
 
-**1. Listen anlegen:** *Einstellungen → Geräte & Dienste → Integration hinzufügen* → **Lokale To-do-Liste**, das Ganze zwei- oder dreimal, z. B. „Ideen“, „In Arbeit“ und „Abnahme“.
+**1. Listen anlegen:** *Einstellungen → Geräte & Dienste → Integration hinzufügen* → **Lokales To-do**, das Ganze zwei- oder dreimal, z. B. „Ideen“, „In Arbeit“ und „Abnahme“.
 
 **2. Blueprint importieren:**
 
@@ -75,7 +75,7 @@ Siehst du einen roten Text statt des Boards, steht darin, was fehlt. Personen, T
 
 ### 1. To-do-Liste anlegen
 
-*Einstellungen → Geräte & Dienste → Integration hinzufügen* → **Lokale To-do-Liste** → Name z. B. „Hausmeisterei“. Danach gibt es die Entität `todo.hausmeisterei`.
+*Einstellungen → Geräte & Dienste → Integration hinzufügen* → **Lokales To-do** → Name z. B. „Hausmeisterei“. Danach gibt es die Entität `todo.hausmeisterei`.
 
 ### 2. Karte installieren
 

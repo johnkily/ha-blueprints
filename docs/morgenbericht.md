@@ -12,7 +12,7 @@ Was war nachts los? Der Blueprint schreibt nachts in eine To-do-Liste, was auff�
 
 | | |
 |---|---|
-| **Eine Lokale To-do-Liste** | *Einstellungen → Geräte & Dienste → Integration hinzufügen → Lokale To-do-Liste*, Name z. B. „Nachtbericht“. Sie gehört dem Blueprint allein: Er leert sie jeden Abend. |
+| **Eine Lokale To-do-Liste** | *Einstellungen → Geräte & Dienste → Integration hinzufügen → Lokales To-do*, Name z. B. „Nachtbericht“. Sie gehört dem Blueprint allein: Er leert sie jeden Abend. |
 | **Kontakte, Schlösser, Bewegungsmelder** | was du hast – alles ist optional |
 | **Stromzähler** *(optional)* | ein Energie-Sensor in kWh, z. B. der Netzbezug aus dem Energie-Dashboard. Diese Prüfung braucht Home Assistant 2026.10 oder neuer. |
 

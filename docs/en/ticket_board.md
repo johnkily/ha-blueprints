@@ -28,7 +28,7 @@ New to Home Assistant? Do this, the details follow below.
 
 1. **Create the list:** *Settings → Devices & services → Add integration* → **Local To-do**, name it “Hausmeisterei” (or anything you like).
 2. **Get the card:** in the Marketplace (formerly HACS) search for **Ticket Board Card** → *Download*. Then **fully reload** the app or browser once, otherwise Home Assistant doesn't know the card yet.
-3. **Add the card:** edit a dashboard → *Add card* → pick **Ticket-Board** from the list. It picks up your to-do list by itself. Or scroll down to *Manual* and paste:
+3. **Add the card:** the automatic “Overview” can't be edited directly. Easiest is a dashboard of your own: *Settings → Dashboards → Add dashboard → New dashboard from scratch*, e.g. “Tickets”. Open it, tap the pencil top right → *Add card* → pick **Ticket-Board** from the list. It picks up your to-do list by itself. Or scroll down to *Manual* and paste:
 
    ```yaml
    type: custom:ticket-board-card
