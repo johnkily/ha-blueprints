@@ -28,6 +28,7 @@ It works through the **QuickBars for Home Assistant** app on the TV. No extra in
 1. Install QuickBars on the TV and open it.
 2. Connect it to Home Assistant: enter the address and a **long-lived access token** (in Home Assistant under *Profile → Security*, at the bottom).
 3. Turn on **"Background Connection"** in the app settings.
+4. Add your door camera as an entity in QuickBars. QuickBars only opens cameras that are saved in the app.
 
 > **Important:** without "Background Connection" nothing arrives. Home Assistant doesn't notice, there is no error message. That's exactly why our first test stayed blank.
 
@@ -81,6 +82,7 @@ auto_hide: 20
 | Problem | Solution |
 |---|---|
 | Nothing shows on the TV | Turn on **"Background Connection"** in QuickBars, then check with the test above. |
+| The TV briefly shows "Camera not found" | The camera is missing in QuickBars. Add it as an entity in the app (step 1). UniFi Protect creates one camera entity per channel (high/medium/low). Use the one you saved in QuickBars. |
 | The automation doesn't start at all | *Automation → Traces* shows why. Usually the TV is "off" or "standby" – which is intended. |
 | Playback doesn't pause | Pick the **Android TV Remote** entry as *TV*. Cast entries only pause apps that cast themselves. |
 | "Playback paused" is missing although something was playing | The selected TV doesn't report "playing". Pick an entry that does under *Detect playback via*. If there is none, turn on *Pause even if playback can't be detected*. Playback then pauses, only the hint in the notification is missing. |

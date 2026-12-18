@@ -26,6 +26,7 @@ Das Ganze läuft über die App **QuickBars for Home Assistant** auf dem Fernsehe
 1. QuickBars auf dem Fernseher installieren und öffnen.
 2. Mit Home Assistant verbinden: Adresse eingeben und einen **langlebigen Zugangstoken** (in Home Assistant unter *Profil → Sicherheit*, ganz unten).
 3. In den Einstellungen der App **„Background Connection“** einschalten.
+4. Die Türkamera in QuickBars als Entität hinzufügen. QuickBars öffnet nur Kameras, die in der App gespeichert sind.
 
 > **Wichtig:** Ohne „Background Connection“ kommt nichts an. Home Assistant merkt davon nichts, es gibt keine Fehlermeldung. Bei uns war genau das der Grund, warum der erste Test leer blieb.
 
@@ -79,6 +80,7 @@ auto_hide: 20
 | Problem | Lösung |
 |---|---|
 | Auf dem Fernseher kommt nichts | In QuickBars **„Background Connection“** einschalten. Danach mit dem Test oben prüfen. |
+| Auf dem Fernseher steht kurz „Camera not found“ | Die Kamera fehlt in QuickBars. In der App als Entität hinzufügen (Schritt 1). |
 | Automation startet gar nicht | *Automation → Traces* zeigen, woran es liegt. Meist steht der Fernseher auf „aus“ oder „Standby“ – dann ist das so gewollt. |
 | Film pausiert nicht | Unter *Fernseher* den Eintrag aus **Android TV Remote** wählen. Cast-Einträge pausieren nur Apps, die selbst casten. |
 | „Film ist pausiert“ fehlt, obwohl etwas lief | Der gewählte Fernseher zeigt nicht „spielt“ an. Unter *Wiedergabe erkennen über* einen Eintrag wählen, der es tut. Gibt es keinen, *Auch pausieren, wenn keine Wiedergabe erkannt wird* einschalten. Der Film pausiert dann, nur der Hinweis in der Meldung fehlt. |
