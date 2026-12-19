@@ -12,6 +12,8 @@
 
 **Ticket-Board 1.3.2** – leichter für Einsteiger: Über *Karte hinzufügen* nimmt die Karte jetzt eine vorhandene To-do-Liste statt fest `todo.hausmeisterei` (die Einkaufsliste nie). Fehlt die Liste, steht statt „Entität nicht gefunden“ ein Hinweis, wie man sie anlegt, mit den vorhandenen Listen. Sobald die Liste angelegt ist, erscheint das Board ohne Neuladen. Die Anleitung beginnt mit einem Schnellstart in drei Schritten. Auf der Testinstanz geprüft. Anlass: zwei Einsteiger bei simon42 und Facebook, bei denen „nichts angezeigt“ wurde.
 
+**Ticket-Board 1.4.0** – Französisch. Die Karte folgt der Sprache von Home Assistant, mit `language` (oder `sprache`) lässt sie sich fest auf `de`, `en` oder `fr` stellen; Datumsangaben folgen mit. Außerdem heißt die Integration im Hinweis für Einsteiger jetzt richtig „Lokales To-do“. Auf der Testinstanz geprüft. Wunsch von Manu (ticket-board-card #3).
+
 ## v1.8 – 16.12.2026
 
 **Verbessert: Klingel aufs TV – pausiert auch ohne Wiedergabe-Erkennung** – neue Option *Auch pausieren, wenn keine Wiedergabe erkannt wird* (Standard aus). Gedacht für Android TV Remote, das nie „spielt“ meldet: Ist sie an, geht bei jedem Klingeln „Pause“ raus, und weiter geht es nur mit „Weiterschauen“. Der Hinweis „Film ist pausiert“ steht nur dann in der Meldung, wenn wirklich eine Wiedergabe erkannt wurde. Bestehende Automationen laufen unverändert. Englische Fassung genauso (*Pause even if playback can't be detected*). Beigesteuert von @mikaYX in #6 (Issue #4), auf der Testinstanz in beiden Sprachen geprüft. Die Anleitung erklärt außerdem die UniFi-Protect-Warnung (#5), den Test-Knopf an Bedingungen, Eufy-Klingeln und dass Samsung- und LG-Fernseher nicht gehen.
