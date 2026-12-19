@@ -63,6 +63,19 @@ The select entities are named depending on your language. Look under *Settings �
 
 You can also set the suction power here: *Vacuum: Set fan speed*.
 
+## Schedule on the dashboard (optional)
+
+If you'd rather change the schedule on your dashboard than in the blueprint, create two helpers per day (*Settings → Devices & services → Helpers*):
+
+* **Dropdown** with the options `Aus`, `Saugen` and `Saugen + Wischen` (`Off`, `Vacuum`, `Vacuum + Mop` work too), e.g. “Vacuum Monday”
+* **Date and/or time**, time only, e.g. “Vacuum Monday time”
+
+In the blueprint, enter them under the matching weekday in **Plan aus Helfern: Art je Tag** (*type per day*) and **Plan aus Helfern: Uhrzeit je Tag** (*time per day*). From then on the helper decides for that day, not the days and time above. Days without a helper work as before, so you don't need all seven if only the weekend should be different.
+
+Put the helpers on your dashboard as tiles or in an entities card. A change applies right away, no need to touch the automation.
+
+**Feiertagspause nur, wenn eingeschaltet** (*holiday pause only while on*) goes with it: a toggle helper for the dashboard. While it's off, the robot also runs on public holidays. It only works together with the workday sensor.
+
 ## Not working?
 
 | Problem | Solution |

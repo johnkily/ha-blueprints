@@ -2,6 +2,8 @@
 
 ## Nächstes Release (noch nicht veröffentlicht)
 
+**Verbessert: Saugroboter-Wochenplan – Plan aus Helfern** – Art (Aus / Saugen / Saugen + Wischen) und Uhrzeit lassen sich je Wochentag aus Helfern holen, damit man den Plan auf dem Dashboard umstellt statt im Blueprint. Tage ohne Helfer laufen wie bisher. Dazu ein optionaler Schalter, der die Feiertagspause ein- und ausschaltet. Bestehende Automationen laufen unverändert. Auf der Testinstanz geprüft. So laufen bei uns zwei Roboter.
+
 **Ticket-Board 1.2.0** – eigene Spaltennamen mit `spalten` (oder `columns`), z. B. `neu: Ideen` statt „Reingerotzt“. Nur die genannten Spalten ändern sich, im Ticket steht weiter nur der Schlüssel. Auf der Testinstanz geprüft. Wunsch von Florian auf Facebook.
 
 **Ticket-Board 1.3.0** – ein Ticket kann mehreren Personen gehören (im Ticket mehrere antippen), die Karte zeigt dann alle Avatare, die Personen-Filter finden es bei jedem. Eine Person wird weiter wie bisher gespeichert, alte Tickets bleiben gültig. Neu außerdem `anordnung: untereinander` (oder `layout: stacked`): auf dem Handy stehen die Spalten untereinander statt zum Wischen. Die **Erinnerungen (Stufe 3)** nennen alle Zuständigen und schicken jedem seine Tickets. Beides auf der Testinstanz geprüft. Wünsche von Daniel auf GitHub (ticket-board-card #1) und MavarioX bei simon42.

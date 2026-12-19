@@ -2,7 +2,8 @@ blueprint:
   name: Saugroboter – Wochenplan aus Home Assistant
   description: >
     Ersetzt den Timer in der App des Saugroboters: an gewählten Tagen saugen,
-    an anderen saugen und wischen. Pausiert im Urlaub (oder mit jedem anderen
+    an anderen saugen und wischen. Auf Wunsch kommt der Plan aus Helfern,
+    dann stellst du Art und Uhrzeit je Tag auf dem Dashboard ein. Pausiert im Urlaub (oder mit jedem anderen
     Schalter), auf Wunsch an Feiertagen, und wartet auf Wunsch, bis niemand
     mehr zu Hause ist. Ist er fertig oder bleibt er hängen, kommt eine
     Nachricht aufs Handy.
@@ -132,6 +133,139 @@ blueprint:
           default: []
           selector:
             action:
+    helfer_art:
+      name: "Plan aus Helfern: Art je Tag (optional)"
+      description: >
+        Für einen Plan, den du auf dem Dashboard änderst: je Tag ein
+        Auswahl-Helfer mit den Optionen „Aus“, „Saugen“ und „Saugen + Wischen“.
+        Ist für einen Tag ein Helfer gewählt, zählt er statt der Tage oben.
+        Leere Tage folgen weiter den Tagen oben.
+      collapsed: true
+      input:
+        art_mo:
+          name: Montag
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: input_select
+                - domain: select
+        art_di:
+          name: Dienstag
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: input_select
+                - domain: select
+        art_mi:
+          name: Mittwoch
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: input_select
+                - domain: select
+        art_do:
+          name: Donnerstag
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: input_select
+                - domain: select
+        art_fr:
+          name: Freitag
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: input_select
+                - domain: select
+        art_sa:
+          name: Samstag
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: input_select
+                - domain: select
+        art_so:
+          name: Sonntag
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: input_select
+                - domain: select
+        feiertag_schalter:
+          name: Feiertagspause nur, wenn eingeschaltet
+          description: >
+            Schalter fürs Dashboard. Ist er aus, saugt der Roboter auch an
+            Feiertagen. Wirkt nur zusammen mit dem Arbeitstag-Sensor.
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: input_boolean
+                - domain: switch
+    helfer_zeit:
+      name: "Plan aus Helfern: Uhrzeit je Tag (optional)"
+      description: >
+        Je Tag ein Uhrzeit-Helfer (Datum/Zeit, nur Uhrzeit). Ist für einen Tag
+        einer gewählt, startet der Roboter an diesem Tag zu dessen Uhrzeit statt
+        zur festen Uhrzeit oben.
+      collapsed: true
+      input:
+        zeit_mo:
+          name: Montag
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: input_datetime
+        zeit_di:
+          name: Dienstag
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: input_datetime
+        zeit_mi:
+          name: Mittwoch
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: input_datetime
+        zeit_do:
+          name: Donnerstag
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: input_datetime
+        zeit_fr:
+          name: Freitag
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: input_datetime
+        zeit_sa:
+          name: Samstag
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: input_datetime
+        zeit_so:
+          name: Sonntag
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: input_datetime
     meldung:
       name: Nachrichten
       collapsed: true
@@ -162,9 +296,26 @@ blueprint:
 mode: single
 max_exceeded: silent
 
+trigger_variables:
+  zeiten:
+    - !input zeit_mo
+    - !input zeit_di
+    - !input zeit_mi
+    - !input zeit_do
+    - !input zeit_fr
+    - !input zeit_sa
+    - !input zeit_so
+
 triggers:
   - trigger: time
     at: !input uhrzeit
+    id: fest
+  # Uhrzeit aus einem Helfer: prüft jede Minute den Helfer von heute.
+  - trigger: template
+    id: helfer
+    value_template: >
+      {% set h = zeiten[now().weekday()] %}
+      {{ h not in ['', none] and states(h)[:5] == now().strftime('%H:%M') }}
 
 variables:
   sauger: !input sauger
@@ -177,19 +328,46 @@ variables:
   handys: !input handys
   skript: !input skript
   fertig_melden: !input fertig_melden
+  feiertag_schalter: !input feiertag_schalter
+  arten:
+    - !input art_mo
+    - !input art_di
+    - !input art_mi
+    - !input art_do
+    - !input art_fr
+    - !input art_sa
+    - !input art_so
   heute: "{{ ['mon','tue','wed','thu','fri','sat','sun'][now().weekday()] }}"
-  wischen: "{{ heute in wischen_tage }}"
+  helfer_zeit: "{{ zeiten[now().weekday()] not in ['', none] }}"
+  art: >-
+    {%- set h = arten[now().weekday()] -%}
+    {%- if h not in ['', none] -%}
+      {%- set s = states(h) | lower -%}
+      {%- if 'wisch' in s or 'mop' in s -%}wischen
+      {%- elif 'saug' in s or 'vac' in s or 'clean' in s or s in ['an', 'on', 'ja', 'yes'] -%}saugen
+      {%- else -%}aus{%- endif -%}
+    {%- elif heute in wischen_tage -%}wischen
+    {%- elif heute in saugen_tage -%}saugen
+    {%- else -%}aus{%- endif -%}
+  wischen: "{{ art == 'wischen' }}"
   name: "{{ state_attr(sauger, 'friendly_name') or sauger }}"
   zuhause: "{{ states.person | selectattr('state', 'eq', 'home') | list | count }}"
 
 conditions:
+  # Hat heute einen Uhrzeit-Helfer, zählt nur dessen Auslöser, sonst nur die feste Uhrzeit.
+  # Von Hand ausgelöst (kein Auslöser) läuft er immer.
   - condition: template
-    value_template: "{{ heute in saugen_tage or heute in wischen_tage }}"
+    value_template: >
+      {% set t = trigger.id | default('') %}
+      {{ t not in ['fest', 'helfer'] or (t == 'helfer') == helfer_zeit }}
+  - condition: template
+    value_template: "{{ art != 'aus' }}"
   - condition: template
     value_template: "{{ pause | select('is_state', 'on') | list | count == 0 }}"
   - condition: template
     value_template: >
-      {{ arbeitstag in ['', none] or now().weekday() >= 5 or is_state(arbeitstag, 'on') }}
+      {{ arbeitstag in ['', none] or now().weekday() >= 5 or is_state(arbeitstag, 'on')
+         or (feiertag_schalter not in ['', none] and is_state(feiertag_schalter, 'off')) }}
   - condition: template
     value_template: "{{ states(sauger) in ['docked', 'idle'] }}"
 

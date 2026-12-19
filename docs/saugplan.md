@@ -59,6 +59,21 @@ Die Auswahl-Entitäten heißen je nach Sprache etwas anders („Mop mode“, „
 
 Auch die Saugstärke lässt sich hier setzen: *Saugroboter: Lüftergeschwindigkeit festlegen*.
 
+## Plan aufs Dashboard legen (optional)
+
+Wer den Plan lieber auf dem Dashboard umstellt statt im Blueprint, legt je Tag zwei Helfer an (*Einstellungen → Geräte & Dienste → Helfer*):
+
+* **Auswahl** mit den Optionen `Aus`, `Saugen` und `Saugen + Wischen`, z. B. „Saugplan Montag“
+* **Datum und/oder Uhrzeit**, nur Uhrzeit, z. B. „Saugplan Montag Zeit“
+
+Im Blueprint unter **Plan aus Helfern: Art je Tag** und **Plan aus Helfern: Uhrzeit je Tag** trägst du sie beim passenden Wochentag ein. Ab dann zählt an diesem Tag der Helfer, nicht mehr die Tage und die Uhrzeit oben. Tage ohne Helfer laufen wie bisher. Du musst also nicht alle sieben anlegen, wenn er z. B. nur am Wochenende anders soll.
+
+Die Helfer legst du dann als Kacheln oder in eine Entitäten-Karte aufs Dashboard. Eine Änderung gilt sofort, die Automation musst du nicht anfassen.
+
+Dazu passt **Feiertagspause nur, wenn eingeschaltet**: ein Schalter (Helfer *Umschalter*) fürs Dashboard. Ist er aus, saugt der Roboter auch an Feiertagen. Er wirkt nur zusammen mit dem Arbeitstag-Sensor.
+
+Bei uns laufen so zwei Roboter, jeder mit einem eigenen Pop-up für die sieben Tage :)
+
 ## Klappt nicht?
 
 | Problem | Lösung |
