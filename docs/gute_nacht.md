@@ -4,6 +4,8 @@
 
 *[English version](en/gute_nacht.md)*
 
+*📰 Im Blog: [Gute-Nacht-Routine mit Google Home und Home Assistant](https://kilysworld.com/2026/12/20/hey-google-gute-nacht-home-assistant-macht-den-rest/) – wie wir das im Alltag nutzen, mit Fotos*
+
 „Hey Google, gute Nacht.“ Mehr sagen wir abends nicht. Google schaltet in Home Assistant einen Helfer ein, und den Rest macht Home Assistant: Lichter aus, Rollos zu, abschließen. Das Licht im Flur bleibt noch ein paar Minuten an, bis wir oben sind. Steht noch ein Fenster offen, sagt der Lautsprecher Bescheid.
 
 Warum nicht alles in Google? Weil Home Assistant mehr weiß. Es sieht, ob die Haustür zu ist, bevor es abschließt, und kann Szenen, Rollos und Schlösser jeder Marke schalten. Google ist nur der Knopf.
