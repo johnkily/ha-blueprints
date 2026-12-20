@@ -12,7 +12,7 @@
 
 **Ticket-Board 1.3.2** – leichter für Einsteiger: Über *Karte hinzufügen* nimmt die Karte jetzt eine vorhandene To-do-Liste statt fest `todo.hausmeisterei` (die Einkaufsliste nie). Fehlt die Liste, steht statt „Entität nicht gefunden“ ein Hinweis, wie man sie anlegt, mit den vorhandenen Listen. Sobald die Liste angelegt ist, erscheint das Board ohne Neuladen. Die Anleitung beginnt mit einem Schnellstart in drei Schritten. Auf der Testinstanz geprüft. Anlass: zwei Einsteiger bei simon42 und Facebook, bei denen „nichts angezeigt“ wurde.
 
-**Ticket-Board 1.4.0** – Französisch. Die Karte folgt der Sprache von Home Assistant, mit `language` (oder `sprache`) lässt sie sich fest auf `de`, `en` oder `fr` stellen; Datumsangaben folgen mit. Außerdem heißt die Integration im Hinweis für Einsteiger jetzt richtig „Lokales To-do“. Auf der Testinstanz geprüft. Wunsch von Manu (ticket-board-card #3).
+**Ticket-Board 1.4.0** – Französisch. Die Karte folgt der Sprache von Home Assistant, mit `language` (oder `sprache`) lässt sie sich fest auf `de`, `en` oder `fr` stellen; Datumsangaben folgen mit. Außerdem heißt die Integration im Hinweis für Einsteiger jetzt richtig „Lokales To-do“. Auf der Testinstanz geprüft. Wunsch von Manu (ticket-board-card #3). Neu ist auch das Einklappen: Mit `collapsed` (oder `eingeklappt`) bekommt der Kopf einen Pfeil. Eingeklappt zeigt er die Zahl der Tickets je Spalte, wie viele brennen und wie viele überfällig sind; das Symbol links legt ein Ticket an, ohne das Board zu öffnen. `mobile` (`handy`) startet auf dem Handy eingeklappt und am PC offen. Ohne die Option bleibt alles wie bisher. Idee von Julia (Diskussion #8).
 
 ## v1.8 – 16.12.2026
 
