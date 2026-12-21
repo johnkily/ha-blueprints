@@ -6,7 +6,7 @@
 
 Fertige Automationen für [Home Assistant](https://www.home-assistant.io/) – mit einem Klick importieren, Geräte auswählen, fertig. Kein YAML, kein Kopieren von Code.
 
-🇬🇧 *English: guides and overview [below](#english).*
+🇬🇧 *One click to import, pick your devices, done. Each blueprint has a guide in English, see the [overview below](#english).*
 
 Sortiert nach den Seiten unseres Dashboards. Wie es bei uns aussieht und was noch kommt, steht im Blog: **[Kily's World – Unser Dashboard](https://kilysworld.com/dashboard/)**.
 
