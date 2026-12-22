@@ -19,11 +19,24 @@ blueprint:
   input:
     handys:
       name: Notify
+      default: []
       selector:
         device:
           multiple: true
           filter:
             - integration: mobile_app
+    skript:
+      name: Your own script (optional)
+      description: >
+        For WhatsApp, Telegram, Signal & co. The script receives the variables
+        `titel` (title) and `nachricht` (message) for each notification. The phones
+        above may stay empty then.
+      default: []
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: script
     stunden:
       name: Silent after
       description: >
@@ -117,6 +130,7 @@ triggers:
 
 variables:
   handys: !input handys
+  skript: !input skript
   stunden: !input stunden
   nur_batterie: !input nur_batterie
   merker: !input merker
@@ -230,6 +244,15 @@ actions:
                   message: "{{ meldung.text }}"
                   data:
                     tag: "{{ meldung.tag }}"
+        # Called directly instead of script.turn_on: the second message waits until the first one is out.
+        - repeat:
+            for_each: "{{ skript }}"
+            sequence:
+              - action: "{{ repeat.item }}"
+                continue_on_error: true
+                data:
+                  titel: "{{ meldung.titel }}"
+                  nachricht: "{{ meldung.text }}"
   # Remember what is silent right now (fits about 15 silent devices at the same time).
   - if:
       - condition: template

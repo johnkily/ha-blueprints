@@ -41,13 +41,29 @@ Ohne Helfer funktioniert der Blueprint auch, meldet dann aber nur, was in der le
 
 | Feld | Was eintragen |
 |---|---|
-| Nachricht an | wessen Handy Bescheid bekommt |
+| Nachricht an | wessen Handy Bescheid bekommt, mehrere sind möglich. Darf leer bleiben, wenn du ein eigenes Skript nimmst. |
+| Eigenes Skript *(optional)* | für WhatsApp, Telegram, Signal & Co., bekommt je Meldung `titel` und `nachricht` (Beispiel unten) |
 | Still ab | Vorgabe 48 Stunden. Fensterkontakte und Taster funken oft nur alle paar Stunden – kürzer gibt Fehlalarme. |
 | Nur Geräte mit Batterie | Vorgabe an. Aus = auch Steckdosen und Lampen prüfen. |
 | Text-Helfer „Stumme Geräte“ | der Helfer aus Schritt 2 |
 | Wochenübersicht am / um *(aufklappen)* | Vorgabe Samstag, 10 Uhr; „Keine Wochenübersicht“ schaltet sie ab |
 | Batterie fast leer unter | für die Wochenübersicht, Vorgabe 15 %; 0 = nicht prüfen |
 | Nicht prüfen | „Last seen“ von Geräten, die bewusst lange schweigen dürfen |
+
+### Meldungen über ein eigenes Skript
+
+Damit gehen die Meldungen zum Beispiel in eine WhatsApp-Gruppe. *Einstellungen → Automationen & Szenen → Skripte → Skript erstellen*, in YAML zum Beispiel so:
+
+```yaml
+alias: Meldung an die Gruppe
+sequence:
+  - action: notify.deine_gruppe   # deinen eigenen Dienst eintragen
+    data:
+      title: "{{ titel }}"
+      message: "{{ nachricht }}"
+```
+
+Dasselbe Skript passt auch für die anderen Blueprints mit dem Feld „Eigenes Skript“, zum Beispiel die Ticket-Board-Erinnerungen.
 
 ## Was du aufs Handy bekommst
 

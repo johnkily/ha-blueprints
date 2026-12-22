@@ -285,6 +285,14 @@ BLUEPRINTS.update({
                   "    Settings → Advanced → “Last seen” = ISO_8601, then enable the entities in Home\n"
                   "    Assistant). Guide: https://github.com/johnkily/ha-blueprints/blob/main/docs/en/stumme_geraete.md – " + STERN + "\n"),
             ("name: Nachricht an", "name: Notify"),
+            ("name: Eigenes Skript (optional)", "name: Your own script (optional)"),
+            block("      description: >\n        Für WhatsApp, Telegram", "      default: []\n      selector:\n        entity:",
+                  "      description: >\n"
+                  "        For WhatsApp, Telegram, Signal & co. The script receives the variables\n"
+                  "        `titel` (title) and `nachricht` (message) for each notification. The phones\n"
+                  "        above may stay empty then.\n"),
+            ("        # Direkt aufrufen statt script.turn_on: so wartet die zweite Meldung, bis die erste raus ist.",
+             "        # Called directly instead of script.turn_on: the second message waits until the first one is out."),
             ("name: Still ab", "name: Silent after"),
             block("      description: >\n        So lange darf", "      default: 48",
                   "      description: >\n"
