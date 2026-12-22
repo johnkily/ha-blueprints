@@ -105,6 +105,8 @@ Alles hier ist kostenlos und bleibt es. Hat dir ein Blueprint Zeit oder Strom ge
 
 Oder einfach hier oben rechts einen ⭐ dalassen und den Blog weiterempfehlen – das hilft anderen, die Blueprints zu finden.
 
+**Nichts verpassen:** Neue Blueprints kommen sonntags und mittwochs auch [per Mail](https://kilysworld.com/blueprints/#abo). Oder hier auf GitHub oben auf **Watch → Custom → Releases** klicken.
+
 ## Im Home-Assistant-Forum
 
 - [AWTRIX 3 – current electricity price in traffic-light colours](https://community.home-assistant.io/t/awtrix-3-current-electricity-price-in-traffic-light-colours-works-with-any-price-sensor-tibber-nordpool-epex/1030093)
@@ -124,6 +126,8 @@ Bitte ein [Issue](https://github.com/johnkily/ha-blueprints/issues) anlegen – 
 ## English
 
 Ready-made Home Assistant automations: click **Import**, pick your devices, done. Have a quick look at the 📖 **guide** first – it lists what you need. All guides at a glance: [docs](docs/README.md#english).
+
+**Want to hear about new blueprints?** Click **Watch → Custom → Releases** at the top of this page. A ⭐ helps others find them.
 
 <!-- getestet-en -->✅ We regularly test the blueprints and cards on our own Home Assistant test instance. Each guide shows the version and date it was last tested with.<!-- /getestet-en -->
 
