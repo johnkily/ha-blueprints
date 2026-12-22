@@ -1,5 +1,9 @@
 # Änderungen
 
+## Nächstes Release (noch nicht veröffentlicht)
+
+**Ticket-Board 1.6.0** – mit den eigenen Tickets starten: `filter: meine` (oder `default_filter: mine`) öffnet das Board für jeden angemeldeten Benutzer mit „Meine“, auch Tickets mit mehreren Zuständigen sind dabei. Eine feste Person geht ebenso. Ohne verknüpfte Person startet das Board mit „Alle“, ohne die Option ändert sich nichts. Auf der Testinstanz geprüft. Wunsch von hampit (Issue #4 im Karten-Repo).
+
 ## v1.9 – 22.12.2026
 
 **Behoben: Zigbee-Wächter (Deutsch und Englisch) – Fehlalarm bei schnellen Geräten** – der Wächter hat erst gefragt und dann auf die Antwort gewartet. Antwortet ein Gerät in Millisekunden, war die Antwort schon da, bevor er zuhörte. Trifft das alle Geräte in einem Lauf, startet er Zigbee grundlos neu; bei uns ist das am 22.12.2026 nachts passiert. Jetzt hört er zuerst zu und fragt zwei Sekunden später, auch beim Nachprüfen nach dem Neustart. Eingaben bleiben gleich, bestehende Automationen laufen nach dem erneuten Importieren des Blueprints unverändert weiter. Auf der Testinstanz geprüft.
