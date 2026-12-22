@@ -4,7 +4,7 @@
 
 *📰 From our house: [Kily's World in English](https://kilysworld.com/in-english/) – what our smart home looks like day to day*
 
-<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.0) on 2026-12-09*<!-- /getestet -->
+<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.3) on 2026-12-22*<!-- /getestet -->
 
 While your vacation mode is on, the house looks lived in at night. After sunset a first light turns on, a bit later a second one, and the blinds close. Late in the evening the lights turn off one after the other, in the morning the blinds open. Every step comes a few minutes later each day, so it doesn't look like a timer.
 

@@ -4,7 +4,7 @@
 
 *📰 Im Blog: [Leere Batterien finden: stumme Sensoren in Home Assistant](https://kilysworld.com/2026/11/11/welcher-sensor-ist-still-so-findet-home-assistant-leere-batterien-bevor-etwas-schiefgeht/) – wie wir das im Alltag nutzen, mit Fotos*
 
-<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
 
 Ein Fensterkontakt mit leerer Batterie meldet in Home Assistant tagelang „zu“ – und dazu noch 80 % Batterie. Home Assistant zeigt einfach den letzten Wert weiter, denn ein Gerät mit leerer Batterie sagt gar nichts mehr. Bei uns hat der erste Durchlauf fünf Geräte gefunden, die komplett still waren, der älteste seit Januar.
 

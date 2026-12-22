@@ -4,7 +4,7 @@
 
 *📰 From our house: [Kily's World in English](https://kilysworld.com/in-english/) – what our smart home looks like day to day*
 
-<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.0) on 2026-12-09*<!-- /getestet -->
+<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.3) on 2026-12-22*<!-- /getestet -->
 
 Many vacation modes only turn on once everybody has been away for 24 hours. So the house stays dark on the first evening. This blueprint checks every evening how far from home you are. If everybody is far enough away, vacation mode turns on right away. The 24 hour way stays as a fallback, for example when a phone doesn't report a location. When someone comes home, vacation mode turns off again.
 

@@ -4,7 +4,7 @@
 
 *📰 Im Blog: [Strompreis-Prognose in Home Assistant mit Preisband](https://kilysworld.com/2026/11/29/was-bringt-der-tag-was-kostet-strom-wann-prognose-mit-preisband-fur-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
 
-<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
 
 Eine Seite aus unserem Energie-Karussell zum Nachbauen: oben die Solar-Prognose für heute und morgen, darunter der Strompreis des Tages als **farbiges Band** (grün günstig, gelb mittel, rot teuer) mit den **günstigsten Stunden**, die noch kommen. Darunter die **Tageskurve**: was das Dach erzeugt, was das Haus braucht, der Akku und gestrichelt die Prognose.
 

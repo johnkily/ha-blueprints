@@ -4,7 +4,7 @@
 
 *📰 From our house: [Kily's World in English](https://kilysworld.com/in-english/) – what our smart home looks like day to day*
 
-<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.0) on 2026-12-06*<!-- /getestet -->
+<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.3) on 2026-12-22*<!-- /getestet -->
 
 A Kanban board for Home Assistant: wishes and tasks become tickets in columns, and you see at a glance who takes care of what, what's urgent and what's due. We call ours “Hausmeisterei” (the caretaker's office), and since then no idea gets lost.
 

@@ -4,7 +4,7 @@
 
 *📰 Im Blog: [Urlaubsmodus in Home Assistant automatisch einschalten](https://kilysworld.com/2026/12/09/urlaubsmodus-in-home-assistant-schaltet-sich-selbst-ein-wenn-wir-weit-weg-sind/) – wie wir das im Alltag nutzen, mit Fotos*
 
-<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 09.12.2026*<!-- /getestet -->
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
 
 Viele Urlaubsmodi schalten sich erst ein, wenn alle 24 Stunden weg sind. Dann bleibt das Haus am ersten Abend dunkel. Dieser Blueprint prüft deshalb jeden Abend, wie weit ihr von zu Hause weg seid. Sind alle weit genug weg, geht der Urlaubsmodus sofort an. Der 24-Stunden-Weg bleibt als Rückfall, etwa wenn ein Handy keinen Standort liefert. Kommt jemand heim, geht der Urlaubsmodus wieder aus.
 

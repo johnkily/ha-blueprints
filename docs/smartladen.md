@@ -4,7 +4,7 @@
 
 *📰 Im Blog: [Smartladen mit evcc und Home Assistant: zur Abfahrt voll](https://kilysworld.com/2026/12/02/morgen-um-7-voll-zum-gunstigsten-strom-smartladen-mit-evcc-und-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
 
-<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
 
 „Morgen um 7 muss das Auto voll sein“ – und zwar mit dem günstigsten Strom der Nacht. In Home Assistant stellst du Abfahrt und Ladeziel ein, **evcc** sucht sich die günstigsten Viertelstunden aus und lädt bis kurz vor der Abfahrt. Danach lädt die Wallbox wieder wie gewohnt, bei uns nur mit Sonne.
 

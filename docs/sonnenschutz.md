@@ -4,7 +4,7 @@
 
 *📰 Im Blog: [Automatische Beschattung mit Home Assistant je Hausseite](https://kilysworld.com/2025/11/23/schluss-mit-sauna-feeling-wie-home-assistant-deine-beschattung-im-sommer-komplett-autonom-regelt/) – wie wir das im Alltag nutzen, mit Fotos*
 
-<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
 
 Die Rollos einer Hausseite fahren herunter, wenn die Sonne wirklich auf diese Fassade scheint und es warm genug ist – und erst wieder hoch, wenn die Sonne weg ist. Keine Wolke bringt sie dazwischen hoch und wieder runter.
 

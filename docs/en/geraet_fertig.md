@@ -4,7 +4,7 @@
 
 *📰 From our house: [Kily's World in English](https://kilysworld.com/in-english/) – what our smart home looks like day to day*
 
-<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.0) on 2026-12-06*<!-- /getestet -->
+<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.3) on 2026-12-22*<!-- /getestet -->
 
 A plug with power metering detects when the appliance is running and when it's done. Then your phone gets a notification – with the run time and, if you like, the energy used. Works with any washing machine, dryer or dishwasher, however old.
 

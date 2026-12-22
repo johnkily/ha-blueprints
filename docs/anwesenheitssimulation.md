@@ -4,7 +4,7 @@
 
 *📰 Im Blog: [Anwesenheitssimulation im Urlaub mit Home Assistant](https://kilysworld.com/2026/12/11/anwesenheitssimulation-fuer-den-urlaub-mit-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
 
-<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 09.12.2026*<!-- /getestet -->
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
 
 Solange euer Urlaubsmodus an ist, sieht das Haus abends bewohnt aus. Nach Sonnenuntergang geht ein erstes Licht an, etwas später ein zweites, und die Rollos schließen. Am späten Abend gehen die Lichter zeitversetzt wieder aus, morgens öffnen sich die Rollos. Jeder Schritt kommt jeden Tag ein paar Minuten später, damit es nicht nach Zeitschaltuhr aussieht.
 

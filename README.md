@@ -12,7 +12,7 @@ Sortiert nach den Seiten unseres Dashboards. Wie es bei uns aussieht und was noc
 
 **So geht's:** Erst kurz in die 📖 **Anleitung** schauen – dort steht, was du brauchst (Geräte, Helfer, Apps). Dann auf **Importieren** klicken. Alle Anleitungen auf einen Blick: [docs](docs/README.md).
 
-<!-- getestet-de -->✅ Die Blueprints und Karten prüfen wir regelmäßig auf einer eigenen Test-Instanz, zuletzt mit Home Assistant 2026.12.0 am 06.12.2026. In jeder Anleitung steht, wann sie zuletzt getestet wurde.<!-- /getestet-de -->
+<!-- getestet-de -->✅ Die Blueprints und Karten prüfen wir regelmäßig auf einer eigenen Test-Instanz, zuletzt mit Home Assistant 2026.12.3 am 22.12.2026. In jeder Anleitung steht, wann sie zuletzt getestet wurde.<!-- /getestet-de -->
 
 <details>
 <summary><b>Wie funktioniert der Import?</b></summary>

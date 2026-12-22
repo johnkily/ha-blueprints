@@ -1,10 +1,10 @@
 # Monatsrückblick – dein Haus-Wrapped
 
-<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
-
 *[English version](en/monatsrueckblick.md)*
 
 *📰 Im Blog: [Monatsrückblick in Home Assistant: unser Haus-Wrapped](https://kilysworld.com/2026/12/18/haus-wrapped-unser-smart-home-zieht-jeden-monat-bilanz/) – wie wir das im Alltag nutzen, mit Fotos*
+
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
 
 Spotify zeigt einem am Jahresende, was man gehört hat. Dieser Blueprint macht das jeden Monat fürs Haus. Am 1. kommt eine Nachricht mit den Zahlen des letzten Monats, mit Vergleich zum Vormonat und einem Highlight:
 

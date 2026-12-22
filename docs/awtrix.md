@@ -4,7 +4,7 @@
 
 *📰 Im Blog: [AWTRIX-Uhr: Strompreis und Hausakku aus Home Assistant](https://kilysworld.com/2026/10/23/strompreis-und-hausakku-auf-der-awtrix-uhr-jetzt-mit-einem-klick/) – wie wir das im Alltag nutzen, mit Fotos*
 
-<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
 
 Vier Blueprints für die Pixeluhr AWTRIX:
 

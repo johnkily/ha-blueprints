@@ -1,6 +1,6 @@
 # Saugroboter-Wochenplan – Schritt für Schritt
 
-<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
 
 *[English version](en/saugplan.md)*
 

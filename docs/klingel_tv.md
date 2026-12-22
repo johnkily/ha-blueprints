@@ -4,9 +4,9 @@
 
 *📰 Im Blog: [Türklingel am Fernseher: Bild-im-Bild mit Home Assistant](https://kilysworld.com/2026/12/06/es-klingelt-der-film-wartet-die-haustur-als-bild-im-bild-auf-dem-fernseher-mit-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
 
-*🧩 Alle Blueprints auf einen Blick: [ha-blueprints](https://github.com/johnkily/ha-blueprints), jeder mit einem Klick importiert*
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
 
-<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
+*🧩 Alle Blueprints auf einen Blick: [ha-blueprints](https://github.com/johnkily/ha-blueprints), jeder mit einem Klick importiert*
 
 Klingelt es, während der Fernseher läuft, pausiert der Film. Oben rechts erscheint die Kamera an der Tür als Bild-im-Bild, oben links eine Meldung mit zwei Knöpfen: **Weiterschauen** und **Bild schließen**. Weiter geht es erst, wenn du „Weiterschauen“ drückst. So verpasst niemand etwas, während er an der Tür ist.
 

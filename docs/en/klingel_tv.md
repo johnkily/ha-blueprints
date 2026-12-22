@@ -4,9 +4,9 @@
 
 *📰 From our house: [Kily's World in English](https://kilysworld.com/in-english/) – what our smart home looks like day to day*
 
-*🧩 All blueprints at a glance: [ha-blueprints](https://github.com/johnkily/ha-blueprints), each imported with one click*
+<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.3) on 2026-12-22*<!-- /getestet -->
 
-<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.0) on 2026-12-06*<!-- /getestet -->
+*🧩 All blueprints at a glance: [ha-blueprints](https://github.com/johnkily/ha-blueprints), each imported with one click*
 
 When someone rings while the TV is on, playback pauses. The door camera appears as picture-in-picture in the top right corner, and a notification in the top left offers two buttons: **Continue watching** and **Close picture**. Playback only resumes when you press "continue". Whoever goes to the door doesn't miss anything.
 

@@ -4,7 +4,7 @@
 
 *📰 From our house: [Kily's World in English](https://kilysworld.com/in-english/) – what our smart home looks like day to day*
 
-<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.0) on 2026-12-06*<!-- /getestet -->
+<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.3) on 2026-12-22*<!-- /getestet -->
 
 The robot vacuums on the days you pick in Home Assistant, and on other days it vacuums and mops. On holiday it stays in the dock, optionally on public holidays too. If you like, it waits until nobody is home. When it's done or gets stuck, you get a notification.
 

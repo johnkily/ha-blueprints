@@ -4,7 +4,7 @@
 
 *📰 Im Blog: [Unser Home Assistant Dashboard: eine Tour durchs Haus](https://kilysworld.com/2026/11/01/eine-tour-durch-unser-home-assistant-und-was-als-nachstes-kommt/) – wie wir das im Alltag nutzen, mit Fotos*
 
-<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
 
 Unser Dashboard sieht nicht nach Standard aus, und danach wurde oft gefragt. Das Geheimnis sind wenige Zutaten, die überall gleich sind. Hier gibt es sie als Vorlagen für die **button-card** zum Nachbauen.
 

@@ -4,7 +4,7 @@
 
 *📰 Im Blog: [Müllkalender in Home Assistant: Karte und Erinnerung](https://kilysworld.com/2026/10/28/welche-tonne-muss-raus-muell-karte-und-erinnerung-fuer-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
 
-<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
 
 Alles aus einem Abfallkalender – ohne Erweiterungen aus dem Marketplace (früher HACS), ohne `configuration.yaml`:
 

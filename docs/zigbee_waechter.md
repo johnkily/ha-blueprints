@@ -4,7 +4,7 @@
 
 *📰 Im Blog: [Zigbee2MQTT hängt? Koordinator automatisch neu starten](https://kilysworld.com/2026/11/18/zigbee-haengt-home-assistant-startet-den-koordinator-selbst-neu/) – wie wir das im Alltag nutzen, mit Fotos*
 
-<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.0) am 06.12.2026*<!-- /getestet -->
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
 
 Manchmal hängt der Zigbee-Chip im Koordinator: Zigbee2MQTT läuft, Home Assistant läuft, aber kein Gerät meldet sich mehr und jeder Befehl scheitert (im Log von Zigbee2MQTT z. B. `SRSP - AF - dataRequest after 6000ms`). Licht, Schalter und Automationen mit Zigbee gehen dann ins Leere – und nachts oder im Urlaub merkt es niemand.
 
