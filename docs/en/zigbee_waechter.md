@@ -17,7 +17,7 @@ The watchdog asks a Zigbee device for its state every 5 minutes and waits for th
 | | |
 |---|---|
 | **Zigbee2MQTT** | as an app in Home Assistant (for the restart) and the MQTT integration |
-| **Devices to ask** | two or three **mains-powered** Zigbee devices, ideally smart plugs – they answer even when switched off. Battery devices sleep and don't work for this. |
+| **Devices to ask** | two or three **mains-powered** Zigbee devices, ideally smart plugs like the [NOUS A7Z](https://www.amazon.de/dp/B0FL7MQ3MJ?tag=elcamdob-21)\* – they answer even when switched off. Battery devices sleep and don't work for this. |
 | **Coordinator with a restart button** *(recommended)* | For SMLIGHT coordinators like the [SLZB-06](https://www.amazon.de/dp/B0BL6DQSB3?tag=elcamdob-21)\* Home Assistant discovers the SMLIGHT integration by itself; it provides a “Zigbee restart” button. Restarting Zigbee2MQTT alone doesn't reliably reach a stuck chip. Without the button the watchdog only restarts Zigbee2MQTT. |
 | **Phone** | for the notification: the Home Assistant app |
 

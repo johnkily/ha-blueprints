@@ -12,7 +12,7 @@ Warum nicht einfach der Timer in der App? Weil die App nichts vom Urlaub weiß u
 
 | | |
 |---|---|
-| **Saugroboter in Home Assistant** | jeder, der als `vacuum.…` auftaucht – Roborock, Dreame, Xiaomi, Ecovacs, iRobot … |
+| **Saugroboter in Home Assistant** | jeder, der als `vacuum.…` auftaucht – Roborock, Dreame, Xiaomi, Ecovacs, iRobot … Bei uns fährt der [Roborock Qrevo Curv 2 Pro](https://www.amazon.de/dp/B0FFGQ7L2T?tag=elcamdob-21)\* (in der baugleichen Edition ProX) |
 | **Urlaubsmodus** *(optional)* | ein Schalter-Helfer, der im Urlaub an ist – oder jeder andere Schalter, der den Plan pausieren soll |
 | **Workday-Integration** *(optional)* | für „an Feiertagen nicht“ – unter *Einstellungen → Geräte & Dienste → Integration hinzufügen → Workday* |
 
@@ -89,3 +89,5 @@ Bei uns laufen so zwei Roboter, jeder mit einem eigenen Pop-up für die sieben T
 **Gefällt dir der Blueprint?** Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, ihn zu finden – und Fragen oder Wünsche gern als [Issue](https://github.com/johnkily/ha-blueprints/issues) oder unter [Ideen](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 
 **Hat's geklappt?** Dann freue ich mich über einen [Kaffee oder Tee auf Ko-fi 🍵](https://ko-fi.com/johnkily).
+
+*Mit \* gekennzeichnete Links sind Affiliate-Links. Kaufst du darüber, bekomme ich eine kleine Provision, für dich ändert sich am Preis nichts. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.*
