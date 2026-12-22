@@ -14,9 +14,9 @@ Once everybody has left, Home Assistant waits a while and then locks the smart l
 
 | | |
 |---|---|
-| **Smart lock** | Any lock that shows up in Home Assistant as a lock (`lock.…`) – Nuki, Bosch, Yale, Danalock, a Zigbee or Z-Wave lock. We have two older Nuki locks on the front and back door; Nuki currently offers the [Smart Lock Pro (5th generation)](https://www.amazon.de/dp/B0DX2FPQFQ?tag=elcamdob-21)\* and the more compact [Smart Lock Ultra](https://www.amazon.de/dp/B0DN1SZCTL?tag=elcamdob-21)\* – both with Wi-Fi and Matter. |
+| **Smart lock** | Any lock that shows up in Home Assistant as a lock (`lock.…`) – Nuki, Bosch, Yale, Danalock, a Zigbee or Z-Wave lock. We have two older Nuki locks on the front and back door; Nuki currently offers the [Smart Lock Pro (5th generation)](https://www.amazon.de/-/en/dp/B0DX2FPQFQ?tag=elcamdob-21)\* and the more compact [Smart Lock Ultra](https://www.amazon.de/-/en/dp/B0DN1SZCTL?tag=elcamdob-21)\* – both with Wi-Fi and Matter. |
 | **Presence** | A phone with the Home Assistant app (location access on) per person – or another tracker. Under *Settings → People*, each person must have their device assigned. |
-| **Door contact** *(recommended)* | A window/door contact on the door leaf, e.g. the [Aqara MCCGQ11LM (Zigbee)](https://www.amazon.de/dp/B07D37VDM3?tag=elcamdob-21)\* – that's the one on our back door. Many locks also have a built-in door sensor (Nuki “Door Sensor”), which works just as well. |
+| **Door contact** *(recommended)* | A window/door contact on the door leaf, e.g. the [Aqara MCCGQ11LM (Zigbee)](https://www.amazon.de/-/en/dp/B07D37VDM3?tag=elcamdob-21)\* – that's the one on our back door. Many locks also have a built-in door sensor (Nuki “Door Sensor”), which works just as well. |
 | **Phone** | For the notification: the Home Assistant app |
 
 ## 1. Import the blueprint
@@ -76,6 +76,6 @@ The door names come from your locks.
 
 ---
 
-*Links marked with \* are affiliate links. If you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases.*
+*Links marked with \* are affiliate links. If you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases. The links go to amazon.de.*
 
 **Did it work?** Then I'd be happy about a [coffee or tea on Ko-fi 🍵](https://ko-fi.com/johnkily).

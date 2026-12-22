@@ -14,9 +14,9 @@ When someone comes home, a light in the entrance glows in "their" colour. Ours a
 
 | | |
 |---|---|
-| **A colour light** | e.g. an LED strip with WLED – ours is [this strip](https://www.amazon.de/dp/B0BTVB7WRY?tag=elcamdob-21)\* on this [WLED controller](https://www.amazon.de/dp/B0D8LKXTTK?tag=elcamdob-21)\* –, a colour bulb or a [Philips Hue Lightstrip](https://www.amazon.de/dp/B0GHS99N3N?tag=elcamdob-21)\* works just as well |
+| **A colour light** | e.g. an LED strip with WLED – ours is [this strip](https://www.amazon.de/-/en/dp/B0BTVB7WRY?tag=elcamdob-21)\* on this [WLED controller](https://www.amazon.de/-/en/dp/B0D8LKXTTK?tag=elcamdob-21)\* –, a colour bulb or a [Philips Hue Lightstrip](https://www.amazon.de/-/en/dp/B0GHS99N3N?tag=elcamdob-21)\* works just as well |
 | **Phones** | the Home Assistant app, so Home Assistant knows who's coming home (persons under *Settings → People*) |
-| **Door contact** *(recommended)* | on the front door for a clean end, e.g. from [SONOFF](https://www.amazon.de/dp/B0HB933HR1?tag=elcamdob-21)\* or [Aqara](https://www.amazon.de/dp/B09TP7VMKB?tag=elcamdob-21)\* |
+| **Door contact** *(recommended)* | on the front door for a clean end, e.g. from [SONOFF](https://www.amazon.de/-/en/dp/B0HB933HR1?tag=elcamdob-21)\* or [Aqara](https://www.amazon.de/-/en/dp/B09TP7VMKB?tag=elcamdob-21)\* |
 
 ## 1. Import the blueprint
 
@@ -64,7 +64,7 @@ When someone comes home, a light in the entrance glows in "their" colour. Ours a
 
 ---
 
-*Links marked with \* are affiliate links. If you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases.*
+*Links marked with \* are affiliate links. If you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases. The links go to amazon.de.*
 
 **Like it?** A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it – questions and wishes welcome as an [issue](https://github.com/johnkily/ha-blueprints/issues) or under [Ideas](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 

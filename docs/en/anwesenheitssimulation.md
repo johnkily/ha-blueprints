@@ -17,8 +17,8 @@ You switch vacation mode itself by hand or with the blueprint [Vacation mode –
 | | |
 |---|---|
 | **Toggle helper "Vacation mode"** | *Settings → Devices & services → Helpers → Create helper → Toggle*. If you already have one, use it. |
-| **One or two lights** | any light or plug in Home Assistant, e.g. Hue lights or a strip on a [WLED controller](https://www.amazon.de/dp/B0D8LKXTTK?tag=elcamdob-21)\* |
-| **Blinds** *(optional)* | anything that shows up as a cover in Home Assistant (`cover.…`), e.g. with a [Shelly Plus 2PM](https://www.amazon.de/dp/B0B33R523C?tag=elcamdob-21)\* |
+| **One or two lights** | any light or plug in Home Assistant, e.g. Hue lights or a strip on a [WLED controller](https://www.amazon.de/-/en/dp/B0D8LKXTTK?tag=elcamdob-21)\* |
+| **Blinds** *(optional)* | anything that shows up as a cover in Home Assistant (`cover.…`), e.g. with a [Shelly Plus 2PM](https://www.amazon.de/-/en/dp/B0B33R523C?tag=elcamdob-21)\* |
 
 ## 1. Import the blueprint
 
@@ -69,4 +69,4 @@ You switch vacation mode itself by hand or with the blueprint [Vacation mode –
 
 **Did it work?** Then I'd be happy about a [coffee or tea on Ko-fi 🍵](https://ko-fi.com/johnkily).
 
-*Links marked with \* are affiliate links. If you buy through them I get a small commission, the price stays the same for you. As an Amazon Associate I earn from qualifying purchases.*
+*Links marked with \* are affiliate links. If you buy through them I get a small commission, the price stays the same for you. As an Amazon Associate I earn from qualifying purchases. The links go to amazon.de.*

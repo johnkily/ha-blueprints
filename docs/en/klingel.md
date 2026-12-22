@@ -14,9 +14,9 @@ When someone rings, your phone gets a notification right away – with a picture
 
 | | |
 |---|---|
-| **Sensor** | Anything that reports “on” when the bell rings. The easiest option: a **Zigbee vibration sensor**, e.g. a [Tuya vibration sensor TS0210](https://www.amazon.de/dp/B0G4R5VWXW?tag=elcamdob-21)\* like ours or the [Aqara vibration sensor](https://www.amazon.de/dp/B07PJT939B?tag=elcamdob-21)\*, stuck to the inside of the chime with double-sided tape. A smart doorbell button or a contact on the bell transformer works just as well. **Already have a video doorbell?** Ring, Google Nest, UniFi Protect or Aqara report a ring as an event (`event.…`, for Ring e.g. `event.front_door_ding`). You can pick that directly, no chime sensor needed (idea from Danilo on Facebook). |
+| **Sensor** | Anything that reports “on” when the bell rings. The easiest option: a **Zigbee vibration sensor**, e.g. a [Tuya vibration sensor TS0210](https://www.amazon.de/-/en/dp/B0G4R5VWXW?tag=elcamdob-21)\* like ours or the [Aqara vibration sensor](https://www.amazon.de/-/en/dp/B07PJT939B?tag=elcamdob-21)\*, stuck to the inside of the chime with double-sided tape. A smart doorbell button or a contact on the bell transformer works just as well. **Already have a video doorbell?** Ring, Google Nest, UniFi Protect or Aqara report a ring as an event (`event.…`, for Ring e.g. `event.front_door_ding`). You can pick that directly, no chime sensor needed (idea from Danilo on Facebook). |
 | **Phone** | The **Home Assistant app** on every phone that should be notified, logged in to your Home Assistant. |
-| **Camera** *(optional)* | Any camera that is set up in Home Assistant. The blueprint can turn pan/tilt cameras towards the door first – we have a [Reolink TrackMix WiFi](https://www.amazon.de/dp/B0B4KB6CTB?tag=elcamdob-21)\* above the entrance. |
+| **Camera** *(optional)* | Any camera that is set up in Home Assistant. The blueprint can turn pan/tilt cameras towards the door first – we have a [Reolink TrackMix WiFi](https://www.amazon.de/-/en/dp/B0B4KB6CTB?tag=elcamdob-21)\* above the entrance. |
 
 ## 1. Set up the sensor
 
@@ -55,7 +55,7 @@ The app fetches the picture directly from Home Assistant at the moment the notif
 
 In the *Zusätzliche Aktionen* field, tap **“Add action”**:
 
-- **Wake up a tablet:** *Switch: Turn on* → the screen switch of your tablet (e.g. from the Fully Kiosk integration). We have a [Lenovo Tab M11](https://www.amazon.de/dp/B0CQT8CKNZ?tag=elcamdob-21)\* on the wall.
+- **Wake up a tablet:** *Switch: Turn on* → the screen switch of your tablet (e.g. from the Fully Kiosk integration). We have a [Lenovo Tab M11](https://www.amazon.de/-/en/dp/B0CQT8CKNZ?tag=elcamdob-21)\* on the wall.
 - **Live view as a pop-up on the tablet:** *Browser Mod: Popup* (the [Browser Mod](https://github.com/thomasloven/hass-browser_mod) integration from the Marketplace, formerly HACS) with a picture entity card of your camera.
 - **Announcement:** *Text-to-speech* on a speaker: “Someone is at the door.”
 - **Hallway light on** when it's dark.
@@ -79,6 +79,6 @@ In the *Zusätzliche Aktionen* field, tap **“Add action”**:
 
 ---
 
-*Links marked with \* are affiliate links. If you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases.*
+*Links marked with \* are affiliate links. If you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases. The links go to amazon.de.*
 
 **Did it work?** Then I'd be happy about a [coffee or tea on Ko-fi 🍵](https://ko-fi.com/johnkily).

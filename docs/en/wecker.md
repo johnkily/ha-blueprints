@@ -24,11 +24,11 @@ Wake up to a sunrise instead of a beep: before your alarm time a lamp slowly tur
 
 | | |
 |---|---|
-| **A colour lamp or LED strip** | ours is a [Philips Hue Lightstrip](https://www.amazon.de/dp/B0GHS99N3N?tag=elcamdob-21)\* by the bed – any dimmable lamp works |
-| **A wireless button** *(optional)* | e.g. the [Hue dimmer switch](https://www.amazon.de/dp/B08PKMT2DV?tag=elcamdob-21)\* (via the Hue Bridge) or IKEA's [BILRESA](https://www.ikea.com/de/de/p/bilresa-fernbedienung-weiss-smart-dualschalter-10604165/) (Matter over Thread) – we still use the older IKEA Zigbee switch |
+| **A colour lamp or LED strip** | ours is a [Philips Hue Lightstrip](https://www.amazon.de/-/en/dp/B0GHS99N3N?tag=elcamdob-21)\* by the bed – any dimmable lamp works |
+| **A wireless button** *(optional)* | e.g. the [Hue dimmer switch](https://www.amazon.de/-/en/dp/B08PKMT2DV?tag=elcamdob-21)\* (via the Hue Bridge) or IKEA's [BILRESA](https://www.ikea.com/de/de/p/bilresa-fernbedienung-weiss-smart-dualschalter-10604165/) (Matter over Thread) – we still use the older IKEA Zigbee switch |
 | **A speaker** *(optional)* | for the radio |
 
-\* Affiliate links: if you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases.
+\* Affiliate links: if you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases. The links go to amazon.de.
 
 ## Setup
 
