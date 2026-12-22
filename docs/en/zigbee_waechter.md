@@ -72,6 +72,7 @@ The blueprint passes `titel` (title) and `nachricht` (message) to the script. Wh
 
 ## Good to know
 
+- **Imported before 22 December 2026?** Please update once (*Blueprints → ⋮ → Re-import blueprint*). With devices that answer within milliseconds, the older version could restart Zigbee for no reason. Your settings are kept.
 - **One restart per lock time:** after a restart the watchdog waits for the lock time before checking again. Nothing escalates if Zigbee is really broken.
 - **During updates:** with the connection state set, the watchdog doesn't check while Zigbee2MQTT is starting or updating.
 - **Asking is harmless:** it only reads the state (`/get`), nothing is switched.

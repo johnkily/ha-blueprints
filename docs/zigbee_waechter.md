@@ -72,6 +72,7 @@ Der Blueprint gibt dem Skript `titel` und `nachricht` mit. Warum ein Skript stat
 
 ## Gut zu wissen
 
+- **Vor dem 22.12.2026 importiert?** Bitte einmal aktualisieren (*Blueprints → ⋮ → Blueprint erneut importieren*). Die ältere Fassung konnte bei Geräten, die in Millisekunden antworten, grundlos neu starten. Deine Einstellungen bleiben erhalten.
 - **Ein Neustart pro Sperrzeit:** Nach einem Neustart wartet der Wächter die Sperrzeit ab, bevor er wieder prüft. So schaukelt sich nichts auf, wenn Zigbee wirklich kaputt ist.
 - **Während Updates:** Mit dem Verbindungsstatus prüft der Wächter nicht, solange Zigbee2MQTT gerade startet oder aktualisiert wird.
 - **Die Nachfrage ist harmlos:** Sie liest nur den Zustand (`/get`), schaltet nichts.

@@ -180,21 +180,28 @@ actions:
   - repeat:
       for_each: "{{ geraete }}"
       sequence:
-        - action: mqtt.publish
-          data:
-            topic: "{{ basis }}/{{ repeat.item }}/get"
-            payload: '{"state": ""}'
-        - wait_for_trigger:
-            - trigger: mqtt
-              topic: "{{ basis }}/{{ repeat.item }}"
-          timeout:
-            seconds: "{{ wartezeit | int }}"
-          continue_on_timeout: true
-        - if:
-            - condition: template
-              value_template: "{{ wait.trigger is not none }}"
-          then:
-            - stop: Zigbee answers
+        # Listen first, then ask (2 s later): some devices answer within milliseconds –
+        # the other way round the answer would be missed and the watchdog would raise a false alarm.
+        - parallel:
+            - sequence:
+                - wait_for_trigger:
+                    - trigger: mqtt
+                      topic: "{{ basis }}/{{ repeat.item }}"
+                  timeout:
+                    seconds: "{{ (wartezeit | int) + 2 }}"
+                  continue_on_timeout: true
+                - if:
+                    - condition: template
+                      value_template: "{{ wait.trigger is not none }}"
+                  then:
+                    - stop: Zigbee answers
+            - sequence:
+                - delay:
+                    seconds: 2
+                - action: mqtt.publish
+                  data:
+                    topic: "{{ basis }}/{{ repeat.item }}/get"
+                    payload: '{"state": ""}'
 
   # 2) Nobody answered: notify, restart chip and Zigbee2MQTT.
   - variables:
@@ -280,65 +287,72 @@ actions:
   - repeat:
       for_each: "{{ geraete }}"
       sequence:
-        - action: mqtt.publish
-          data:
-            topic: "{{ basis }}/{{ repeat.item }}/get"
-            payload: '{"state": ""}'
-        - wait_for_trigger:
-            - trigger: mqtt
-              topic: "{{ basis }}/{{ repeat.item }}"
-          timeout:
-            seconds: 60
-          continue_on_timeout: true
-        - if:
-            - condition: template
-              value_template: "{{ wait.trigger is not none }}"
-          then:
-            - repeat:
-                for_each: "{{ handys }}"
-                sequence:
-                  - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
-                    continue_on_error: true
-                    data:
-                      title: ✅ Zigbee running again
-                      message: Zigbee answers again after the restart.
-                      data:
-                        tag: "{{ tag }}"
-            - if:
-                - condition: template
-                  value_template: "{{ in_ha }}"
-              then:
-                - action: persistent_notification.create
+        # Listen first, then ask (2 s later): some devices answer within milliseconds –
+        # the other way round the answer would be missed and the watchdog would raise a false alarm.
+        - parallel:
+            - sequence:
+                - wait_for_trigger:
+                    - trigger: mqtt
+                      topic: "{{ basis }}/{{ repeat.item }}"
+                  timeout:
+                    seconds: 62
+                  continue_on_timeout: true
+                - if:
+                    - condition: template
+                      value_template: "{{ wait.trigger is not none }}"
+                  then:
+                    - repeat:
+                        for_each: "{{ handys }}"
+                        sequence:
+                          - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
+                            continue_on_error: true
+                            data:
+                              title: ✅ Zigbee running again
+                              message: Zigbee answers again after the restart.
+                              data:
+                                tag: "{{ tag }}"
+                    - if:
+                        - condition: template
+                          value_template: "{{ in_ha }}"
+                      then:
+                        - action: persistent_notification.create
+                          data:
+                            notification_id: "{{ tag }}"
+                            title: ✅ Zigbee running again
+                            message: Zigbee answers again after the restart.
+                    - if:
+                        - condition: template
+                          value_template: "{{ notify_ziele | count > 0 }}"
+                      then:
+                        - action: notify.send_message
+                          continue_on_error: true
+                          target:
+                            entity_id: "{{ notify_ziele }}"
+                          data:
+                            title: ✅ Zigbee running again
+                            message: Zigbee answers again after the restart.
+                    - if:
+                        - condition: template
+                          value_template: "{{ skript not in ['', none] }}"
+                      then:
+                        - action: script.turn_on
+                          continue_on_error: true
+                          target:
+                            entity_id: "{{ skript }}"
+                          data:
+                            variables:
+                              titel: ✅ Zigbee running again
+                              nachricht: Zigbee answers again after the restart.
+                    - delay:
+                        minutes: "{{ sperre | int }}"
+                    - stop: Zigbee running again
+            - sequence:
+                - delay:
+                    seconds: 2
+                - action: mqtt.publish
                   data:
-                    notification_id: "{{ tag }}"
-                    title: ✅ Zigbee running again
-                    message: Zigbee answers again after the restart.
-            - if:
-                - condition: template
-                  value_template: "{{ notify_ziele | count > 0 }}"
-              then:
-                - action: notify.send_message
-                  continue_on_error: true
-                  target:
-                    entity_id: "{{ notify_ziele }}"
-                  data:
-                    title: ✅ Zigbee running again
-                    message: Zigbee answers again after the restart.
-            - if:
-                - condition: template
-                  value_template: "{{ skript not in ['', none] }}"
-              then:
-                - action: script.turn_on
-                  continue_on_error: true
-                  target:
-                    entity_id: "{{ skript }}"
-                  data:
-                    variables:
-                      titel: ✅ Zigbee running again
-                      nachricht: Zigbee answers again after the restart.
-            - delay:
-                minutes: "{{ sperre | int }}"
-            - stop: Zigbee running again
+                    topic: "{{ basis }}/{{ repeat.item }}/get"
+                    payload: '{"state": ""}'
 
 
   # 3b) Optional: power-cycle the coordinator through its (non-Zigbee) plug,
@@ -380,65 +394,72 @@ actions:
       - repeat:
           for_each: "{{ geraete }}"
           sequence:
-            - action: mqtt.publish
-              data:
-                topic: "{{ basis }}/{{ repeat.item }}/get"
-                payload: '{"state": ""}'
-            - wait_for_trigger:
-                - trigger: mqtt
-                  topic: "{{ basis }}/{{ repeat.item }}"
-              timeout:
-                seconds: 60
-              continue_on_timeout: true
-            - if:
-                - condition: template
-                  value_template: "{{ wait.trigger is not none }}"
-              then:
-                - repeat:
-                    for_each: "{{ handys }}"
-                    sequence:
-                      - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
-                        continue_on_error: true
-                        data:
-                          title: ✅ Zigbee running again
-                          message: Zigbee answers again after power-cycling the coordinator.
-                          data:
-                            tag: "{{ tag }}"
-                - if:
-                    - condition: template
-                      value_template: "{{ in_ha }}"
-                  then:
-                    - action: persistent_notification.create
+            # Listen first, then ask (2 s later): some devices answer within milliseconds –
+            # the other way round the answer would be missed and the watchdog would raise a false alarm.
+            - parallel:
+                - sequence:
+                    - wait_for_trigger:
+                        - trigger: mqtt
+                          topic: "{{ basis }}/{{ repeat.item }}"
+                      timeout:
+                        seconds: 62
+                      continue_on_timeout: true
+                    - if:
+                        - condition: template
+                          value_template: "{{ wait.trigger is not none }}"
+                      then:
+                        - repeat:
+                            for_each: "{{ handys }}"
+                            sequence:
+                              - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
+                                continue_on_error: true
+                                data:
+                                  title: ✅ Zigbee running again
+                                  message: Zigbee answers again after power-cycling the coordinator.
+                                  data:
+                                    tag: "{{ tag }}"
+                        - if:
+                            - condition: template
+                              value_template: "{{ in_ha }}"
+                          then:
+                            - action: persistent_notification.create
+                              data:
+                                notification_id: "{{ tag }}"
+                                title: ✅ Zigbee running again
+                                message: Zigbee answers again after power-cycling the coordinator.
+                        - if:
+                            - condition: template
+                              value_template: "{{ notify_ziele | count > 0 }}"
+                          then:
+                            - action: notify.send_message
+                              continue_on_error: true
+                              target:
+                                entity_id: "{{ notify_ziele }}"
+                              data:
+                                title: ✅ Zigbee running again
+                                message: Zigbee answers again after power-cycling the coordinator.
+                        - if:
+                            - condition: template
+                              value_template: "{{ skript not in ['', none] }}"
+                          then:
+                            - action: script.turn_on
+                              continue_on_error: true
+                              target:
+                                entity_id: "{{ skript }}"
+                              data:
+                                variables:
+                                  titel: ✅ Zigbee running again
+                                  nachricht: Zigbee answers again after power-cycling the coordinator.
+                        - delay:
+                            minutes: "{{ sperre | int }}"
+                        - stop: Zigbee running again
+                - sequence:
+                    - delay:
+                        seconds: 2
+                    - action: mqtt.publish
                       data:
-                        notification_id: "{{ tag }}"
-                        title: ✅ Zigbee running again
-                        message: Zigbee answers again after power-cycling the coordinator.
-                - if:
-                    - condition: template
-                      value_template: "{{ notify_ziele | count > 0 }}"
-                  then:
-                    - action: notify.send_message
-                      continue_on_error: true
-                      target:
-                        entity_id: "{{ notify_ziele }}"
-                      data:
-                        title: ✅ Zigbee running again
-                        message: Zigbee answers again after power-cycling the coordinator.
-                - if:
-                    - condition: template
-                      value_template: "{{ skript not in ['', none] }}"
-                  then:
-                    - action: script.turn_on
-                      continue_on_error: true
-                      target:
-                        entity_id: "{{ skript }}"
-                      data:
-                        variables:
-                          titel: ✅ Zigbee running again
-                          nachricht: Zigbee answers again after power-cycling the coordinator.
-                - delay:
-                    minutes: "{{ sperre | int }}"
-                - stop: Zigbee running again
+                        topic: "{{ basis }}/{{ repeat.item }}/get"
+                        payload: '{"state": ""}'
   # 4) Nobody answers: notify. Then the lock time – the run stays active,
   #    new checks are silently dropped (mode: single).
   - variables:

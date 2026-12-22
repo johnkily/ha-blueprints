@@ -192,21 +192,28 @@ actions:
   - repeat:
       for_each: "{{ geraete }}"
       sequence:
-        - action: mqtt.publish
-          data:
-            topic: "{{ basis }}/{{ repeat.item }}/get"
-            payload: '{"state": ""}'
-        - wait_for_trigger:
-            - trigger: mqtt
-              topic: "{{ basis }}/{{ repeat.item }}"
-          timeout:
-            seconds: "{{ wartezeit | int }}"
-          continue_on_timeout: true
-        - if:
-            - condition: template
-              value_template: "{{ wait.trigger is not none }}"
-          then:
-            - stop: Zigbee antwortet
+        # Erst zuhören, dann (2 s später) fragen: Manche Geräte antworten in Millisekunden –
+        # andersherum ginge die Antwort verloren und der Wächter schlüge falschen Alarm.
+        - parallel:
+            - sequence:
+                - wait_for_trigger:
+                    - trigger: mqtt
+                      topic: "{{ basis }}/{{ repeat.item }}"
+                  timeout:
+                    seconds: "{{ (wartezeit | int) + 2 }}"
+                  continue_on_timeout: true
+                - if:
+                    - condition: template
+                      value_template: "{{ wait.trigger is not none }}"
+                  then:
+                    - stop: Zigbee antwortet
+            - sequence:
+                - delay:
+                    seconds: 2
+                - action: mqtt.publish
+                  data:
+                    topic: "{{ basis }}/{{ repeat.item }}/get"
+                    payload: '{"state": ""}'
 
   # 2) Keiner hat geantwortet: melden, Chip und Zigbee2MQTT neu starten.
   - variables:
@@ -292,65 +299,72 @@ actions:
   - repeat:
       for_each: "{{ geraete }}"
       sequence:
-        - action: mqtt.publish
-          data:
-            topic: "{{ basis }}/{{ repeat.item }}/get"
-            payload: '{"state": ""}'
-        - wait_for_trigger:
-            - trigger: mqtt
-              topic: "{{ basis }}/{{ repeat.item }}"
-          timeout:
-            seconds: 60
-          continue_on_timeout: true
-        - if:
-            - condition: template
-              value_template: "{{ wait.trigger is not none }}"
-          then:
-            - repeat:
-                for_each: "{{ handys }}"
-                sequence:
-                  - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
-                    continue_on_error: true
-                    data:
-                      title: ✅ Zigbee läuft wieder
-                      message: Nach dem Neustart antwortet Zigbee wieder.
-                      data:
-                        tag: "{{ tag }}"
-            - if:
-                - condition: template
-                  value_template: "{{ in_ha }}"
-              then:
-                - action: persistent_notification.create
+        # Erst zuhören, dann (2 s später) fragen: Manche Geräte antworten in Millisekunden –
+        # andersherum ginge die Antwort verloren und der Wächter schlüge falschen Alarm.
+        - parallel:
+            - sequence:
+                - wait_for_trigger:
+                    - trigger: mqtt
+                      topic: "{{ basis }}/{{ repeat.item }}"
+                  timeout:
+                    seconds: 62
+                  continue_on_timeout: true
+                - if:
+                    - condition: template
+                      value_template: "{{ wait.trigger is not none }}"
+                  then:
+                    - repeat:
+                        for_each: "{{ handys }}"
+                        sequence:
+                          - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
+                            continue_on_error: true
+                            data:
+                              title: ✅ Zigbee läuft wieder
+                              message: Nach dem Neustart antwortet Zigbee wieder.
+                              data:
+                                tag: "{{ tag }}"
+                    - if:
+                        - condition: template
+                          value_template: "{{ in_ha }}"
+                      then:
+                        - action: persistent_notification.create
+                          data:
+                            notification_id: "{{ tag }}"
+                            title: ✅ Zigbee läuft wieder
+                            message: Nach dem Neustart antwortet Zigbee wieder.
+                    - if:
+                        - condition: template
+                          value_template: "{{ notify_ziele | count > 0 }}"
+                      then:
+                        - action: notify.send_message
+                          continue_on_error: true
+                          target:
+                            entity_id: "{{ notify_ziele }}"
+                          data:
+                            title: ✅ Zigbee läuft wieder
+                            message: Nach dem Neustart antwortet Zigbee wieder.
+                    - if:
+                        - condition: template
+                          value_template: "{{ skript not in ['', none] }}"
+                      then:
+                        - action: script.turn_on
+                          continue_on_error: true
+                          target:
+                            entity_id: "{{ skript }}"
+                          data:
+                            variables:
+                              titel: ✅ Zigbee läuft wieder
+                              nachricht: Nach dem Neustart antwortet Zigbee wieder.
+                    - delay:
+                        minutes: "{{ sperre | int }}"
+                    - stop: Zigbee läuft wieder
+            - sequence:
+                - delay:
+                    seconds: 2
+                - action: mqtt.publish
                   data:
-                    notification_id: "{{ tag }}"
-                    title: ✅ Zigbee läuft wieder
-                    message: Nach dem Neustart antwortet Zigbee wieder.
-            - if:
-                - condition: template
-                  value_template: "{{ notify_ziele | count > 0 }}"
-              then:
-                - action: notify.send_message
-                  continue_on_error: true
-                  target:
-                    entity_id: "{{ notify_ziele }}"
-                  data:
-                    title: ✅ Zigbee läuft wieder
-                    message: Nach dem Neustart antwortet Zigbee wieder.
-            - if:
-                - condition: template
-                  value_template: "{{ skript not in ['', none] }}"
-              then:
-                - action: script.turn_on
-                  continue_on_error: true
-                  target:
-                    entity_id: "{{ skript }}"
-                  data:
-                    variables:
-                      titel: ✅ Zigbee läuft wieder
-                      nachricht: Nach dem Neustart antwortet Zigbee wieder.
-            - delay:
-                minutes: "{{ sperre | int }}"
-            - stop: Zigbee läuft wieder
+                    topic: "{{ basis }}/{{ repeat.item }}/get"
+                    payload: '{"state": ""}'
 
 
   # 3b) Optional: Koordinator über seine (Nicht-Zigbee-)Steckdose stromlos schalten,
@@ -392,65 +406,72 @@ actions:
       - repeat:
           for_each: "{{ geraete }}"
           sequence:
-            - action: mqtt.publish
-              data:
-                topic: "{{ basis }}/{{ repeat.item }}/get"
-                payload: '{"state": ""}'
-            - wait_for_trigger:
-                - trigger: mqtt
-                  topic: "{{ basis }}/{{ repeat.item }}"
-              timeout:
-                seconds: 60
-              continue_on_timeout: true
-            - if:
-                - condition: template
-                  value_template: "{{ wait.trigger is not none }}"
-              then:
-                - repeat:
-                    for_each: "{{ handys }}"
-                    sequence:
-                      - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
-                        continue_on_error: true
-                        data:
-                          title: ✅ Zigbee läuft wieder
-                          message: Nach dem Stromlos-Schalten des Koordinators antwortet Zigbee wieder.
-                          data:
-                            tag: "{{ tag }}"
-                - if:
-                    - condition: template
-                      value_template: "{{ in_ha }}"
-                  then:
-                    - action: persistent_notification.create
+            # Erst zuhören, dann (2 s später) fragen: Manche Geräte antworten in Millisekunden –
+            # andersherum ginge die Antwort verloren und der Wächter schlüge falschen Alarm.
+            - parallel:
+                - sequence:
+                    - wait_for_trigger:
+                        - trigger: mqtt
+                          topic: "{{ basis }}/{{ repeat.item }}"
+                      timeout:
+                        seconds: 62
+                      continue_on_timeout: true
+                    - if:
+                        - condition: template
+                          value_template: "{{ wait.trigger is not none }}"
+                      then:
+                        - repeat:
+                            for_each: "{{ handys }}"
+                            sequence:
+                              - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
+                                continue_on_error: true
+                                data:
+                                  title: ✅ Zigbee läuft wieder
+                                  message: Nach dem Stromlos-Schalten des Koordinators antwortet Zigbee wieder.
+                                  data:
+                                    tag: "{{ tag }}"
+                        - if:
+                            - condition: template
+                              value_template: "{{ in_ha }}"
+                          then:
+                            - action: persistent_notification.create
+                              data:
+                                notification_id: "{{ tag }}"
+                                title: ✅ Zigbee läuft wieder
+                                message: Nach dem Stromlos-Schalten des Koordinators antwortet Zigbee wieder.
+                        - if:
+                            - condition: template
+                              value_template: "{{ notify_ziele | count > 0 }}"
+                          then:
+                            - action: notify.send_message
+                              continue_on_error: true
+                              target:
+                                entity_id: "{{ notify_ziele }}"
+                              data:
+                                title: ✅ Zigbee läuft wieder
+                                message: Nach dem Stromlos-Schalten des Koordinators antwortet Zigbee wieder.
+                        - if:
+                            - condition: template
+                              value_template: "{{ skript not in ['', none] }}"
+                          then:
+                            - action: script.turn_on
+                              continue_on_error: true
+                              target:
+                                entity_id: "{{ skript }}"
+                              data:
+                                variables:
+                                  titel: ✅ Zigbee läuft wieder
+                                  nachricht: Nach dem Stromlos-Schalten des Koordinators antwortet Zigbee wieder.
+                        - delay:
+                            minutes: "{{ sperre | int }}"
+                        - stop: Zigbee läuft wieder
+                - sequence:
+                    - delay:
+                        seconds: 2
+                    - action: mqtt.publish
                       data:
-                        notification_id: "{{ tag }}"
-                        title: ✅ Zigbee läuft wieder
-                        message: Nach dem Stromlos-Schalten des Koordinators antwortet Zigbee wieder.
-                - if:
-                    - condition: template
-                      value_template: "{{ notify_ziele | count > 0 }}"
-                  then:
-                    - action: notify.send_message
-                      continue_on_error: true
-                      target:
-                        entity_id: "{{ notify_ziele }}"
-                      data:
-                        title: ✅ Zigbee läuft wieder
-                        message: Nach dem Stromlos-Schalten des Koordinators antwortet Zigbee wieder.
-                - if:
-                    - condition: template
-                      value_template: "{{ skript not in ['', none] }}"
-                  then:
-                    - action: script.turn_on
-                      continue_on_error: true
-                      target:
-                        entity_id: "{{ skript }}"
-                      data:
-                        variables:
-                          titel: ✅ Zigbee läuft wieder
-                          nachricht: Nach dem Stromlos-Schalten des Koordinators antwortet Zigbee wieder.
-                - delay:
-                    minutes: "{{ sperre | int }}"
-                - stop: Zigbee läuft wieder
+                        topic: "{{ basis }}/{{ repeat.item }}/get"
+                        payload: '{"state": ""}'
   # 4) Niemand antwortet: melden. Danach Sperrzeit – der Lauf bleibt aktiv,
   #    neue Prüfungen werden still verworfen (mode: single).
   - variables:

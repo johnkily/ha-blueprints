@@ -2,6 +2,8 @@
 
 ## Nächstes Release (noch nicht veröffentlicht)
 
+**Behoben: Zigbee-Wächter (Deutsch und Englisch) – Fehlalarm bei schnellen Geräten** – der Wächter hat erst gefragt und dann auf die Antwort gewartet. Antwortet ein Gerät in Millisekunden, war die Antwort schon da, bevor er zuhörte. Trifft das alle Geräte in einem Lauf, startet er Zigbee grundlos neu; bei uns ist das am 22.12.2026 nachts passiert. Jetzt hört er zuerst zu und fragt zwei Sekunden später, auch beim Nachprüfen nach dem Neustart. Eingaben bleiben gleich, bestehende Automationen laufen nach dem erneuten Importieren des Blueprints unverändert weiter. Auf der Testinstanz geprüft.
+
 **Verbessert: Saugroboter-Wochenplan – Plan aus Helfern** – Art (Aus / Saugen / Saugen + Wischen) und Uhrzeit lassen sich je Wochentag aus Helfern holen, damit man den Plan auf dem Dashboard umstellt statt im Blueprint. Tage ohne Helfer laufen wie bisher. Dazu ein optionaler Schalter, der die Feiertagspause ein- und ausschaltet. Bestehende Automationen laufen unverändert. Auf der Testinstanz geprüft. So laufen bei uns zwei Roboter.
 
 **Ticket-Board 1.2.0** – eigene Spaltennamen mit `spalten` (oder `columns`), z. B. `neu: Ideen` statt „Reingerotzt“. Nur die genannten Spalten ändern sich, im Ticket steht weiter nur der Schlüssel. Auf der Testinstanz geprüft. Wunsch von Florian auf Facebook.
