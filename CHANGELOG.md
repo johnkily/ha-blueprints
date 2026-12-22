@@ -2,7 +2,7 @@
 
 ## Nächstes Release (noch nicht veröffentlicht)
 
-**Ticket-Board 1.6.0** – mit den eigenen Tickets starten: `filter: meine` (oder `default_filter: mine`) öffnet das Board für jeden angemeldeten Benutzer mit „Meine“, auch Tickets mit mehreren Zuständigen sind dabei. Eine feste Person geht ebenso. Ohne verknüpfte Person startet das Board mit „Alle“, ohne die Option ändert sich nichts. Auf der Testinstanz geprüft. Wunsch von hampit (Issue #4 im Karten-Repo).
+**Ticket-Board 1.6.0** – mit den eigenen Tickets starten: `filter: meine` (oder `default_filter: mine`) öffnet das Board für jeden angemeldeten Benutzer mit „Meine“, auch Tickets mit mehreren Zuständigen sind dabei. Eine feste Person geht ebenso. Ohne verknüpfte Person startet das Board mit „Alle“, ohne die Option ändert sich nichts. Außerdem versteht die Karte bei `columns` und `hidden_columns` jetzt auch englische Schlüssel (`inbox`, `discussing`, `in_progress`, `review`, `done`). Auf der Testinstanz geprüft. Wünsche von hampit (Issues #4 und #6 im Karten-Repo).
 
 ## v1.9 – 22.12.2026
 

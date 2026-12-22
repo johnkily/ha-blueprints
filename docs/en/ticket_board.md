@@ -122,7 +122,7 @@ personen:
     erledigt: Finished
   ```
 
-  The keys are `neu` (Inbox), `beredet` (Discussing), `arbeit` (In progress), `abnahme` (Review) and `erledigt` (Done). A ticket only stores the key, so renaming never changes your tickets. The reminders from level 3 still say "review".
+  The keys are `neu` (Inbox), `beredet` (Discussing), `arbeit` (In progress), `abnahme` (Review) and `erledigt` (Done). Since version 1.6.0 you can also use `inbox`, `discussing`, `in_progress`, `review` and `done`, here and for hidden columns. A ticket only stores the key, so renaming never changes your tickets. The reminders from level 3 still say "review".
 - `anordnung: untereinander` – on the phone the columns are stacked instead of swiping sideways (*layout: stacked*, since version 1.3.0). Tablets and PCs keep them side by side.
 - `eingeklappt` – makes the board collapsible (*collapsed*, since version 1.4.0): `true` starts collapsed, `false` open, `mobile` collapsed on the phone and open on the PC. When collapsed, the header shows the number of tickets per column.
 - `spalten_aus` – hides columns (*hidden_columns*, since version 1.5.0), e.g. `hidden_columns: [beredet, abnahme]` for three columns. You can hide `beredet`, `arbeit` and `abnahme`; Inbox and Done always stay. Tickets in a hidden column show up in the column before it and keep their status.
