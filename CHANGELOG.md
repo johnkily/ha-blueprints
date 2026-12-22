@@ -1,5 +1,9 @@
 # Änderungen
 
+## v1.10 – 23.12.2026
+
+**Verbessert: Stumme Geräte melden – eigenes Skript** – neues Feld *Eigenes Skript (optional)* für WhatsApp, Telegram, Signal & Co. Das Skript bekommt je Meldung `titel` und `nachricht`, wie bei den Ticket-Board-Erinnerungen. Kommen zwei Meldungen auf einmal, gehen sie nacheinander raus. Die Auswahl der Handys darf jetzt leer bleiben. Englische Fassung genauso. Bestehende Automationen laufen unverändert, auf der Testinstanz geprüft. Wunsch von Sascha (Diskussion #10).
+
 ## v1.9 – 22.12.2026
 
 **Behoben: Zigbee-Wächter (Deutsch und Englisch) – Fehlalarm bei schnellen Geräten** – der Wächter hat erst gefragt und dann auf die Antwort gewartet. Antwortet ein Gerät in Millisekunden, war die Antwort schon da, bevor er zuhörte. Trifft das alle Geräte in einem Lauf, startet er Zigbee grundlos neu; bei uns ist das am 22.12.2026 nachts passiert. Jetzt hört er zuerst zu und fragt zwei Sekunden später, auch beim Nachprüfen nach dem Neustart. Eingaben bleiben gleich, bestehende Automationen laufen nach dem erneuten Importieren des Blueprints unverändert weiter. Auf der Testinstanz geprüft.
