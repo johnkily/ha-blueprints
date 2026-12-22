@@ -12,7 +12,7 @@ Eine Steckdose mit Strommessung erkennt, wann das Gerät läuft und wann es fert
 
 | | |
 |---|---|
-| **Steckdose mit Strommessung** | z. B. die [NOUS A7Z (Zigbee, 16 A)](https://link.amazon/B0j0i5JzZ)\* – bei uns steckt das Vorgängermodell A1Z hinter der Waschmaschine. Wichtig: **16 A**, Waschmaschinen und Trockner ziehen beim Heizen über 2 kW. Jede andere Steckdose, die in Home Assistant einen Leistungs-Sensor in Watt liefert, geht genauso, wenn sie 16 A schafft. Der Shelly Plug S zum Beispiel ist nur für 12 A gebaut und gehört nicht hinter die Waschmaschine. |
+| **Steckdose mit Strommessung** | z. B. die [NOUS A7Z (Zigbee, 16 A)](https://www.amazon.de/dp/B0FL7MQ3MJ?tag=elcamdob-21)\* – bei uns steckt das Vorgängermodell A1Z hinter der Waschmaschine. Wichtig: **16 A**, Waschmaschinen und Trockner ziehen beim Heizen über 2 kW. Jede andere Steckdose, die in Home Assistant einen Leistungs-Sensor in Watt liefert, geht genauso, wenn sie 16 A schafft. Der Shelly Plug S zum Beispiel ist nur für 12 A gebaut und gehört nicht hinter die Waschmaschine. |
 | **Handy** | Die Home-Assistant-App, angemeldet an deinem Home Assistant |
 
 ## 1. Steckdose einbinden
