@@ -16,8 +16,8 @@ Warum nicht alles in Google? Weil Home Assistant mehr weiß. Es sieht, ob die Ha
 |---|---|
 | **Einen Sprachassistenten** | Google Home (bei uns), Alexa oder Siri – oder einfach einen Taster bzw. Knopf im Dashboard |
 | **Die Verbindung zu Home Assistant** | am einfachsten über Home Assistant Cloud (Nabu Casa), sonst die [manuelle Google-Assistant-Einrichtung](https://www.home-assistant.io/integrations/google_assistant/) |
-| **Was abends passieren soll** | Lichter, Steckdosen, Rollos, Schlösser – alles optional |
-| **Fenster- und Türkontakte** *(empfohlen)* | damit das Haus offene Fenster meldet und nicht gegen eine offene Tür abschließt |
+| **Was abends passieren soll** | Lichter, Steckdosen, Rollos, Schlösser (z. B. das [Nuki Smart Lock Pro](https://www.amazon.de/dp/B0DX2FPQFQ?tag=elcamdob-21)\*) – alles optional |
+| **Fenster- und Türkontakte** *(empfohlen)* | damit das Haus offene Fenster meldet und nicht gegen eine offene Tür abschließt, z. B. von [SONOFF](https://www.amazon.de/dp/B0HB933HR1?tag=elcamdob-21)\* oder [Aqara](https://www.amazon.de/dp/B07D37VDM3?tag=elcamdob-21)\* (Zigbee) |
 
 ## 1. Helfer anlegen
 
@@ -102,3 +102,5 @@ Ist alles zu, kommt keine Nachricht – außer du willst sie jeden Abend („All
 Gefällt er dir? Ein ⭐ auf [GitHub](https://github.com/johnkily/ha-blueprints) hilft anderen, ihn zu finden. Wie wir das im Alltag nutzen: [Kily's World](https://kilysworld.com).
 
 **Hat's geklappt?** Dann freue ich mich über einen [Kaffee oder Tee auf Ko-fi 🍵](https://ko-fi.com/johnkily).
+
+*Mit \* gekennzeichnete Links sind Affiliate-Links. Kaufst du darüber, bekomme ich eine kleine Provision, für dich ändert sich am Preis nichts. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.*
