@@ -37,6 +37,8 @@ The card is in [`energie_tageskurve.yaml`](https://github.com/johnkily/ha-bluepr
 
 **Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Forecast%20with%20price%20band) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
 
+**Want the next one?** On [GitHub](https://github.com/johnkily/ha-blueprints) click **Watch → Custom → Releases**, then you get a message for every new or improved blueprint. <!-- folgen -->
+
 ---
 
 Like it? A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it.

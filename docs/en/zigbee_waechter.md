@@ -86,6 +86,8 @@ The blueprint passes `titel` (title) and `nachricht` (message) to the script. Wh
 
 **Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Zigbee%20watchdog) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
 
+**Want the next one?** On [GitHub](https://github.com/johnkily/ha-blueprints) click **Watch → Custom → Releases**, then you get a message for every new or improved blueprint. <!-- folgen -->
+
 ---
 
 *Links marked with \* are affiliate links. If you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases.*

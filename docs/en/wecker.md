@@ -55,6 +55,8 @@ Wake up to a sunrise instead of a beep: before your alarm time a lamp slowly tur
 
 **Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Light%20and%20radio%20alarm%20clock) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
 
+**Want the next one?** On [GitHub](https://github.com/johnkily/ha-blueprints) click **Watch → Custom → Releases**, then you get a message for every new or improved blueprint. <!-- folgen -->
+
 ---
 
 Like it? A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it.

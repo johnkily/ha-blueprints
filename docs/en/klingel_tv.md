@@ -95,6 +95,8 @@ QuickBars is a project by [Trooped](https://github.com/Trooped/QuickBars) and ha
 
 **Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Doorbell%20on%20the%20TV) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
 
+**Want the next one?** On [GitHub](https://github.com/johnkily/ha-blueprints) click **Watch → Custom → Releases**, then you get a message for every new or improved blueprint. <!-- folgen -->
+
 
 **Like it?** A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it – questions and wishes are welcome as an [issue](https://github.com/johnkily/ha-blueprints/issues) or under [Ideas](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 

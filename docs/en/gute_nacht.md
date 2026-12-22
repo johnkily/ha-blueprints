@@ -90,6 +90,8 @@ Lights, locks and the announcement work as usual in all modes.
 
 **Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Good%20night%20by%20voice%20command) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
 
+**Want the next one?** On [GitHub](https://github.com/johnkily/ha-blueprints) click **Watch → Custom → Releases**, then you get a message for every new or improved blueprint. <!-- folgen -->
+
 ---
 
 Like it? A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it. How we use it every day: [Kily's World](https://kilysworld.com) (German).
