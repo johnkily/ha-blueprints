@@ -111,7 +111,7 @@ personen:
 
 - `entity` – your to-do list (required)
 - `titel` – heading above the board (*title*)
-- `personen` – who can take on tickets (*persons*). Without these lines there are no assignees and no person filters. Since version 1.3.0 a ticket can belong to several people: just tap more than one person in the ticket. The reminders from level 3 then go to all of them.
+- `personen` – who can take on tickets (*people*). Without these lines there are no assignees and no person filters. Since version 1.3.0 a ticket can belong to several people: just tap more than one person in the ticket. The reminders from level 3 then go to all of them.
 - `archiv` – how many done tickets are visible (*archive*, default 6)
 - `spalten` – your own column names (*columns*, since version 1.2.0). Only list the columns you want to rename:
 
