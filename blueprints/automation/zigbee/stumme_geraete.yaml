@@ -22,11 +22,23 @@ blueprint:
   input:
     handys:
       name: Nachricht an
+      default: []
       selector:
         device:
           multiple: true
           filter:
             - integration: mobile_app
+    skript:
+      name: Eigenes Skript (optional)
+      description: >
+        Für WhatsApp, Telegram, Signal & Co. Das Skript bekommt je Meldung die Variablen
+        `titel` und `nachricht`. Die Handys oben dürfen dann leer bleiben.
+      default: []
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: script
     stunden:
       name: Still ab
       description: >
@@ -120,6 +132,7 @@ triggers:
 
 variables:
   handys: !input handys
+  skript: !input skript
   stunden: !input stunden
   nur_batterie: !input nur_batterie
   merker: !input merker
@@ -233,6 +246,15 @@ actions:
                   message: "{{ meldung.text }}"
                   data:
                     tag: "{{ meldung.tag }}"
+        # Direkt aufrufen statt script.turn_on: so wartet die zweite Meldung, bis die erste raus ist.
+        - repeat:
+            for_each: "{{ skript }}"
+            sequence:
+              - action: "{{ repeat.item }}"
+                continue_on_error: true
+                data:
+                  titel: "{{ meldung.titel }}"
+                  nachricht: "{{ meldung.text }}"
   # Merken, was gerade still ist (passt bis etwa 15 gleichzeitig stumme Geräte).
   - if:
       - condition: template

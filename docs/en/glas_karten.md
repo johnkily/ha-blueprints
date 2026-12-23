@@ -21,6 +21,8 @@ Our dashboard doesn't look like the default, and people asked how it's done. The
 
 Made for a **dark theme**. Glass looks best on a background with some colour (example below).
 
+There are already some nice glass designs for Home Assistant. The [Frosted Glass Themes](https://github.com/wessamlauf/homeassistant-frosted-glass-themes) restyle all your cards at once, and [Flatwhite](https://github.com/flatwhiteflow/flatwhite-ha) is a complete dashboard. This kit is smaller, so you can also use it for just a few cards.
+
 > The template and variable names are German (`glas_licht` = light, `glas_kontakt` = contact, `glas_leiste` = status bar, `farbe` = colour). Status texts are German too – change them in the YAML if you like.
 
 ## What you need

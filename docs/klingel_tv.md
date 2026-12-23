@@ -17,7 +17,7 @@ Das Ganze läuft über die App **QuickBars for Home Assistant** auf dem Fernsehe
 | | |
 |---|---|
 | **TV-Box oder Fernseher mit Android TV / Google TV** | z. B. Nvidia Shield (bei uns), Chromecast mit Google TV oder ein Fernseher mit Google TV. Darauf die kostenlose App [QuickBars for Home Assistant](https://play.google.com/store/apps/details?id=dev.trooped.tvquickbars) aus dem Play Store. Fernseher mit Samsung Tizen oder LG webOS gehen nicht, QuickBars gibt es nur für Android TV. |
-| **Klingel-Sensor** | Irgendetwas, das beim Klingeln „an“ meldet – z. B. ein Vibrationssensor am alten Gong, siehe [Klingel-Anleitung](klingel.md#was-du-brauchst). Oder das Klingel-Ereignis einer Video-Türklingel (Ring, Google Nest, UniFi Protect, Aqara: `event.…`). Bei Eufy (Integration Eufy Security) nimmst du den Sensor `binary_sensor.…_ringing`. |
+| **Klingel-Sensor** | Irgendetwas, das beim Klingeln „an“ meldet – z. B. ein [Vibrationssensor](https://www.amazon.de/dp/B0G4R5VWXW?tag=elcamdob-21)\* am alten Gong, siehe [Klingel-Anleitung](klingel.md#was-du-brauchst). Oder das Klingel-Ereignis einer Video-Türklingel (Ring, Google Nest, UniFi Protect, Aqara: `event.…`). Bei Eufy (Integration Eufy Security) nimmst du den Sensor `binary_sensor.…_ringing`. |
 | **Kamera** | Jede Kamera, die in Home Assistant eingebunden ist. Bei uns ist es eine [Reolink TrackMix WiFi](https://www.amazon.de/dp/B0B4KB6CTB?tag=elcamdob-21)\* über dem Eingang. |
 | **Fernseher in Home Assistant** | Am besten über die Integration **Android TV Remote** (ist bei Home Assistant dabei). Darüber pausiert der Film in jeder App, auch in Netflix oder YouTube. |
 

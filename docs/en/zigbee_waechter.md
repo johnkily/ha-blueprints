@@ -17,8 +17,8 @@ The watchdog asks a Zigbee device for its state every 5 minutes and waits for th
 | | |
 |---|---|
 | **Zigbee2MQTT** | as an app in Home Assistant (for the restart) and the MQTT integration |
-| **Devices to ask** | two or three **mains-powered** Zigbee devices, ideally smart plugs – they answer even when switched off. Battery devices sleep and don't work for this. |
-| **Coordinator with a restart button** *(recommended)* | For SMLIGHT coordinators like the [SLZB-06](https://www.amazon.de/dp/B0BL6DQSB3?tag=elcamdob-21)\* Home Assistant discovers the SMLIGHT integration by itself; it provides a “Zigbee restart” button. Restarting Zigbee2MQTT alone doesn't reliably reach a stuck chip. Without the button the watchdog only restarts Zigbee2MQTT. |
+| **Devices to ask** | two or three **mains-powered** Zigbee devices, ideally smart plugs like the [NOUS A7Z](https://www.amazon.de/-/en/dp/B0FL7MQ3MJ?tag=elcamdob-21)\* – they answer even when switched off. Battery devices sleep and don't work for this. |
+| **Coordinator with a restart button** *(recommended)* | For SMLIGHT coordinators like the [SLZB-06](https://www.amazon.de/-/en/dp/B0BL6DQSB3?tag=elcamdob-21)\* Home Assistant discovers the SMLIGHT integration by itself; it provides a “Zigbee restart” button. Restarting Zigbee2MQTT alone doesn't reliably reach a stuck chip. Without the button the watchdog only restarts Zigbee2MQTT. |
 | **Phone** | for the notification: the Home Assistant app |
 
 ## 1. Import the blueprint
@@ -91,7 +91,7 @@ The blueprint passes `titel` (title) and `nachricht` (message) to the script. Wh
 
 ---
 
-*Links marked with \* are affiliate links. If you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases.*
+*Links marked with \* are affiliate links. If you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases. The links go to amazon.de.*
 
 **Like it?** A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it – questions and wishes are welcome as an [issue](https://github.com/johnkily/ha-blueprints/issues) or under [Ideas](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 

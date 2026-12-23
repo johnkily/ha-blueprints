@@ -17,7 +17,7 @@ Der Wächter fragt alle 5 Minuten ein Zigbee-Gerät nach seinem Zustand und wart
 | | |
 |---|---|
 | **Zigbee2MQTT** | als App in Home Assistant (für den Neustart) und die MQTT-Integration |
-| **Geräte zum Nachfragen** | zwei oder drei Zigbee-Geräte **am Strom**, am besten Steckdosen – sie antworten auch, wenn sie ausgeschaltet sind. Batteriegeräte schlafen und eignen sich nicht. |
+| **Geräte zum Nachfragen** | zwei oder drei Zigbee-Geräte **am Strom**, am besten Steckdosen wie die [NOUS A7Z](https://www.amazon.de/dp/B0FL7MQ3MJ?tag=elcamdob-21)\* – sie antworten auch, wenn sie ausgeschaltet sind. Batteriegeräte schlafen und eignen sich nicht. |
 | **Koordinator mit Neustart-Knopf** *(empfohlen)* | Bei SMLIGHT-Koordinatoren wie dem [SLZB-06](https://www.amazon.de/dp/B0BL6DQSB3?tag=elcamdob-21)\* findet Home Assistant die SMLIGHT-Integration von selbst; sie bringt den Knopf „Zigbee-Neustart“ mit. Ein Neustart von Zigbee2MQTT allein erreicht einen hängenden Chip nicht zuverlässig. Ohne Knopf startet der Wächter nur Zigbee2MQTT neu. |
 | **Handy** | für die Nachricht: die Home-Assistant-App |
 

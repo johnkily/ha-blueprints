@@ -125,6 +125,7 @@ personen:
 - `eingeklappt` – das Board lässt sich einklappen (seit Version 1.4.0): `ja` startet zu, `nein` offen, `handy` zu auf dem Handy und offen am PC. Eingeklappt zeigt der Kopf die Zahl der Tickets je Spalte.
 - `spalten_aus` – Spalten ausblenden (seit Version 1.5.0), z. B. `spalten_aus: [beredet, abnahme]` für drei Spalten. Ausblenden lassen sich `beredet`, `arbeit` und `abnahme`, „Neu“ und „Erledigt“ bleiben immer. Tickets aus einer ausgeblendeten Spalte stehen in der Spalte davor und behalten ihren Status.
 - `filter` – womit das Board startet (seit Version 1.6.0): `meine` zeigt jedem zuerst die eigenen Tickets, `alle` ist die Vorgabe. Auch eine feste Person geht, z. B. `filter: person.anna`, sie muss unter `personen` stehen. „Alle“ bleibt einen Tipp entfernt. Ist ein Benutzer mit keiner Person verknüpft, etwa am Wandtablet, startet das Board mit „Alle“.
+- `betrifft: true` – Feld „Betrifft“ am Ticket (seit Version 1.6.0): Geräte und Dashboards suchen oder freien Text eintippen, mehrere mit `;` getrennt. Am Ticket öffnet ein Tipp das Gerät oder Dashboard, am PC in einem neuen Tab. Ohne Admin-Rechte und in der App kommt bei Geräten das übliche Detailfenster. Die Suche findet Tickets auch darüber. Ohne die Option bleibt alles wie bisher. Beigesteuert von MoMa-web.
 
 Am besten passt die Karte in eine Ansicht vom Typ **Panel** oder in einen Abschnitt über die volle Breite.
 

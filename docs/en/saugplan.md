@@ -16,7 +16,7 @@ Why not just use the timer in the app? Because the app knows nothing about your 
 
 | | |
 |---|---|
-| **Robot vacuum in Home Assistant** | anything that shows up as `vacuum.…` – Roborock, Dreame, Xiaomi, Ecovacs, iRobot … |
+| **Robot vacuum in Home Assistant** | anything that shows up as `vacuum.…` – Roborock, Dreame, Xiaomi, Ecovacs, iRobot … Ours is the [Roborock Qrevo Curv 2 Pro](https://www.amazon.de/-/en/dp/B0FFGQ7L2T?tag=elcamdob-21)\* (the identical ProX edition) |
 | **Holiday mode** *(optional)* | a toggle helper that is on while you're away – or any other switch that should pause the schedule |
 | **Workday integration** *(optional)* | for "not on public holidays" – *Settings → Devices & services → Add integration → Workday* |
 
@@ -93,3 +93,5 @@ Put the helpers on your dashboard as tiles or in an entities card. A change appl
 **Like it?** A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it – questions and wishes are welcome as an [issue](https://github.com/johnkily/ha-blueprints/issues) or under [Ideas](https://github.com/johnkily/ha-blueprints/discussions/categories/ideas).
 
 **Did it work?** Then I'd be happy about a [coffee or tea on Ko-fi 🍵](https://ko-fi.com/johnkily).
+
+*Links marked with \* are affiliate links. If you buy through them I get a small commission, the price stays the same for you. As an Amazon Associate I earn from qualifying purchases. The links go to amazon.de.*

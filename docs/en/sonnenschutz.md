@@ -16,9 +16,9 @@ The blinds on one side of the house go down when the sun really shines on that f
 
 | | |
 |---|---|
-| **Blinds** | Roller shutters, blinds or venetian blinds that can move to a **position in percent** in Home Assistant (e.g. via Shelly, Homematic, Zigbee actuators) – we use [Shelly Plus 2PM](https://www.amazon.de/dp/B0B33R523C?tag=elcamdob-21)\* |
+| **Blinds** | Roller shutters, blinds or venetian blinds that can move to a **position in percent** in Home Assistant (e.g. via Shelly, Homematic, Zigbee actuators) – we use [Shelly Plus 2PM](https://www.amazon.de/-/en/dp/B0B33R523C?tag=elcamdob-21)\* |
 | **Sun position** | built into Home Assistant (`sun.sun`) once your location is set |
-| *optional* **room temperature** | a temperature sensor in the room, e.g. an [Aqara temperature sensor](https://www.amazon.de/dp/B07D37FKGY?tag=elcamdob-21)\* like ours |
+| *optional* **room temperature** | a temperature sensor in the room, e.g. an [Aqara temperature sensor](https://www.amazon.de/-/en/dp/B07D37FKGY?tag=elcamdob-21)\* like ours |
 | *optional* **outdoor temperature and cloud cover** | a weather integration (e.g. the built-in *Met.no*) |
 
 ## 1. Find the angles for your façade
@@ -87,6 +87,6 @@ With it, the automation shades **once a day**: if you open a blind by hand, it s
 
 ---
 
-*Links marked with \* are affiliate links. If you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases.*
+*Links marked with \* are affiliate links. If you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases. The links go to amazon.de.*
 
 **Did it work?** Then I'd be happy about a [coffee or tea on Ko-fi 🍵](https://ko-fi.com/johnkily).

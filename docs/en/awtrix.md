@@ -25,7 +25,7 @@ Each can be used on its own, and all of them work with several clocks at once. T
 
 | | |
 |---|---|
-| **Clock** | Ulanzi TC001 Smart Pixel Clock* ([Amazon.de](https://link.amazon/B06xvJcpa)) with the free **AWTRIX 3** firmware or its successor **AWTRIX NG** |
+| **Clock** | Ulanzi TC001 Smart Pixel Clock* ([Amazon.de](https://www.amazon.de/-/en/dp/B0CXX91TY5?tag=elcamdob-21)) with the free **AWTRIX 3** firmware or its successor **AWTRIX NG** |
 | **MQTT** | The **Mosquitto broker** add-on and the **MQTT** integration in Home Assistant |
 | **Electricity price** | A sensor with the current price – e.g. from the Tibber integration, Nordpool or EPEX Spot. Both €/kWh and ct/kWh are recognised. |
 | **Battery traffic light** | A sensor in percent, e.g. the state of charge of your home battery or EV |
@@ -159,6 +159,6 @@ AWTRIX only shows icons that are stored on the clock:
 
 ---
 
-*Links marked with \* are affiliate links. If you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases.*
+*Links marked with \* are affiliate links. If you buy through them, I get a small commission; the price stays the same for you. As an Amazon Associate I earn from qualifying purchases. The links go to amazon.de.*
 
 **Did it work?** Then I'd be happy about a [coffee or tea on Ko-fi 🍵](https://ko-fi.com/johnkily).

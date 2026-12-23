@@ -2,7 +2,7 @@
 
 *[English version](en/glas_karten.md)*
 
-*📰 Im Blog: [Unser Home Assistant Dashboard: eine Tour durchs Haus](https://kilysworld.com/2026/11/01/eine-tour-durch-unser-home-assistant-und-was-als-nachstes-kommt/) – wie wir das im Alltag nutzen, mit Fotos*
+*📰 Im Blog: [Glas-Optik für Home Assistant Dashboards: unser Glas-Kit](https://kilysworld.com/2026/12/23/so-bekommen-unsere-karten-ihre-optik-glas-kit-fur-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
 
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
 
@@ -15,11 +15,13 @@ Unser Dashboard sieht nicht nach Standard aus, und danach wurde oft gefragt. Das
 | Zutat | Was dahintersteckt |
 |---|---|
 | **Glas** | ein leichter Weißverlauf über dem dunklen Hintergrund, ein dünner heller Rahmen, 10 px Unschärfe, ein weicher Schatten. Ecken 18 px, innen 12 px |
-| **Aurora** | ein Farbschimmer von unten in der Bedeutung der Karte: amber = Licht an, rot = offen, grün = zu, blau = Rollo offen. Bei Lampen ist es die echte Farbe der Lampe |
+| **Aurora** | ein Farbschimmer von unten in der Bedeutung der Karte: warmes Gelb = Licht an, rot = offen, grün = zu, blau = Rollo offen. Bei Lampen ist es die echte Farbe der Lampe |
 | **Rahmen mit Bedeutung** | ein farbiger Rahmen nur, wenn er etwas sagt – sonst bleibt er hell und dezent |
 | **Puls nur bei Warnungen** | ein offenes Fenster pulsiert sanft, alles andere bleibt ruhig |
 
 Das Ganze ist für ein **dunkles Design** gedacht. Am schönsten wirkt das Glas auf einem Hintergrund mit etwas Farbe (Beispiel unten).
+
+Glas-Designs gibt es für Home Assistant schon einige. Die [Frosted Glass Themes](https://github.com/wessamlauf/homeassistant-frosted-glass-themes) färben alle Karten auf einmal um, [Flatwhite](https://github.com/flatwhiteflow/flatwhite-ha) ist gleich ein ganzes Dashboard. Dieses Kit ist kleiner und geht auch nur für einzelne Karten.
 
 ## Was du brauchst
 
@@ -106,7 +108,7 @@ background: >-
 
 | Variable | Bedeutung |
 |---|---|
-| `farbe` | Farbe der Bedeutung als `"R,G,B"`, Vorgabe amber `"255,202,40"` |
+| `farbe` | Farbe der Bedeutung als `"R,G,B"`, Vorgabe warmes Gelb `"255,202,40"` |
 | `aktiv` | ob die Aurora leuchtet; Vorgabe: Zustand an, offen, entriegelt, zu Hause, spielt, heizt |
 | `rahmen` | `true` = farbiger Rahmen, wenn aktiv |
 | `puls` | `true` = pulsiert, wenn aktiv |

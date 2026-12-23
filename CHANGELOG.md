@@ -2,7 +2,11 @@
 
 ## Nächstes Release (noch nicht veröffentlicht)
 
-**Ticket-Board 1.6.0** – mit den eigenen Tickets starten: `filter: meine` (oder `default_filter: mine`) öffnet das Board für jeden angemeldeten Benutzer mit „Meine“, auch Tickets mit mehreren Zuständigen sind dabei. Eine feste Person geht ebenso. Ohne verknüpfte Person startet das Board mit „Alle“, ohne die Option ändert sich nichts. Außerdem versteht die Karte bei `columns` und `hidden_columns` jetzt auch englische Schlüssel (`inbox`, `discussing`, `in_progress`, `review`, `done`). Auf der Testinstanz geprüft. Wünsche von hampit (Issues #4 und #6 im Karten-Repo).
+**Ticket-Board 1.6.0** – mit den eigenen Tickets starten: `filter: meine` (oder `default_filter: mine`) öffnet das Board für jeden angemeldeten Benutzer mit „Meine“, auch Tickets mit mehreren Zuständigen sind dabei. Eine feste Person geht ebenso. Ohne verknüpfte Person startet das Board mit „Alle“, ohne die Option ändert sich nichts. Außerdem versteht die Karte bei `columns` und `hidden_columns` jetzt auch englische Schlüssel (`inbox`, `discussing`, `in_progress`, `review`, `done`). Neu ist auch das Feld „Betrifft“: Mit `betrifft: true` (oder `affects: true`) hält man am Ticket fest, um welche Geräte oder Dashboards es geht, oder schreibt freien Text dazu. Antippen öffnet das Gerät oder Dashboard, die Suche findet das Ticket auch darüber. Auf der Testinstanz geprüft. Wünsche von hampit (Issues #4 und #6 im Karten-Repo), das Feld „Betrifft“ hat MoMa-web beigesteuert (Issue #5).
+
+## v1.10 – 23.12.2026
+
+**Verbessert: Stumme Geräte melden – eigenes Skript** – neues Feld *Eigenes Skript (optional)* für WhatsApp, Telegram, Signal & Co. Das Skript bekommt je Meldung `titel` und `nachricht`, wie bei den Ticket-Board-Erinnerungen. Kommen zwei Meldungen auf einmal, gehen sie nacheinander raus. Die Auswahl der Handys darf jetzt leer bleiben. Englische Fassung genauso. Bestehende Automationen laufen unverändert, auf der Testinstanz geprüft. Wunsch von Sascha (Diskussion #10).
 
 ## v1.9 – 22.12.2026
 

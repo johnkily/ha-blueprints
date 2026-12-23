@@ -28,7 +28,7 @@ Bei uns weckt eine Hue-Lightstripe am Bett mit einem Sonnenaufgang über 20 Minu
 | **Einen Funktaster** *(optional)* | z. B. den [Hue Dimmschalter](https://www.amazon.de/dp/B08PKMT2DV?tag=elcamdob-21)\* (über die Hue Bridge) oder den [BILRESA von IKEA](https://www.ikea.com/de/de/p/bilresa-fernbedienung-weiss-smart-dualschalter-10604165/) (Matter über Thread) – bei uns noch der ältere IKEA-Schalter mit Zigbee |
 | **Einen Lautsprecher** *(optional)* | für das Radio |
 
-\* Affiliate-Links: Kaufst du darüber, bekomme ich eine kleine Provision – für dich ändert sich am Preis nichts.
+\* Affiliate-Links: Kaufst du darüber, bekomme ich eine kleine Provision, für dich ändert sich am Preis nichts. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.
 
 ## 1. Helfer anlegen
 

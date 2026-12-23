@@ -41,13 +41,29 @@ Without a helper the blueprint still works, but it only reports what went silent
 
 | Field | What to enter |
 |---|---|
-| Notify | whose phone gets the notification |
+| Notify | whose phone gets the notification, you can pick several. May stay empty if you use your own script. |
+| Your own script *(optional)* | for WhatsApp, Telegram, Signal & co., receives `titel` (title) and `nachricht` (message) for each notification (example below) |
 | Silent after | default 48 hours. Window contacts and buttons often only report every few hours – shorter gives false alarms. |
 | Only devices with a battery | default on. Off = also check plugs and lights. |
 | Text helper “Silent devices” | the helper from step 2 |
 | Weekly overview on / at *(expand)* | default Saturday, 10:00; “No weekly overview” turns it off |
 | Battery nearly empty below | for the weekly overview, default 15 %; 0 = don't check |
 | Don't check | “Last seen” of devices that are allowed to stay quiet for long |
+
+### Notifications through your own script
+
+This sends the notifications to a WhatsApp group, for example. *Settings → Automations & scenes → Scripts → Create script*, in YAML for example:
+
+```yaml
+alias: Message to the group
+sequence:
+  - action: notify.your_group   # enter your own action
+    data:
+      title: "{{ titel }}"
+      message: "{{ nachricht }}"
+```
+
+The same script also works for the other blueprints with the “Your own script” field, such as the ticket board reminders.
 
 ## What you get on your phone
 

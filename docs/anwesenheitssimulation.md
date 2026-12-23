@@ -15,8 +15,8 @@ Den Urlaubsmodus selbst schaltet ihr von Hand oder mit dem Blueprint [Urlaubsmod
 | | |
 |---|---|
 | **Schalter-Helfer „Urlaubsmodus“** | *Einstellungen → Geräte & Dienste → Helfer → Helfer erstellen → Schalter*. Habt ihr schon einen, nehmt den. |
-| **Ein oder zwei Lichter** | jedes Licht oder jede Steckdose in Home Assistant, z. B. Hue-Lampen oder ein WLED-Streifen |
-| **Rollos** *(optional)* | alles, was in Home Assistant als Rollo erscheint (`cover.…`), z. B. mit einem Shelly Plus 2PM |
+| **Ein oder zwei Lichter** | jedes Licht oder jede Steckdose in Home Assistant, z. B. Hue-Lampen oder ein Streifen am [WLED-Controller](https://www.amazon.de/dp/B0D8LKXTTK?tag=elcamdob-21)\* |
+| **Rollos** *(optional)* | alles, was in Home Assistant als Rollo erscheint (`cover.…`), z. B. mit einem [Shelly Plus 2PM](https://www.amazon.de/dp/B0B33R523C?tag=elcamdob-21)\* |
 
 ## 1. Blueprint importieren
 
@@ -65,3 +65,5 @@ Den Urlaubsmodus selbst schaltet ihr von Hand oder mit dem Blueprint [Urlaubsmod
 ---
 
 **Hat's geklappt?** Dann freue ich mich über einen [Kaffee oder Tee auf Ko-fi 🍵](https://ko-fi.com/johnkily).
+
+*Mit \* gekennzeichnete Links sind Affiliate-Links. Kaufst du darüber, bekomme ich eine kleine Provision, für dich ändert sich am Preis nichts. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.*

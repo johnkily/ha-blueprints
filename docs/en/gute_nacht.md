@@ -18,8 +18,8 @@ Why not do it all in Google? Because Home Assistant knows more. It checks that t
 |---|---|
 | **A voice assistant** | Google Home (ours), Alexa or Siri – or just a button or a dashboard tile |
 | **The link to Home Assistant** | easiest with Home Assistant Cloud (Nabu Casa), otherwise the [manual Google Assistant setup](https://www.home-assistant.io/integrations/google_assistant/) |
-| **What should happen** | lights, plugs, blinds, locks – all optional |
-| **Window and door sensors** *(recommended)* | so the house reports open windows and doesn't lock against an open door |
+| **What should happen** | lights, plugs, blinds, locks (e.g. the [Nuki Smart Lock Pro](https://www.amazon.de/-/en/dp/B0DX2FPQFQ?tag=elcamdob-21)\*) – all optional |
+| **Window and door sensors** *(recommended)* | so the house reports open windows and doesn't lock against an open door, e.g. from [SONOFF](https://www.amazon.de/-/en/dp/B0HB933HR1?tag=elcamdob-21)\* or [Aqara](https://www.amazon.de/-/en/dp/B07D37VDM3?tag=elcamdob-21)\* (Zigbee) |
 
 ## 1. Create a helper
 
@@ -97,3 +97,5 @@ Lights, locks and the announcement work as usual in all modes.
 Like it? A ⭐ on [GitHub](https://github.com/johnkily/ha-blueprints) helps others find it. How we use it every day: [Kily's World](https://kilysworld.com) (German).
 
 **Did it work?** Then I'd be happy about a [coffee or tea on Ko-fi 🍵](https://ko-fi.com/johnkily).
+
+*Links marked with \* are affiliate links. If you buy through them I get a small commission, the price stays the same for you. As an Amazon Associate I earn from qualifying purchases. The links go to amazon.de.*
