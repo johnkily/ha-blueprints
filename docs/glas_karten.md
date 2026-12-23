@@ -2,7 +2,7 @@
 
 *[English version](en/glas_karten.md)*
 
-*📰 Im Blog: [Unser Home Assistant Dashboard: eine Tour durchs Haus](https://kilysworld.com/2026/11/01/eine-tour-durch-unser-home-assistant-und-was-als-nachstes-kommt/) – wie wir das im Alltag nutzen, mit Fotos*
+*📰 Im Blog: [Glas-Optik für Home Assistant Dashboards: unser Glas-Kit](https://kilysworld.com/2026/12/23/so-bekommen-unsere-karten-ihre-optik-glas-kit-fur-home-assistant/) – wie wir das im Alltag nutzen, mit Fotos*
 
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
 
