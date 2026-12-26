@@ -1,6 +1,6 @@
 # Änderungen
 
-## Nächstes Release (noch nicht veröffentlicht)
+## v1.11 – 26.12.2026
 
 **Behoben: Müll – „Rausgestellt“ mit Uhrzeit im Helfer** – war der Datums-Helfer mit Datum und Uhrzeit angelegt, blieb die Tonne nach dem Bestätigen auf „Morgen“ stehen und die Erinnerung kam weiter. Jetzt zählt nur noch das Datum. Betrifft die Profi-Karte und den Blueprint *Müll – Erinnerung* (Deutsch und Englisch): Karte neu hineinkopieren, Blueprint erneut importieren. Mit einem Helfer „nur Datum“ ändert sich nichts. Auf der Testinstanz geprüft. Gemeldet auf Facebook.
 
