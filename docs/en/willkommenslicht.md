@@ -4,7 +4,7 @@
 
 *📰 From our house: [Kily's World in English](https://kilysworld.com/in-english/) – what our smart home looks like day to day*
 
-<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.3) on 2026-12-22*<!-- /getestet -->
+<!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.3) on 2026-12-26*<!-- /getestet -->
 
 When someone comes home, a light in the entrance glows in "their" colour. Ours are the colours of our cars: turquoise for me, pink for my wife. If both arrive shortly after each other, the colours alternate. 20 seconds after the front door is closed, the light is back to what it was before.
 
@@ -35,19 +35,22 @@ When someone comes home, a light in the entrance glows in "their" colour. Ours a
 | Farbe 4 / Farbe 5 – *colour 4 / 5* | for the fourth and fifth person (default purple and green) |
 | Licht im Eingang – *light in the entrance* | your colour light |
 | Türkontakt der Haustür – *front door contact* | 20 seconds after it closes, the greeting ends |
-| *Feinheiten – fine-tuning (expand)* | how long someone must have been away (default 15 min), maximum duration (5 min), another door (e.g. back door – if it opens, it ends right away), brightness by day and at night (0–6 am), an effect (e.g. “Breathe” on WLED for soft pulsing), lights that also switch on when it's dark (e.g. driveway and hallway), and for how long |
+| *Feinheiten – fine-tuning (expand)* | how long someone must have been away (default 15 min), maximum duration (5 min), another door (e.g. back door – if it opens, it ends right away), brightness by day and at night (0–6 am), an effect (e.g. “Breathe” on WLED for soft pulsing), lights that also switch on when it's dark (e.g. driveway and hallway), for how long, and a switch or button that keeps them on |
 
 ## How it works
 
 - Only people who were away for at least 15 minutes get greeted – otherwise every trip to the letterbox would trigger it.
 - The phone usually reports the arrival a minute or two before the door opens. If it only reports once you're already inside, the light just glows briefly.
 - If a second person (or more) arrives while it's still glowing, the colours alternate every 3 seconds. If several arrive at once, the light cycles through all their colours. Everyone who came home in the last ten minutes counts.
+- If the second person only arrives while the extra lights are still running on, they get the same greeting. The run-on time then starts again.
 - Afterwards Home Assistant restores the previous state (on/off, colour, brightness).
-- Extra lights only switch on when it's dark and they were off – and only those switch off again after the run-on time.
+- Extra lights only switch on when it's dark and they were off – and only those switch off again after the run-on time. If you made one of them brighter, dimmer or a different colour in the meantime, it stays on. If you press the button from the field *anlassen* (keep on), all of them stay on.
 
 ## Good to know
 
-- **WLED:** If the strip was off before, Home Assistant switches it off again. The next time it's switched on, WLED still shows the welcome colour. If you don't want that, save your normal colour as a preset in WLED and load it on power-on.
+- **If the light was off before,** it shows its normal colour for about a second at the start and at the end. That's how Home Assistant remembers what it looked like, so the welcome colour doesn't come back the next time you switch it on. If a WLED strip runs a playlist, only colour, brightness and effect are remembered.
+- **Off and on again:** If you switched an extra light off and back on exactly as it was, the blueprint can't tell. Enter your button in the field *anlassen* for that.
+- **Update:** This version needs Home Assistant 2025.4 or newer.
 - The colours only come when you arrive home. *Automation → ⋮ → Run* doesn't work for testing because the "was away" condition is missing – easiest is a short walk around the block 🙂
 
 ## Not working?

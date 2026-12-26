@@ -4,7 +4,7 @@
 
 *📰 Im Blog: [Willkommenslicht mit Home Assistant: Farbe je Auto](https://kilysworld.com/2026/11/25/willkommen-zu-hause-der-windfang-leuchtet-in-der-farbe-des-autos-das-heimkommt/) – wie wir das im Alltag nutzen, mit Fotos*
 
-<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
+<!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 26.12.2026*<!-- /getestet -->
 
 Kommt jemand heim, leuchtet ein Licht im Eingang in „seiner“ Farbe. Bei uns sind das die Farben unserer Autos: Türkis für mich, Pink für meine Frau. Kommen beide kurz hintereinander, wechseln die Farben. Ist die Haustür wieder zu, ist das Licht nach 20 Sekunden wieder so wie vorher.
 
@@ -33,19 +33,22 @@ Kommt jemand heim, leuchtet ein Licht im Eingang in „seiner“ Farbe. Bei uns 
 | Farbe 4 / Farbe 5 | für die vierte und fünfte Person (Vorgabe Lila und Grün) |
 | Licht im Eingang | dein farbiges Licht |
 | Türkontakt der Haustür | 20 Sekunden nachdem sie zu ist, endet die Begrüßung |
-| *Feinheiten (aufklappen)* | wie lange jemand weg gewesen sein muss (Vorgabe 15 min), Höchstdauer (5 min), eine weitere Tür (z. B. Hintertür – geht sie auf, endet es sofort), Helligkeit tagsüber und nachts (0–6 Uhr), ein Effekt (z. B. „Breathe“ bei WLED für sanftes Pulsieren), Lampen, die bei Dunkelheit zusätzlich angehen (z. B. Einfahrt und Flur), und wie lange |
+| *Feinheiten (aufklappen)* | wie lange jemand weg gewesen sein muss (Vorgabe 15 min), Höchstdauer (5 min), eine weitere Tür (z. B. Hintertür – geht sie auf, endet es sofort), Helligkeit tagsüber und nachts (0–6 Uhr), ein Effekt (z. B. „Breathe“ bei WLED für sanftes Pulsieren), Lampen, die bei Dunkelheit zusätzlich angehen (z. B. Einfahrt und Flur), wie lange, und ein Schalter oder Taster, der sie anlässt |
 
 ## So läuft es ab
 
 - Begrüßt wird nur, wer vorher mindestens 15 Minuten weg war – sonst würde jeder Gang zum Briefkasten das Licht auslösen.
 - Das Handy meldet die Ankunft meist ein, zwei Minuten bevor die Tür aufgeht. Kommt die Meldung erst, wenn man schon drin ist, leuchtet es nur kurz.
 - Kommt eine zweite Person (oder weitere), während es noch leuchtet, wechseln die Farben alle 3 Sekunden. Kommen mehrere gleichzeitig, wechselt das Licht zwischen allen ihren Farben. Es zählt, wer in den letzten zehn Minuten heimgekommen ist.
+- Kommt die zweite Person erst, wenn die zusätzlichen Lampen noch nachlaufen, wird sie genauso begrüßt. Die Nachlaufzeit beginnt dann neu.
 - Danach stellt Home Assistant den Zustand von vorher wieder her (an/aus, Farbe, Helligkeit).
-- Zusätzliche Lampen gehen nur an, wenn es dunkel ist und sie aus waren – und nur diese gehen nach der Nachlaufzeit wieder aus.
+- Zusätzliche Lampen gehen nur an, wenn es dunkel ist und sie aus waren – und nur diese gehen nach der Nachlaufzeit wieder aus. Hast du eine davon inzwischen heller, dunkler oder anders gefärbt, bleibt sie an. Drückst du den Taster aus dem Feld *anlassen*, bleiben alle an.
 
 ## Gut zu wissen
 
-- **WLED:** War der Streifen vorher aus, schaltet Home Assistant ihn danach wieder aus. Beim nächsten Einschalten zeigt WLED aber noch die Willkommensfarbe. Wer das nicht will, speichert seine normale Farbe in WLED als Voreinstellung und lässt sie beim Einschalten laden.
+- **War das Licht vorher aus,** zeigt es zu Beginn und am Ende etwa eine Sekunde lang seine normale Farbe. So merkt sich Home Assistant, wie es vorher aussah, und beim nächsten Einschalten kommt nicht die Willkommensfarbe. Läuft auf einem WLED-Streifen eine Playlist, merkt er sich nur Farbe, Helligkeit und Effekt.
+- **Wieder aus und an:** Hast du eine zusätzliche Lampe aus- und genauso wieder eingeschaltet, erkennt der Blueprint das nicht. Trag dafür den Taster im Feld *anlassen* ein.
+- **Update:** Diese Fassung braucht Home Assistant 2025.4 oder neuer.
 - Die Farben gibt es nur beim Heimkommen. Zum Ausprobieren ohne Rausgehen: unter *Automation → ⋮ → Ausführen* geht das nicht, weil die Bedingung „vorher weg“ fehlt – am einfachsten einmal kurz um den Block gehen 🙂
 
 ## Klappt nicht?

@@ -13,7 +13,7 @@ blueprint:
   domain: automation
   author: johnkily
   homeassistant:
-    min_version: 2024.10.0
+    min_version: 2025.4.0
   source_url: https://github.com/johnkily/ha-blueprints/blob/main/blueprints/automation/licht/willkommenslicht.yaml
   input:
     personen:
@@ -126,7 +126,8 @@ blueprint:
           description: >
             Z. B. Einfahrt und Flur. Gehen nur an, wenn die Sonne unter dem Horizont
             ist, und wieder aus nach der Nachlaufzeit – ausgeschaltet wird nur, was
-            vorher aus war.
+            vorher aus war. Wer eine Lampe inzwischen heller, dunkler oder anders
+            färbt, behält sie an.
           default: []
           selector:
             entity:
@@ -141,9 +142,20 @@ blueprint:
               min: 1
               max: 60
               unit_of_measurement: min
+        anlassen:
+          name: Zusätzliche Lampen anlassen, wenn das hier benutzt wird (optional)
+          description: >
+            Z. B. der Taster im Flur. Drückt ihn jemand während der Nachlaufzeit, bleiben
+            die zusätzlichen Lampen an.
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: [event, binary_sensor, input_button, input_boolean, switch]
 
-# single: Kommt die zweite Person während der Begrüßung, übernimmt der laufende
-# Durchgang sie (Farbwechsel) – ein zweiter Lauf würde den „Vorher“-Zustand verfälschen.
+# single: Kommt die zweite Person während der Begrüßung oder der Nachlaufzeit, übernimmt der
+# laufende Durchgang sie – ein zweiter Lauf würde den „Vorher“-Zustand verfälschen.
 mode: single
 max_exceeded: silent
 
@@ -169,6 +181,7 @@ variables:
   effekt: !input effekt
   nachtlichter: !input nachtlichter
   nachlauf: !input nachlauf
+  anlassen: !input anlassen
 
 conditions:
   # vorher lange genug weg (nicht bei Neustart oder kurzem Springen der Anwesenheit)
@@ -181,99 +194,199 @@ conditions:
 
 actions:
   - variables:
-      start: "{{ now().timestamp() }}"
-      nachts: "{{ now().hour < 6 }}"
-      hell: "{{ (helligkeit_nachts if now().hour < 6 else helligkeit_tag) | int }}"
-      # Hat das Handy die Ankunft erst nach dem Öffnen gemeldet, ist die Tür schon wieder zu –
-      # dann nur kurz grüßen.
-      schon_drin: >-
-        {{ haustuer not in ['', none] and is_state(haustuer, 'off')
-           and states[haustuer] is not none
-           and (now() - states[haustuer].last_changed).total_seconds() < 180 }}
-      neu_an: >-
-        {{ nachtlichter | select('is_state', 'off') | list
-           if is_state('sun.sun', 'below_horizon') else [] }}
-  - action: scene.create
-    data:
-      scene_id: willkommenslicht_vorher
-      snapshot_entities:
-        - "{{ licht }}"
-  - if:
-      - condition: template
-        value_template: "{{ neu_an | count > 0 }}"
-    then:
-      - action: light.turn_on
-        continue_on_error: true
-        target:
-          entity_id: "{{ neu_an }}"
-  # Begrüßen, bis die Haustür 20 s zu ist, eine andere Tür aufgeht oder die Höchstdauer um ist.
-  # Alle 3 s neu: so kommt eine zweite Person, die währenddessen heimkommt, mit hinein.
+      meine: []            # zusätzliche Lampen, die wir eingeschaltet haben
+      stand: {}            # wie sie kurz danach aussahen – daran erkennen wir, ob jemand sie verstellt hat
+      an_seit: "{{ now().timestamp() }}"
+      jetzt: "{{ now().timestamp() }}"
+      noch_einer: false
+  # Ein Durchgang je Begrüßung. Einen weiteren gibt es nur, wenn während der Nachlaufzeit noch jemand heimkommt.
   - repeat:
       sequence:
         - variables:
-            jetzt: "{{ now().timestamp() }}"
-            alle_farben: "{{ [f1, f2, f3, f4, f5] }}"
-            # wer in den letzten 10 Minuten heimgekommen ist – in der Farbe seines Platzes
-            farben: >-
-              {% set ns = namespace(f=[]) %}
-              {% for p in personen[:5] %}
-                {% if states[p] is not none and is_state(p, 'home')
-                      and (jetzt - as_timestamp(states[p].last_changed)) < 600 %}
-                  {% set ns.f = ns.f + [alle_farben[loop.index0]] %}
-                {% endif %}
-              {% endfor %}
-              {{ ns.f if ns.f else [f1] }}
-            farbe: "{{ farben[repeat.index % (farben | count)] }}"
+            start: "{{ now().timestamp() }}"
+            hell: "{{ (helligkeit_nachts if now().hour < 6 else helligkeit_tag) | int }}"
+            # Hat das Handy die Ankunft erst nach dem Öffnen gemeldet, ist die Tür schon wieder zu –
+            # dann nur kurz grüßen.
+            schon_drin: >-
+              {{ haustuer not in ['', none] and is_state(haustuer, 'off')
+                 and states[haustuer] is not none
+                 and (now() - states[haustuer].last_changed).total_seconds() < 180 }}
+            neu_an: >-
+              {{ nachtlichter | select('is_state', 'off') | list
+                 if is_state('sun.sun', 'below_horizon') else [] }}
+            war_aus: "{{ is_state(licht, 'off') }}"
         - if:
             - condition: template
-              value_template: "{{ effekt | trim != '' }}"
+              value_template: "{{ neu_an | count > 0 }}"
+          then:
+            - action: light.turn_on
+              continue_on_error: true
+              target:
+                entity_id: "{{ neu_an }}"
+        - variables:
+            meine: "{{ (meine | select('is_state', 'on') | list + neu_an) | unique | list }}"
+        # War das Licht aus, kennt Home Assistant seine normale Farbe nicht. Also kurz ohne Farbe
+        # einschalten und erst dann merken – sonst käme beim nächsten Einschalten die Willkommensfarbe.
+        - if:
+            - condition: template
+              value_template: "{{ war_aus }}"
           then:
             - action: light.turn_on
               continue_on_error: true
               target:
                 entity_id: "{{ licht }}"
-              data:
-                rgb_color: "{{ farbe }}"
-                brightness_pct: "{{ hell }}"
-                effect: "{{ effekt | trim }}"
-          else:
-            - action: light.turn_on
+            - wait_template: "{{ is_state(licht, 'on') }}"
+              timeout: 3
+              continue_on_timeout: true
+            - delay:
+                seconds: 1
+        - action: scene.create
+          data:
+            scene_id: willkommenslicht_vorher
+            snapshot_entities:
+              - "{{ licht }}"
+        # Begrüßen, bis die Haustür 20 s zu ist, eine andere Tür aufgeht oder die Höchstdauer um ist.
+        # Alle 3 s neu: so kommt eine zweite Person, die währenddessen heimkommt, mit hinein.
+        - repeat:
+            sequence:
+              - variables:
+                  jetzt: "{{ now().timestamp() }}"
+                  alle_farben: "{{ [f1, f2, f3, f4, f5] }}"
+                  # wer in den letzten 10 Minuten heimgekommen ist – in der Farbe seines Platzes
+                  farben: >-
+                    {% set ns = namespace(f=[]) %}
+                    {% for p in personen[:5] %}
+                      {% if states[p] is not none and is_state(p, 'home')
+                            and (jetzt - as_timestamp(states[p].last_changed)) < 600 %}
+                        {% set ns.f = ns.f + [alle_farben[loop.index0]] %}
+                      {% endif %}
+                    {% endfor %}
+                    {{ ns.f if ns.f else [f1] }}
+                  farbe: "{{ farben[repeat.index % (farben | count)] }}"
+              - if:
+                  - condition: template
+                    value_template: "{{ effekt | trim != '' }}"
+                then:
+                  - action: light.turn_on
+                    continue_on_error: true
+                    target:
+                      entity_id: "{{ licht }}"
+                    data:
+                      rgb_color: "{{ farbe }}"
+                      brightness_pct: "{{ hell }}"
+                      effect: "{{ effekt | trim }}"
+                else:
+                  - action: light.turn_on
+                    continue_on_error: true
+                    target:
+                      entity_id: "{{ licht }}"
+                    data:
+                      rgb_color: "{{ farbe }}"
+                      brightness_pct: "{{ hell }}"
+                      transition: 1
+              - delay:
+                  seconds: 3
+              # nach rund 6 s sind die zusätzlichen Lampen fertig hochgedimmt
+              - if:
+                  - condition: template
+                    value_template: "{{ repeat.index == 2 and neu_an | count > 0 }}"
+                then:
+                  - variables:
+                      stand: >-
+                        {% set ns = namespace(d=stand) %}
+                        {% for l in neu_an %}
+                          {% set ns.d = dict(ns.d, **{l: [state_attr(l, 'brightness'), state_attr(l, 'rgb_color')]}) %}
+                        {% endfor %}
+                        {{ ns.d }}
+            until:
+              - condition: template
+                value_template: >-
+                  {% set t = now().timestamp() %}
+                  {% set dauer = t - start %}
+                  {% set h_zu = haustuer not in ['', none] and states[haustuer] is not none
+                       and is_state(haustuer, 'off')
+                       and as_timestamp(states[haustuer].last_changed) > start
+                       and (t - as_timestamp(states[haustuer].last_changed)) >= 20 %}
+                  {% set andere = andere_tuer not in ['', none] and states[andere_tuer] is not none
+                       and is_state(andere_tuer, 'on')
+                       and as_timestamp(states[andere_tuer].last_changed) > start %}
+                  {{ dauer >= (hoechstdauer | int) * 60 or h_zu or andere
+                     or (schon_drin and dauer >= 20) }}
+        - action: scene.turn_on
+          target:
+            entity_id: scene.willkommenslicht_vorher
+          data:
+            transition: "{{ 0 if war_aus else 2 }}"
+        - if:
+            - condition: template
+              value_template: "{{ war_aus }}"
+          then:
+            - delay:
+                seconds: 1
+            - action: light.turn_off
               continue_on_error: true
               target:
                 entity_id: "{{ licht }}"
               data:
-                rgb_color: "{{ farbe }}"
-                brightness_pct: "{{ hell }}"
-                transition: 1
-        - delay:
-            seconds: 3
+                transition: 2
+        # Nachlaufzeit der zusätzlichen Lampen. Kommt dabei noch jemand heim, folgt ein weiterer Durchgang.
+        - variables:
+            noch_einer: >-
+              {% set ns = namespace(j=false) %}
+              {% for p in personen[:5] if meine | count > 0 and states[p] is not none and is_state(p, 'home')
+                 and as_timestamp(states[p].last_changed) > jetzt %}{% set ns.j = true %}{% endfor %}
+              {{ ns.j }}
+        - if:
+            - condition: template
+              value_template: "{{ meine | count > 0 and not noch_einer }}"
+          then:
+            - repeat:
+                sequence:
+                  - wait_for_trigger:
+                      - trigger: state
+                        entity_id: !input personen
+                        to: home
+                    timeout:
+                      seconds: "{{ [1, (nachlauf | int) * 60 - (now().timestamp() - start)] | max | int }}"
+                    continue_on_timeout: true
+                  - variables:
+                      noch_einer: >-
+                        {{ wait.trigger is not none and wait.trigger.from_state is not none
+                           and wait.trigger.from_state.state not in ['home', 'unknown', 'unavailable']
+                           and (wait.trigger.to_state.last_changed - wait.trigger.from_state.last_changed).total_seconds()
+                               >= (weg_minuten | int) * 60 }}
+                until:
+                  - condition: template
+                    value_template: "{{ noch_einer or now().timestamp() - start >= (nachlauf | int) * 60 - 1 }}"
       until:
         - condition: template
-          value_template: >-
-            {% set t = now().timestamp() %}
-            {% set dauer = t - start %}
-            {% set h_zu = haustuer not in ['', none] and states[haustuer] is not none
-                 and is_state(haustuer, 'off')
-                 and as_timestamp(states[haustuer].last_changed) > start
-                 and (t - as_timestamp(states[haustuer].last_changed)) >= 20 %}
-            {% set andere = andere_tuer not in ['', none] and states[andere_tuer] is not none
-                 and is_state(andere_tuer, 'on')
-                 and as_timestamp(states[andere_tuer].last_changed) > start %}
-            {{ dauer >= (hoechstdauer | int) * 60 or h_zu or andere
-               or (schon_drin and dauer >= 20) }}
-  - action: scene.turn_on
-    target:
-      entity_id: scene.willkommenslicht_vorher
-    data:
-      transition: 2
-  # Zusätzliche Lampen: nach der Nachlaufzeit wieder aus – nur die, die wir eingeschaltet haben.
+          value_template: "{{ not noch_einer }}"
+  # Wieder aus – nur, was wir eingeschaltet haben und niemand inzwischen verstellt hat.
+  - variables:
+      benutzt: >-
+        {% set ns = namespace(j=false) %}
+        {% for e in anlassen if states[e] is not none and states[e].state not in ['unknown', 'unavailable'] %}
+          {% set z = as_timestamp(states[e].state, none) if e.split('.')[0] in ['event', 'input_button'] else as_timestamp(states[e].last_changed) %}
+          {% if z is not none and z > an_seit %}{% set ns.j = true %}{% endif %}
+        {% endfor %}
+        {{ ns.j }}
+      aus: >-
+        {% set ns = namespace(l=[]) %}
+        {% for l in meine if is_state(l, 'on') and not benutzt %}
+          {% set alt = stand.get(l, [none, none]) %}
+          {% set h = state_attr(l, 'brightness') %}
+          {% set c = state_attr(l, 'rgb_color') %}
+          {% set heller = alt[0] is not none and h is not none and (alt[0] - h) | abs > 8 %}
+          {% set bunt = alt[1] is not none and c is not none
+               and [(alt[1][0] - c[0]) | abs, (alt[1][1] - c[1]) | abs, (alt[1][2] - c[2]) | abs] | max > 25 %}
+          {% if not heller and not bunt %}{% set ns.l = ns.l + [l] %}{% endif %}
+        {% endfor %}
+        {{ ns.l }}
   - if:
       - condition: template
-        value_template: "{{ neu_an | count > 0 }}"
+        value_template: "{{ aus | count > 0 }}"
     then:
-      - delay:
-          seconds: "{{ [0, (nachlauf | int) * 60 - (now().timestamp() - start)] | max | int }}"
       - action: light.turn_off
         continue_on_error: true
         target:
-          entity_id: "{{ neu_an | select('is_state', 'on') | list }}"
+          entity_id: "{{ aus }}"
