@@ -1,5 +1,9 @@
 # Änderungen
 
+## Nächstes Release (noch nicht veröffentlicht)
+
+**Behoben: Müll – „Rausgestellt“ mit Uhrzeit im Helfer** – war der Datums-Helfer mit Datum und Uhrzeit angelegt, blieb die Tonne nach dem Bestätigen auf „Morgen“ stehen und die Erinnerung kam weiter. Jetzt zählt nur noch das Datum. Betrifft die Profi-Karte und den Blueprint *Müll – Erinnerung* (Deutsch und Englisch): Karte neu hineinkopieren, Blueprint erneut importieren. Mit einem Helfer „nur Datum“ ändert sich nichts. Auf der Testinstanz geprüft. Gemeldet auf Facebook.
+
 ## v1.10 – 23.12.2026
 
 **Verbessert: Stumme Geräte melden – eigenes Skript** – neues Feld *Eigenes Skript (optional)* für WhatsApp, Telegram, Signal & Co. Das Skript bekommt je Meldung `titel` und `nachricht`, wie bei den Ticket-Board-Erinnerungen. Kommen zwei Meldungen auf einmal, gehen sie nacheinander raus. Die Auswahl der Handys darf jetzt leer bleiben. Englische Fassung genauso. Bestehende Automationen laufen unverändert, auf der Testinstanz geprüft. Wunsch von Sascha (Diskussion #10).

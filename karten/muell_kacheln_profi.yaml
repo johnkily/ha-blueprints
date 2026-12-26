@@ -30,7 +30,7 @@ variables:
       const liste = roh.split('|')[0].trim().split(/\s+/).filter(x => NAMEN[x[0]])
         .map(x => ({ k: x[0], iso: x.slice(1), tage: Math.round((new Date(x.slice(1) + 'T00:00:00') - heute) / 86400000) }))
         .filter(t => t.tage >= 0).sort((a, b) => a.tage - b.tage);
-      if (!liste.length || liste[0].tage > 1 || helfer.state === liste[0].iso) return null;
+      if (!liste.length || liste[0].tage > 1 || helfer.state.slice(0, 10) === liste[0].iso) return null;
       const gleich = liste.filter(t => t.tage === liste[0].tage).map(t => NAMEN[t.k]);
       return { iso: liste[0].iso, namen: gleich.join(' und ') };
     ]]]
@@ -81,7 +81,7 @@ custom_fields:
       };
       const WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
       // per Knopf in der Erinnerung als rausgestellt bestätigt (optional, Abholdatum)
-      const RAUS = (states['input_datetime.mull_rausgestellt'] || {}).state || '';
+      const RAUS = ((states['input_datetime.mull_rausgestellt'] || {}).state || '').slice(0, 10);   // klappt auch mit Uhrzeit im Helfer
       const roh = (entity && entity.state) || '';
       if (!roh.includes('|')) {
         return '<div style="white-space:normal;opacity:.6;padding:12px;">Noch keine Abholtermine – läuft der Blueprint „Müll – Plan für die Kachel-Karte“?</div>';

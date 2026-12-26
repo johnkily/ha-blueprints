@@ -130,8 +130,8 @@ triggers:
   # Auf dem Dashboard bestätigt (Datums-Helfer auf heute oder später gesetzt): Nachricht wegräumen
   - trigger: template
     value_template: >-
-      {{ merker_t != '' and states(merker_t) | regex_match('\d{4}-\d{2}-\d{2}$')
-         and states(merker_t) >= now().date().isoformat() }}
+      {{ merker_t != '' and states(merker_t)[:10] | regex_match('\d{4}-\d{2}-\d{2}$')
+         and states(merker_t)[:10] >= now().date().isoformat() }}
     id: karte
 
 trigger_variables:
@@ -233,7 +233,7 @@ actions:
     value_template: "{{ tonnen | count > 0 }}"
   # Already confirmed (e.g. earlier this evening)? Then stay quiet.
   - condition: template
-    value_template: "{{ merker == '' or states(merker) != morgen }}"
+    value_template: "{{ merker == '' or states(merker)[:10] != morgen }}"
   - repeat:
       sequence:
         - repeat:
@@ -260,7 +260,7 @@ actions:
                     action: MUELL_RAUS
                 # oder auf dem Dashboard bestätigt
                 - trigger: template
-                  value_template: "{{ merker != '' and states(merker) == morgen }}"
+                  value_template: "{{ merker != '' and states(merker)[:10] == morgen }}"
               timeout:
                 minutes: "{{ abstand | float(60) }}"
               continue_on_timeout: true
