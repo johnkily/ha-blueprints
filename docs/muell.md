@@ -6,7 +6,7 @@
 
 <!-- getestet -->*✅ Getestet auf unserer Test-Instanz (Home Assistant 2026.12.3) am 22.12.2026*<!-- /getestet -->
 
-Alles aus einem Abfallkalender – ohne Erweiterungen aus dem Marketplace (früher HACS), ohne `configuration.yaml`:
+Alles aus einem Abfallkalender, ohne `configuration.yaml`. Die Kachel-Karte gibt es fertig aus dem Marketplace (früher HACS), es geht aber auch ganz ohne Erweiterungen:
 
 - **Kachel-Karte** fürs Dashboard: vier Tonnen mit „in 6 Tagen“, darunter zwei Wochen als Mini-Kalender mit farbigen Punkten und „Als Nächstes“ – wahlweise als [Profi-Variante](#profi-variante-unsere-karte-mit-button-card) mit farbigen Kacheln (button-card).
 - **Erinnerung am Vorabend** (Blueprint): „🟦 Papier, 🟨 Gelber Sack – bitte heute Abend rausstellen.“
@@ -27,6 +27,24 @@ Alternativ liefert die Integration [Waste Collection Schedule](https://github.co
 **Neues Jahr, neuer Link?** Manche Entsorger stellen jedes Jahr einen neuen Kalender-Link bereit. Dann zeigt die Karte ab Januar keine Termine mehr. Neuen Link holen, die Remote-Calendar-Integration löschen und mit demselben Namen neu anlegen – der Kalender heißt dann wieder `calendar.abfall`, Karte und Blueprints laufen ohne Änderung weiter. Waste Collection Schedule holt die Termine fürs neue Jahr dagegen von selbst.
 
 ## 2. Kachel-Karte
+
+### Am einfachsten: die fertige Karte
+
+Die [Müll-Kacheln-Karte](https://github.com/johnkily/bin-tiles-card#deutsch) liest den Abfallkalender selbst. Du brauchst dafür keinen Helfer, keinen Blueprint und keinen Code.
+
+![Fertige Müllkarte: Papier steht schon draußen, Gelb ist morgen dran, Bio und Rest in 5 Tagen](bilder/muell_fertige_karte.png)
+
+[![Im Marketplace öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=johnkily&repository=bin-tiles-card&category=plugin)
+
+1. Auf den Knopf tippen. Beim ersten Mal den Hinweis zu Erweiterungen aus der Community bestätigen.
+2. **GitHub verbinden:** Das verlangt Home Assistant bei Karten, die noch nicht in der offiziellen Liste stehen. Du brauchst ein kostenloses GitHub-Konto und gibst dort einmal den angezeigten Code ein. Danach noch mal auf den Knopf tippen.
+3. **Installieren**, danach **Neu laden**.
+
+Die Aufnahme in die offizielle Liste ist beantragt. Sobald sie durch ist, entfällt Schritt 2.
+
+**Einrichten:** Dashboard → **Bearbeiten** → **Karte hinzufügen** → **Nach Karte** → **Müll-Kacheln / Bin Tiles**, Abfallkalender auswählen, speichern. Andere Tonnen, der Helfer für „✓ Draußen“ und alle Optionen stehen in der [Anleitung der Karte](https://github.com/johnkily/bin-tiles-card#deutsch).
+
+### Ohne Marketplace: die Karte mit Bordmitteln
 
 Die Karte braucht die Termine **je Tonne**. Die sammelt ein Blueprint in einem Text-Helfer.
 

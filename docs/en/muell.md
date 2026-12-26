@@ -6,7 +6,7 @@
 
 <!-- getestet -->*✅ Tested on our test instance (Home Assistant 2026.12.3) on 2026-12-22*<!-- /getestet -->
 
-Everything from one waste collection calendar – no Marketplace add-ons (formerly HACS), no `configuration.yaml`:
+Everything from one waste collection calendar, no `configuration.yaml`. The tile card is available ready-made from the Marketplace (formerly HACS), but it also works without any add-ons:
 
 - **Tile card** for your dashboard: four bins with “in 6 days”, below them two weeks as a mini calendar with coloured dots, and “Next up”.
 - **Reminder the evening before** (blueprint): “🟦 Paper, 🟨 Recycling – please put out tonight.”
@@ -44,6 +44,24 @@ The blueprints recognise a bin by **words in the event title**. The defaults of 
 **Exclude with `!`:** a keyword with an exclamation mark in front filters events out. If your collector lists both “General waste” and “General waste container”, `General, !Container` matches only the bin. Works in the plan, reminder and AWTRIX waste blueprints. Requested in [issue #1](https://github.com/johnkily/ha-blueprints/issues/1).
 
 ## 3. Tile card
+
+### The easy way: the ready-made card
+
+The [Bin Tiles card](https://github.com/johnkily/bin-tiles-card) reads your waste calendar itself. No helper, no blueprint, no code. Labels are in English or German, depending on your Home Assistant language.
+
+![Ready-made bin tiles card (German labels): paper is already out, recycling is due tomorrow, organic and general waste in 5 days](../bilder/muell_fertige_karte.png)
+
+[![Open in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=johnkily&repository=bin-tiles-card&category=plugin)
+
+1. Click the button. The first time, confirm the notice about community items.
+2. **Connect GitHub:** Home Assistant asks for this with cards that aren't in the official list yet. You need a free GitHub account and enter the code shown once. Then click the button again.
+3. **Install**, then **Reload**.
+
+The card has been submitted to the official list. Once it's accepted, step 2 goes away.
+
+**Setup:** dashboard → **Edit** → **Add card** → **By card** → **Müll-Kacheln / Bin Tiles**, pick your waste calendar, save. Other bins, the helper for “✓ Out” and all options are in the [card's guide](https://github.com/johnkily/bin-tiles-card#setup).
+
+### Without the Marketplace: the card with built-in tools
 
 The card needs the dates **per bin**. A blueprint collects them in a text helper.
 
