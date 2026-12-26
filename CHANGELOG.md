@@ -1,6 +1,6 @@
 # Änderungen
 
-## Nächstes Release (noch nicht veröffentlicht)
+## v1.12 – 26.12.2026
 
 **Verbessert: Willkommenslicht** – kommt die zweite Person erst, während die zusätzlichen Lampen noch nachlaufen, wird sie jetzt auch begrüßt. War das Licht vorher aus, zeigt es beim nächsten Einschalten wieder seine normale Farbe statt der Willkommensfarbe, auch bei WLED. Und zusätzliche Lampen bleiben an, wenn sie inzwischen jemand heller, dunkler oder anders gefärbt hat. Neu dazu das optionale Feld *Zusätzliche Lampen anlassen, wenn das hier benutzt wird*, zum Beispiel für den Taster im Flur. Blueprint neu importieren, bestehende Automationen laufen mit ihren Einstellungen weiter. Braucht jetzt Home Assistant 2025.4 (vorher 2024.10).
 
