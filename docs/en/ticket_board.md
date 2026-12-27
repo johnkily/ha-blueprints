@@ -122,10 +122,12 @@ personen:
     erledigt: Finished
   ```
 
-  The keys are `neu` (Inbox), `beredet` (Discussing), `arbeit` (In progress), `abnahme` (Review) and `erledigt` (Done). A ticket only stores the key, so renaming never changes your tickets. The reminders from level 3 still say "review".
+  The keys are `neu` (Inbox), `beredet` (Discussing), `arbeit` (In progress), `abnahme` (Review) and `erledigt` (Done). Since version 1.6.0 you can also use `inbox`, `discussing`, `in_progress`, `review` and `done`, here and for hidden columns. A ticket only stores the key, so renaming never changes your tickets. The reminders from level 3 still say "review".
 - `anordnung: untereinander` – on the phone the columns are stacked instead of swiping sideways (*layout: stacked*, since version 1.3.0). Tablets and PCs keep them side by side.
 - `eingeklappt` – makes the board collapsible (*collapsed*, since version 1.4.0): `true` starts collapsed, `false` open, `mobile` collapsed on the phone and open on the PC. When collapsed, the header shows the number of tickets per column.
 - `spalten_aus` – hides columns (*hidden_columns*, since version 1.5.0), e.g. `hidden_columns: [beredet, abnahme]` for three columns. You can hide `beredet`, `arbeit` and `abnahme`; Inbox and Done always stay. Tickets in a hidden column show up in the column before it and keep their status.
+- `filter` – which filter the board starts with (*default_filter*, since version 1.6.0): `mine` shows everyone their own tickets first, `all` is the default. A fixed person works too, e.g. `default_filter: person.anna`, it has to be one of your `people`. "All" stays one tap away. If a user isn't linked to a person, a wall tablet for example, the board starts with "All".
+- `betrifft: true` – an “Affects” field on the ticket (*affects*, since version 1.6.0): search for devices and dashboards or type free text, several separated by `;`. Tapping it on the ticket opens the device or dashboard, on a PC in a new tab. Without admin rights and in the app, devices open the usual details popup. The search finds tickets by it too. Free text groups your tickets: if several say “Roof”, a tap on it shows only those, a tap on ✕ shows everything again. Without the option nothing changes. Contributed by MoMa-web.
 
 The card fits best in a **Panel** view or a full-width section.
 
