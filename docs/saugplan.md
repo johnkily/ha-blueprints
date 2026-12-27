@@ -4,6 +4,8 @@
 
 *[English version](en/saugplan.md)*
 
+*📰 Im Blog: [Saugroboter-Wochenplan in Home Assistant statt App-Timer](https://kilysworld.com/2026/12/27/der-saugroboter-hort-auf-home-assistant-wochenplan-statt-app-timer/) – wie wir das im Alltag nutzen, mit Fotos*
+
 Der Saugroboter saugt an den Tagen, die du in Home Assistant auswählst, und an anderen Tagen saugt und wischt er. Im Urlaub bleibt er in der Station, auf Wunsch auch an Feiertagen. Wenn du willst, wartet er, bis niemand mehr zu Hause ist. Ist er fertig oder bleibt er hängen, kommt eine Nachricht aufs Handy.
 
 Warum nicht einfach der Timer in der App? Weil die App nichts vom Urlaub weiß und nicht merkt, ob noch jemand im Homeoffice sitzt.
