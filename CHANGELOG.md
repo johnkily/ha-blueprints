@@ -2,6 +2,8 @@
 
 ## Nächstes Release (noch nicht veröffentlicht)
 
+**Verbessert: Ticket-Board 1.6.2** – erledigte Tickets zeigen keine Dringlichkeit und Fälligkeit mehr, auch der farbige Rand ist weg. Gelöscht wird nichts, beim Wiederöffnen ist beides wieder da. Wunsch von Dtrieb (Issue #8 im Karten-Repo).
+
 **Behoben: Ticket-Board 1.6.1** – in der Android-App lag der Ticket-Dialog teilweise unter den Navigationstasten, „Speichern“ und „Löschen“ waren schlecht zu treffen. Jetzt hält er Abstand zu Statusleiste und Tasten, auch im Querformat. Gemeldet auf GitHub.
 
 **Ticket-Board 1.6.0** – mit den eigenen Tickets starten: `filter: meine` (oder `default_filter: mine`) öffnet das Board für jeden angemeldeten Benutzer mit „Meine“, auch Tickets mit mehreren Zuständigen sind dabei. Eine feste Person geht ebenso. Ohne verknüpfte Person startet das Board mit „Alle“, ohne die Option ändert sich nichts. Außerdem versteht die Karte bei `columns` und `hidden_columns` jetzt auch englische Schlüssel (`inbox`, `discussing`, `in_progress`, `review`, `done`). Neu ist auch das Feld „Betrifft“: Mit `betrifft: true` (oder `affects: true`) hält man am Ticket fest, um welche Geräte oder Dashboards es geht, oder schreibt freien Text dazu. Antippen öffnet das Gerät oder Dashboard, die Suche findet das Ticket auch darüber. Ein Tipp auf freien Text wie „Dach“ zeigt nur die Tickets dazu, so lassen sich Aufgaben gruppieren (Wunsch von RB im Blog). Auf der Testinstanz geprüft. Wünsche von hampit (Issues #4 und #6 im Karten-Repo), das Feld „Betrifft“ hat MoMa-web beigesteuert (Issue #5).
