@@ -2,6 +2,8 @@
 
 ## Nächstes Release (noch nicht veröffentlicht)
 
+**Ticket-Board 1.7.0** – nur die Eingabemaske: Mit `form_only: true` (oder `nur_eingabe: true`) zeigt die Karte statt des Boards nur das Formular für neue Tickets, zum Beispiel auf dem Dashboard der Kinder. Nach dem Anlegen leert es sich und sagt kurz Bescheid. Bestehende Boards laufen unverändert. Kein Zugriffsschutz, die To-do-Liste bleibt in Home Assistant sichtbar. Auf der Testinstanz geprüft. Wunsch von Dtrieb (Issue #9 im Karten-Repo).
+
 **Verbessert: Ticket-Board 1.6.2** – erledigte Tickets zeigen keine Dringlichkeit und Fälligkeit mehr, auch der farbige Rand ist weg. Gelöscht wird nichts, beim Wiederöffnen ist beides wieder da. Wunsch von Dtrieb (Issue #8 im Karten-Repo).
 
 **Behoben: Ticket-Board 1.6.1** – in der Android-App lag der Ticket-Dialog teilweise unter den Navigationstasten, „Speichern“ und „Löschen“ waren schlecht zu treffen. Jetzt hält er Abstand zu Statusleiste und Tasten, auch im Querformat. Gemeldet auf GitHub.
