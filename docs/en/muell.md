@@ -54,10 +54,9 @@ The [Bin Tiles card](https://github.com/johnkily/bin-tiles-card) reads your wast
 [![Open in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=johnkily&repository=bin-tiles-card&category=plugin)
 
 1. Click the button. The first time, confirm the notice about community items.
-2. **Connect GitHub:** Home Assistant asks for this with cards that aren't in the official list yet. You need a free GitHub account and enter the code shown once. Then click the button again.
-3. **Install**, then **Reload**.
+2. **Install**, then **Reload**.
 
-The card has been submitted to the official list. Once it's accepted, step 2 goes away.
+The card is in the official list, so you can also just search the Marketplace for “Bin Tiles”.
 
 **Setup:** dashboard → **Edit** → **Add card** → **By card** → **Müll-Kacheln / Bin Tiles**, pick your waste calendar, save. Other bins, the helper for “✓ Out” and all options are in the [card's guide](https://github.com/johnkily/bin-tiles-card#setup).
 

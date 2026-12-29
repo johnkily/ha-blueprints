@@ -37,10 +37,9 @@ Die [Müll-Kacheln-Karte](https://github.com/johnkily/bin-tiles-card#deutsch) li
 [![Im Marketplace öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=johnkily&repository=bin-tiles-card&category=plugin)
 
 1. Auf den Knopf tippen. Beim ersten Mal den Hinweis zu Erweiterungen aus der Community bestätigen.
-2. **GitHub verbinden:** Das verlangt Home Assistant bei Karten, die noch nicht in der offiziellen Liste stehen. Du brauchst ein kostenloses GitHub-Konto und gibst dort einmal den angezeigten Code ein. Danach noch mal auf den Knopf tippen.
-3. **Installieren**, danach **Neu laden**.
+2. **Installieren**, danach **Neu laden**.
 
-Die Aufnahme in die offizielle Liste ist beantragt. Sobald sie durch ist, entfällt Schritt 2.
+Die Karte steht in der offiziellen Liste, du findest sie im Marketplace also auch über die Suche nach „Bin Tiles“.
 
 **Einrichten:** Dashboard → **Bearbeiten** → **Karte hinzufügen** → **Nach Karte** → **Müll-Kacheln / Bin Tiles**, Abfallkalender auswählen, speichern. Andere Tonnen, der Helfer für „✓ Draußen“ und alle Optionen stehen in der [Anleitung der Karte](https://github.com/johnkily/bin-tiles-card#deutsch).
 
