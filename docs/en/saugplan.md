@@ -94,4 +94,4 @@ Put the helpers on your dashboard as tiles or in an entities card. A change appl
 
 **Did it work?** Then I'd be happy about a [coffee or tea on Ko-fi 🍵](https://ko-fi.com/johnkily).
 
-*Links marked with \* are affiliate links. If you buy through them I get a small commission, the price stays the same for you. As an Amazon Associate I earn from qualifying purchases. The links go to amazon.de.*
+*Links marked with \* are affiliate links. If you buy through them I get a small commission, the price stays the same for you. As an Amazon Associate I earn from qualifying purchases. The links go to amazon.de or your local Amazon store.*

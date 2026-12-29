@@ -2,6 +2,8 @@
 
 ## Nächstes Release (noch nicht veröffentlicht)
 
+**Verbessert: Müll-Karte (Bin Tiles) 1.0.2** – eigene Farben (`color`, `pill`) werden jetzt geprüft, alles, was keine Farbe ist, wird zur Standardfarbe. Bestehende Einstellungen laufen weiter. Hinweis von frenck bei der Prüfung für den Marketplace.
+
 **Ticket-Board 1.7.0** – nur die Eingabemaske: Mit `form_only: true` (oder `nur_eingabe: true`) zeigt die Karte statt des Boards nur das Formular für neue Tickets, zum Beispiel auf dem Dashboard der Kinder. Nach dem Anlegen leert es sich und sagt kurz Bescheid. Bestehende Boards laufen unverändert. Kein Zugriffsschutz, die To-do-Liste bleibt in Home Assistant sichtbar. Auf der Testinstanz geprüft. Wunsch von Dtrieb (Issue #9 im Karten-Repo).
 
 **Verbessert: Ticket-Board 1.6.2** – erledigte Tickets zeigen keine Dringlichkeit und Fälligkeit mehr, auch der farbige Rand ist weg. Gelöscht wird nichts, beim Wiederöffnen ist beides wieder da. Wunsch von Dtrieb (Issue #8 im Karten-Repo).
