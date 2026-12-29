@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Häufige Fragen / Common questions
+    url: https://github.com/johnkily/ha-blueprints/blob/main/docs/fragen.md
+    about: Updates, leere Karten, Müllkalender, Klingel aufs TV (English link at the top)
   - name: Blog „Kily's World“
     url: https://kilysworld.com/
     about: Hintergründe und Erfahrungen zu jedem Blueprint

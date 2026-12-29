@@ -2,6 +2,8 @@
 
 Zu jedem Blueprint und jeder Karte gibt es hier eine Schritt-für-Schritt-Anleitung: was du brauchst, wie du importierst und was du in jedes Feld einträgst. Zurück zur [Übersicht mit den Import-Knöpfen](../README.md).
 
+**Eine Frage?** Vielleicht steht sie schon in den [häufigen Fragen](fragen.md). / **Questions?** See the [common questions](en/fragen.md).
+
 | Anleitung | English |
 |---|---|
 | [Anwesenheitssimulation im Urlaub](anwesenheitssimulation.md) | [Presence simulation while on vacation](en/anwesenheitssimulation.md) |
