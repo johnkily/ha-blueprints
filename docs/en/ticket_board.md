@@ -98,7 +98,9 @@ For a new version, replace the file and increase the number after `?v=` in the r
 
 ### 3. Add the card
 
-Edit dashboard → *Add card* → at the very bottom **Manual** → paste:
+Edit dashboard → *Add card* → **Ticket-Board**. Since version 1.8.0 a form opens where you pick the list, title, people, columns and everything else. It was contributed by [MoMa-web](https://github.com/MoMa-web).
+
+YAML still works: at the very bottom **Manual** → paste:
 
 ```yaml
 type: custom:ticket-board-card

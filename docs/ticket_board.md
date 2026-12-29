@@ -96,7 +96,9 @@ Bei einer neuen Version die Datei ersetzen und in der Ressource die Zahl hinter 
 
 ### 3. Karte einfügen
 
-Dashboard bearbeiten → *Karte hinzufügen* → ganz unten **Manuell** → einfügen:
+Dashboard bearbeiten → *Karte hinzufügen* → **Ticket-Board**. Seit Version 1.8.0 öffnet sich dabei ein Formular, in dem du Liste, Titel, Personen, Spalten und alles andere anklickst. Es kommt von [MoMa-web](https://github.com/MoMa-web).
+
+Mit YAML geht es weiterhin: ganz unten **Manuell** → einfügen:
 
 ```yaml
 type: custom:ticket-board-card

@@ -2,6 +2,8 @@
 
 ## Nächstes Release (noch nicht veröffentlicht)
 
+**Ticket-Board 1.8.0** – einstellen ohne YAML: Beim Bearbeiten der Karte öffnet sich ein Formular mit allen Optionen, von der Liste über Personen und Spaltennamen bis zur Eingabemaske. Es ändert nur, was du anfasst, YAML geht weiterhin. Bestehende Boards laufen unverändert. Auf der Testinstanz geprüft. Beitrag von MoMa-web (Issue #10 im Karten-Repo).
+
 **Behoben: Müll-Karte (Bin Tiles) 1.0.4 und Profi-Karte** – wird heute eine Tonne geholt und morgen die nächste, bleiben jetzt beide auf „✓ Draußen“. Vorher war nach dem Antippen der zweiten die erste wieder vergessen. Die fertige Karte bekommt das als Update, bei der Profi-Karte den Code neu hineinkopieren. Helfer und Blueprints bleiben, wie sie sind. Gemeldet von NiFu90 (Issue #3).
 
 **Verbessert: Müll-Karte (Bin Tiles) 1.0.3** – steht Home Assistant auf Englisch, schreibt die Karte das Datum als „14 Jan“ statt „14.1.“. Auf Deutsch bleibt alles wie bisher.
