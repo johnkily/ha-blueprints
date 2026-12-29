@@ -2,6 +2,8 @@
 
 ## Nächstes Release (noch nicht veröffentlicht)
 
+**Behoben: Müll-Karte (Bin Tiles) 1.0.4 und Profi-Karte** – wird heute eine Tonne geholt und morgen die nächste, bleiben jetzt beide auf „✓ Draußen“. Vorher war nach dem Antippen der zweiten die erste wieder vergessen. Die fertige Karte bekommt das als Update, bei der Profi-Karte den Code neu hineinkopieren. Helfer und Blueprints bleiben, wie sie sind. Gemeldet von NiFu90 (Issue #3).
+
 **Verbessert: Müll-Karte (Bin Tiles) 1.0.3** – steht Home Assistant auf Englisch, schreibt die Karte das Datum als „14 Jan“ statt „14.1.“. Auf Deutsch bleibt alles wie bisher.
 
 **Verbessert: Müll-Karte (Bin Tiles) 1.0.2** – eigene Farben (`color`, `pill`) werden jetzt geprüft, alles, was keine Farbe ist, wird zur Standardfarbe. Bestehende Einstellungen laufen weiter. Hinweis von frenck bei der Prüfung für den Marketplace.

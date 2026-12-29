@@ -30,9 +30,12 @@ variables:
       const liste = roh.split('|')[0].trim().split(/\s+/).filter(x => NAMEN[x[0]])
         .map(x => ({ k: x[0], iso: x.slice(1), tage: Math.round((new Date(x.slice(1) + 'T00:00:00') - heute) / 86400000) }))
         .filter(t => t.tage >= 0).sort((a, b) => a.tage - b.tage);
-      if (!liste.length || liste[0].tage > 1 || helfer.state.slice(0, 10) === liste[0].iso) return null;
-      const gleich = liste.filter(t => t.tage === liste[0].tage).map(t => NAMEN[t.k]);
-      return { iso: liste[0].iso, namen: gleich.join(' und ') };
+      // Der Helfer merkt sich das letzte bestätigte Abholdatum – alles bis dahin war draußen, auch die Tonne vom Vortag
+      const raus = /^\d{4}-\d{2}-\d{2}/.test(helfer.state) ? helfer.state.slice(0, 10) : '';
+      const n = liste.find(t => t.iso > raus);
+      if (!n || n.tage > 1) return null;
+      const gleich = liste.filter(t => t.tage === n.tage).map(t => NAMEN[t.k]);
+      return { iso: n.iso, namen: gleich.join(' und ') };
     ]]]
 # Antippen nur, solange eine Tonne fällig ist – sonst passiert nichts
 tap_action:
@@ -81,7 +84,8 @@ custom_fields:
       };
       const WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
       // per Knopf in der Erinnerung als rausgestellt bestätigt (optional, Abholdatum)
-      const RAUS = ((states['input_datetime.mull_rausgestellt'] || {}).state || '').slice(0, 10);   // klappt auch mit Uhrzeit im Helfer
+      const helfer = (states['input_datetime.mull_rausgestellt'] || {}).state || '';
+      const RAUS = /^\d{4}-\d{2}-\d{2}/.test(helfer) ? helfer.slice(0, 10) : '';   // klappt auch mit Uhrzeit im Helfer
       const roh = (entity && entity.state) || '';
       if (!roh.includes('|')) {
         return '<div style="white-space:normal;opacity:.6;padding:12px;">Noch keine Abholtermine – läuft der Blueprint „Müll – Plan für die Kachel-Karte“?</div>';
@@ -114,7 +118,7 @@ custom_fields:
           extra += 'animation:muell-wackeln 2.5s ease-in-out infinite;';
         }
         let pill = c.pill, schrift = '#fff';
-        if (t.tage <= 1 && RAUS === t.iso) {           // rausgestellt: Haken statt Wackeln
+        if (t.tage <= 1 && t.iso <= RAUS) {            // rausgestellt: Haken statt Wackeln
           label = '✓ Draußen'; tag = '';
           rand = '1px solid rgba(' + c.glow + ',.9)';
           extra = 'box-shadow:inset 0 0 0 1px rgba(' + c.glow + ',.45),0 0 12px rgba(' + c.glow + ',.4);';
@@ -149,10 +153,11 @@ custom_fields:
           + 'color:' + (treffer.length ? '#fff' : 'var(--secondary-text-color)') + ';">' + d.getDate() + '</div></div>';
       }
 
-      const n = liste[0];
+      // steht die Tonne von heute schon draußen und morgen ist die nächste dran, geht es in der Zeile um die nächste
+      const n = (variables.faellig && liste.find(t => t.iso === variables.faellig.iso)) || liste[0];
       const gleich = liste.filter(t => t.tage === n.tage);   // zwei Tonnen am selben Tag
       const wann = n.tage <= 0 ? 'heute' : (n.tage === 1 ? 'morgen' : 'in ' + n.tage + ' Tagen');
-      const draussen = n.tage <= 1 && RAUS === n.iso;
+      const draussen = n.tage <= 1 && n.iso <= RAUS;
       const hinweis = (draussen ? ' · <b style="color:#66bb6a;">✓ steht draußen</b>'
         : ((n.tage === 1 && new Date().getHours() >= 15) ? ' · <b>heute Abend rausstellen!</b>' : ''))
         + (variables.faellig ? ' <span style="opacity:.6;">· antippen, wenn sie draußen ist</span>' : '');
