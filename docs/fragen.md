@@ -35,3 +35,5 @@ Nimm als Fernseher den Eintrag aus **Android TV Remote**. Der meldet allerdings 
 ## Fehler und Ideen
 
 Fehler schaue ich mir so bald wie möglich an. Ideen sammle ich und gehe sie einmal in der Woche durch. Nicht jede wird gebaut, aber ich lese alle. Schreib gern auf Deutsch oder Englisch, am besten direkt im Repo der Karte: [Ticket-Board](https://github.com/johnkily/ticket-board-card/issues/new/choose), [Müll-Karte](https://github.com/johnkily/bin-tiles-card/issues/new/choose), [Haus-Wrapped](https://github.com/johnkily/haus-wrapped-card/issues/new/choose), [Kochmodus](https://github.com/johnkily/cooking-mode-card/issues/new/choose). Alles zu den Blueprints kommt [hier rein](https://github.com/johnkily/ha-blueprints/issues/new/choose).
+
+**Klappt es nicht?** [Hier melden](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=H%C3%A4ufige%20Fragen) – mit Home-Assistant-Version und Trace kann ich am schnellsten helfen. <!-- melden -->

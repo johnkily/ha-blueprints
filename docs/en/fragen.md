@@ -35,3 +35,7 @@ Pick the **Android TV Remote** entry as your TV. It never reports “playing” 
 ## Bugs and ideas
 
 I look at bugs as soon as I can. I collect ideas and go through them once a week. Not every one gets built, but I read them all. English or German is fine, ideally in the card's own repo: [ticket board](https://github.com/johnkily/ticket-board-card/issues/new/choose), [bin tiles](https://github.com/johnkily/bin-tiles-card/issues/new/choose), [Haus-Wrapped](https://github.com/johnkily/haus-wrapped-card/issues/new/choose), [cooking mode](https://github.com/johnkily/cooking-mode-card/issues/new/choose). Anything about the blueprints goes [here](https://github.com/johnkily/ha-blueprints/issues/new/choose).
+
+**Still stuck?** [Report it here](https://github.com/johnkily/ha-blueprints/issues/new?template=fehler.yml&baustein=Common%20questions) – with your Home Assistant version and a trace I can help fastest. <!-- melden -->
+
+**Want the next one?** On [GitHub](https://github.com/johnkily/ha-blueprints) click **Watch → Custom → Releases**, then you get a message for every new or improved blueprint. <!-- folgen -->
