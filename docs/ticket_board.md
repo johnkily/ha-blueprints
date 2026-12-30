@@ -128,6 +128,14 @@ personen:
 - `spalten_aus` – Spalten ausblenden (seit Version 1.5.0), z. B. `spalten_aus: [beredet, abnahme]` für drei Spalten. Ausblenden lassen sich `beredet`, `arbeit` und `abnahme`, „Neu“ und „Erledigt“ bleiben immer. Tickets aus einer ausgeblendeten Spalte stehen in der Spalte davor und behalten ihren Status.
 - `filter` – womit das Board startet (seit Version 1.6.0): `meine` zeigt jedem zuerst die eigenen Tickets, `alle` ist die Vorgabe. Auch eine feste Person geht, z. B. `filter: person.anna`, sie muss unter `personen` stehen. „Alle“ bleibt einen Tipp entfernt. Ist ein Benutzer mit keiner Person verknüpft, etwa am Wandtablet, startet das Board mit „Alle“.
 - `betrifft: true` – Feld „Betrifft“ am Ticket (seit Version 1.6.0): Geräte und Dashboards suchen oder freien Text eintippen, mehrere mit `;` getrennt. Am Ticket öffnet ein Tipp das Gerät oder Dashboard, am PC in einem neuen Tab. Ohne Admin-Rechte und in der App kommt bei Geräten das übliche Detailfenster. Die Suche findet Tickets auch darüber. Mit freiem Text lassen sich Tickets gruppieren: Steht an mehreren „Dach“, zeigt ein Tipp darauf nur noch die Dach-Tickets, ein Tipp auf ✕ wieder alle. Ohne die Option bleibt alles wie bisher. Beigesteuert von MoMa-web.
+- `gruppen: true` – Leiste mit Gruppen im Kopf (seit Version 1.9.0, Wunsch von RB): die freien Texte aus „Betrifft“ als Knöpfe, dahinter die Zahl der offenen Tickets. Ein Tipp zeigt nur diese Gruppe, noch ein Tipp wieder alles. Am Ticket tippst du die Gruppe an, statt sie neu zu schreiben. „Betrifft“ ist damit automatisch an. Feste Gruppen mit Symbol gehen so, das Symbol darf auch fehlen:
+
+  ```yaml
+  gruppen:
+    Dach: mdi:home-roof
+    Elektro: mdi:flash
+    Garten:
+  ```
 - `nur_eingabe: true` – zeigt statt des Boards nur das Formular für neue Tickets (seit Version 1.7.0), zum Beispiel auf dem Dashboard der Kinder. Ein Zugriffsschutz ist das nicht: Die To-do-Liste bleibt in Home Assistant sichtbar.
 
 Am besten passt die Karte in eine Ansicht vom Typ **Panel** oder in einen Abschnitt über die volle Breite.
@@ -170,6 +178,7 @@ Ist nichts fällig, kommt auch nichts. Der Blueprint gehört zur Profi-Karte: Ei
 - **Wer etwas anlegt, wird als „gewünscht von“ gespeichert.** Dafür muss der HA-Benutzer mit seiner Person verknüpft sein (*Einstellungen → Personen*). Sonst steht dort der Benutzername.
 - **Die Zusatzangaben** (Status, Priorität, Verlauf …) stehen am Ende der Beschreibung des To-do-Eintrags hinter einem ⚙. Wer die Liste in der HA-App öffnet, sieht sie dort. Diese Zeile bitte nicht von Hand ändern.
 - **Erledigt** setzt in der To-do-Liste auch das Häkchen. Hakt jemand einen Eintrag in der App ab, landet er im Board unter Erledigt.
+- **Links** aus der Beschreibung werden antippbar (seit Version 1.9.0, Wunsch von [jufri99-de](https://github.com/jufri99-de)). Auf der Karte steht der erste, im Ticket stehen alle, zum Beispiel ein Video mit der Anleitung.
 - **Fotos und Dateien** kann die Karte nicht. Dafür gibt es in unserem eigenen System einen Ordner je Ticket auf dem NAS, das ist aber deutlich aufwendiger.
 
 ## Klappt nicht?

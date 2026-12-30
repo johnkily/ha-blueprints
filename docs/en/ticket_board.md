@@ -130,6 +130,14 @@ personen:
 - `spalten_aus` – hides columns (*hidden_columns*, since version 1.5.0), e.g. `hidden_columns: [beredet, abnahme]` for three columns. You can hide `beredet`, `arbeit` and `abnahme`; Inbox and Done always stay. Tickets in a hidden column show up in the column before it and keep their status.
 - `filter` – which filter the board starts with (*default_filter*, since version 1.6.0): `mine` shows everyone their own tickets first, `all` is the default. A fixed person works too, e.g. `default_filter: person.anna`, it has to be one of your `people`. "All" stays one tap away. If a user isn't linked to a person, a wall tablet for example, the board starts with "All".
 - `betrifft: true` – an “Affects” field on the ticket (*affects*, since version 1.6.0): search for devices and dashboards or type free text, several separated by `;`. Tapping it on the ticket opens the device or dashboard, on a PC in a new tab. Without admin rights and in the app, devices open the usual details popup. The search finds tickets by it too. Free text groups your tickets: if several say “Roof”, a tap on it shows only those, a tap on ✕ shows everything again. Without the option nothing changes. Contributed by MoMa-web.
+- `gruppen: true` – group bar in the header (*groups*, since version 1.9.0, asked by RB): the free texts from “Affects” as buttons, with the number of open tickets. A tap shows only that group, another tap shows everything again. In the ticket you tap the group instead of typing it again. This turns on “Affects” by itself. Fixed groups with an icon look like this, the icon is optional:
+
+  ```yaml
+  groups:
+    Roof: mdi:home-roof
+    Electrical: mdi:flash
+    Garden:
+  ```
 - `nur_eingabe: true` – shows only the form for new tickets instead of the board (*form_only*, since version 1.7.0), for example on the kids' dashboard. This is not access control: the to-do list stays visible in Home Assistant.
 
 The card fits best in a **Panel** view or a full-width section.
@@ -174,6 +182,7 @@ If nothing is due, nothing is sent. The blueprint belongs to the pro card: items
 - **Whoever creates a ticket is saved as “requested by”.** For that, the HA user has to be linked to their person (*Settings → People*). Otherwise the user name is shown.
 - **The extra data** (status, priority, history …) is stored at the end of the to-do item's description after a ⚙. If you open the list in the HA app you'll see it there – please don't edit that line by hand.
 - **Done** also ticks the item in the to-do list. If someone ticks an item in the app, it moves to Done on the board.
+- **Links** in the description become tappable (since version 1.9.0, asked by [jufri99-de](https://github.com/jufri99-de)). The card shows the first one, the ticket shows all of them, for example a how-to video.
 - **Photos and files** aren't supported by the card. Our own system has a folder per ticket on the NAS for that, but it's a lot more work.
 
 ## Not working?

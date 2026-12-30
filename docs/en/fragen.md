@@ -16,7 +16,7 @@ Reload the app or browser. Installed by hand: increase the number after `?v=` in
 Yes, with `columns:` or, since 1.8.0, in the form when you edit the card. The [guide](ticket_board.md) shows how.
 
 **Can I group tickets, for example by “roof” or “electrics”?**
-Yes, since 1.6.0 with `affects: true`. You can then add free text to a ticket. Tap it and you only see what belongs to it. The search finds it too.
+Yes, since 1.6.0 with `affects: true`. You can then add free text to a ticket. Tap it and you only see what belongs to it. The search finds it too. Since 1.9.0, `groups: true` shows the groups as buttons at the top of the card, and you pick them in the ticket.
 
 **Can the board start with my own tickets?**
 Yes, with `default_filter: mine`. Your Home Assistant user has to be linked to your person for that (*Settings → People*).

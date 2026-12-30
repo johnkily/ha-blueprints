@@ -16,7 +16,7 @@ App bzw. Browser neu laden. Von Hand installiert: in der Ressource die Zahl hint
 Ja, mit `spalten:` oder seit 1.8.0 im Formular beim Bearbeiten der Karte. Wie das aussieht, steht in der [Anleitung](ticket_board.md).
 
 **Kann ich Tickets gruppieren, zum Beispiel nach „Dach“ oder „Elektro“?**
-Ja, seit 1.6.0 mit `betrifft: true`. Am Ticket gibst du dann einen freien Text ein. Tippst du darauf, siehst du nur noch, was dazugehört. Die Suche findet den Text auch.
+Ja, seit 1.6.0 mit `betrifft: true`. Am Ticket gibst du dann einen freien Text ein. Tippst du darauf, siehst du nur noch, was dazugehört. Die Suche findet den Text auch. Seit 1.9.0 stehen die Gruppen mit `gruppen: true` als Knöpfe oben in der Karte, am Ticket wählst du sie dann einfach aus.
 
 **Kann das Board mit meinen eigenen Tickets starten?**
 Ja, mit `filter: meine`. Dafür muss dein Home-Assistant-Benutzer mit deiner Person verknüpft sein (*Einstellungen → Personen*).
