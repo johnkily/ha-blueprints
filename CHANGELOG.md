@@ -2,6 +2,8 @@
 
 ## Nächstes Release (noch nicht veröffentlicht)
 
+**Behoben: Müll-Karte (Bin Tiles) 1.0.5** – wer das Aussehen der Karte mit card_mod anpasst, behält seine Anpassungen jetzt auch, wenn sich die Karte neu zeichnet. Ohne card_mod ändert sich nichts.
+
 **Ticket-Board 1.9.0** – Gruppen und Links: `gruppen: true` (oder `groups: true`) zeigt die freien Texte aus „Betrifft“ als Knöpfe im Kopf, am Ticket wählst du sie aus, statt sie neu zu tippen (Wunsch von RB im Blog). Links in der Beschreibung lassen sich auf der Karte und im Ticket antippen (Wunsch von jufri99-de). Behoben: Ein getippter, aber nicht abgeschickter Kommentar ging beim Speichern verloren.
 
 **Ticket-Board 1.8.0** – einstellen ohne YAML: Beim Bearbeiten der Karte öffnet sich ein Formular mit allen Optionen, von der Liste über Personen und Spaltennamen bis zur Eingabemaske. Es ändert nur, was du anfasst, YAML geht weiterhin. Bestehende Boards laufen unverändert. Auf der Testinstanz geprüft. Beitrag von MoMa-web (Issue #10 im Karten-Repo).
